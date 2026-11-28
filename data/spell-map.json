@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-11-28T07:39:45.498Z",
+ "fetchedAt": "2026-11-28T19:56:45.935Z",
  "source": "albiononlinegrind.com",
  "weapons": [
   {
@@ -1291,48 +1291,6 @@
    ]
   },
   {
-   "id": "2H_HOLYSTAFF_UNDEAD",
-   "name": "Redemption Staff",
-   "builds": 7,
-   "skills": [
-    {
-     "slot": "Q",
-     "id": "HOLYFLASH",
-     "count": 7
-    },
-    {
-     "slot": "E",
-     "id": "CELESTIAL_SPHERE",
-     "count": 6
-    },
-    {
-     "slot": "W",
-     "id": "HEALINGBEAM",
-     "count": 5
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_HEALPOWERCHANCE",
-     "count": 5
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_HOLY_ASCENDED",
-     "count": 2
-    },
-    {
-     "slot": "W",
-     "id": "HOLYORB",
-     "count": 2
-    },
-    {
-     "slot": "E",
-     "id": "DIVINE_JUMP",
-     "count": 1
-    }
-   ]
-  },
-  {
    "id": "2H_DUALSWORD",
    "name": "Dual Swords",
    "builds": 6,
@@ -1793,6 +1751,48 @@
     {
      "slot": "W",
      "id": "AXESMASH",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "2H_HOLYSTAFF_UNDEAD",
+   "name": "Redemption Staff",
+   "builds": 6,
+   "skills": [
+    {
+     "slot": "Q",
+     "id": "HOLYFLASH",
+     "count": 6
+    },
+    {
+     "slot": "E",
+     "id": "CELESTIAL_SPHERE",
+     "count": 5
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_HEALPOWERCHANCE",
+     "count": 5
+    },
+    {
+     "slot": "W",
+     "id": "HEALINGBEAM",
+     "count": 4
+    },
+    {
+     "slot": "W",
+     "id": "HOLYORB",
+     "count": 2
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_HOLY_ASCENDED",
+     "count": 1
+    },
+    {
+     "slot": "E",
+     "id": "DIVINE_JUMP",
      "count": 1
     }
    ]
