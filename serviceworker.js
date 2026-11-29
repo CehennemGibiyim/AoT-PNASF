@@ -1,8 +1,8 @@
 // AoT-PNASF Service Worker
 // GitHub Pages için önbellekleme sistemi
 
-const CACHE_NAME = 'aot-pnasf-v4';
-const CACHE_VERSION = 'v4';
+const CACHE_NAME = 'aot-pnasf-v5';
+const CACHE_VERSION = 'v5';
 
 // Önbelleğe alınacak kaynaklar (derlenmiş betikler hash'li olduğu için
 // çalışma zamanında, istek sırasında önbelleğe alınır).
@@ -24,12 +24,12 @@ const STATIC_CACHE = [
 ];
 
 // API kaynakları için önbellekleme stratejisi
-const API_CACHE = [
-  'https://render.albiononline.com',
-  'https://europe.albion-online-data.com',
-  'https://west.albion-online-data.com',
-  'https://east.albion-online-data.com'
-];
+const API_HOSTS = new Set([
+  'render.albiononline.com',
+  'europe.albion-online-data.com',
+  'west.albion-online-data.com',
+  'east.albion-online-data.com'
+]);
 
 // Service Worker kurulumu
 self.addEventListener('install', (event) => {
@@ -72,12 +72,13 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   
   // API istekleri için Network-First stratejisi
-  if (API_CACHE.some(api => url.href.includes(api))) {
+  // (alan adı tam eşleşmeli; sorgu dizesindeki benzer metinler eşleşmesin)
+  if (API_HOSTS.has(url.hostname)) {
     event.respondWith(
       fetch(event.request)
         .then((response) => {
-          // Başarılı ise önbelleğe al
-          if (response.ok) {
+          // Yalnızca başarılı GET yanıtları önbelleğe alınır
+          if (response.ok && event.request.method === 'GET') {
             const responseClone = response.clone();
             caches.open(CACHE_NAME).then((cache) => {
               cache.put(event.request, responseClone);
@@ -154,7 +155,7 @@ self.addEventListener('fetch', (event) => {
 async function fetchAndCache(request) {
   try {
     const response = await fetch(request);
-    if (response.ok) {
+    if (response.ok && request.method === 'GET') {
       const responseClone = response.clone();
       const cache = await caches.open(CACHE_NAME);
       await cache.put(request, responseClone);
@@ -175,7 +176,7 @@ self.addEventListener('message', (event) => {
         cacheNames.map((cacheName) => caches.delete(cacheName))
       );
     }).then(() => {
-      event.ports[0].postMessage({status: 'cleared'});
+      if (event.ports && event.ports[0]) event.ports[0].postMessage({status: 'cleared'});
     });
   }
   

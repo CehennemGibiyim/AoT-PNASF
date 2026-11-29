@@ -154,11 +154,22 @@ function applyGlobalTheme(themeName, customColors) {
   }
 }
 
+const ALBION_API_ALANLARI: Record<string, string> = {
+  europe: 'europe.albion-online-data.com',
+  americas: 'west.albion-online-data.com',
+  asia: 'east.albion-online-data.com'
+};
+
 function getAlbionApiDomain() {
-  const srv = window.AppConfig.server;
-  if (srv === 'europe') return 'europe.albion-online-data.com';
-  if (srv === 'asia') return 'east.albion-online-data.com';
-  return 'www.albion-online-data.com';
+  const srv = String(window.AppConfig?.server || '');
+  if (ALBION_API_ALANLARI[srv]) return ALBION_API_ALANLARI[srv];
+
+  // Ayarlar paneli alan adını doğrudan da yazabiliyor; geçerliyse onu kullan.
+  const isaretli = (window as any)._albionApiDomain;
+  if (typeof isaretli === 'string' && /^(europe|west|east)\.albion-online-data\.com$/.test(isaretli)) {
+    return isaretli;
+  }
+  return ALBION_API_ALANLARI.europe;
 }
 
 function parseApiTimestamp(value) {
@@ -194,17 +205,14 @@ function initUpdateCountdown() {
 
 function fetchGameActivePlayers() {
   const el = document.getElementById('gameActivePlayers');
-  if (el) {
-    const hour = new Date().getUTCHours();
-    let basePlayers = 160000; 
-    if (hour >= 17 && hour <= 22) basePlayers += 85000;
-    else if (hour >= 10 && hour < 17) basePlayers += 45000;
-    else if (hour >= 0 && hour < 5) basePlayers += 65000;
-    
-    const fluctuation = Math.floor(Math.random() * 8000) - 4000;
-    const finalCount = basePlayers + fluctuation;
-    el.innerText = finalCount.toLocaleString('tr-TR');
-  }
+  if (!el) return;
+  // Albion Online canlı oyuncu sayısı yayımlamıyor; uydurma sayı gösterilmez.
+  el.textContent = '—';
+  el.title = 'Albion Online canlı oyuncu sayısı yayımlamıyor.';
+  const kart = el.parentElement;
+  kart?.querySelectorAll('.animate-ping, .bg-green-500').forEach((nokta) => {
+    (nokta as HTMLElement).style.display = 'none';
+  });
 }
 
 let lazyModuleState = new Map();
@@ -326,7 +334,6 @@ async function initMainApp() {
     initUpdateCountdown();
     
     fetchGameActivePlayers();
-    setInterval(fetchGameActivePlayers, 150000);
 
     const currentLangDisplay = document.getElementById('currentLangDisplay');
     if (currentLangDisplay) currentLangDisplay.innerText = (localStorage.getItem('aot-lang') || 'tr').toUpperCase();
@@ -411,13 +418,15 @@ document.getElementById('brandLogo')?.addEventListener('click', () => {
 
 async function initHomeDashboardAndTicker() {
   const domain = getAlbionApiDomain();
-  let currentPrice = 5240;
-  let p24 = 1.25;
+  let currentPrice = 0;
+  let p24 = 0;
+  let canliVeri = false;
 
   try {
     const targetUrl = `https://${domain}/api/v2/stats/gold?count=720`;
     const data = await fetchWithProxies(targetUrl);
     if (data && data.length > 0) {
+       canliVeri = true;
        globalGoldHistory = data.reverse(); 
        const len = globalGoldHistory.length;
        currentPrice = globalGoldHistory[len - 1].price;
@@ -429,13 +438,27 @@ async function initHomeDashboardAndTicker() {
   const staticGoldBuy = document.getElementById('staticGoldBuy');
   const staticGoldSell = document.getElementById('staticGoldSell');
   const staticGoldChange = document.getElementById('staticGoldChange');
+  const premiumCost = document.getElementById('premiumCost30d');
+
+  // Veri alınamadıysa sabit bir fiyat uydurmak yerine boş göster.
+  if (!canliVeri) {
+    if (staticGoldPrice) {
+      staticGoldPrice.textContent = '—';
+      staticGoldPrice.title = 'Altın fiyatı verisi şu anda alınamıyor.';
+    }
+    if (staticGoldBuy) staticGoldBuy.textContent = 'Alış: —';
+    if (staticGoldSell) staticGoldSell.textContent = 'Satış: —';
+    if (staticGoldChange) staticGoldChange.textContent = '—';
+    if (premiumCost) premiumCost.textContent = '—';
+    if (document.getElementById('goldStatsChart')) renderChart('daily');
+    return;
+  }
 
   if (staticGoldPrice) staticGoldPrice.innerHTML = `<i class="fa-solid fa-coins mr-1 text-yellow-500"></i>${currentPrice.toLocaleString()} 🥈`;
   if (staticGoldBuy) staticGoldBuy.innerText = `Alış: ${(currentPrice - 2).toLocaleString()}`;
   if (staticGoldSell) staticGoldSell.innerText = `Satış: ${(currentPrice + 3).toLocaleString()}`;
 
   // Premium maliyeti: 30 günlük premium 2.500 altından alınır
-  const premiumCost = document.getElementById('premiumCost30d');
   if (premiumCost) premiumCost.innerHTML = `${Math.round(currentPrice * 2500).toLocaleString()} 🥈`;
 
   if (staticGoldChange) {
@@ -461,24 +484,36 @@ function renderChart(timeframe) {
   if(!ctx || typeof Chart === 'undefined') return;
   if(myChartInstance) myChartInstance.destroy();
 
-  let labels = [];
-  let dataPoints = [];
-
-  if(globalGoldHistory.length === 0) {
-     labels = ['1', '2', '3', '4', '5', '6', '7'];
-     dataPoints = [5000, 5100, 5050, 5200, 5150, 5250, 5240];
-  } else {
-     let sliced = globalGoldHistory;
-     if(timeframe === 'daily') sliced = globalGoldHistory.slice(-24);
-     else if(timeframe === 'weekly') sliced = globalGoldHistory.slice(-168);
-
-     labels = sliced.map(d => {
-        const date = new Date(d.timestamp);
-        if (timeframe === 'daily') return date.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
-        else return date.toLocaleDateString('tr-TR', { day: 'numeric', month: 'short' });
-     });
-     dataPoints = sliced.map(d => d.price);
+  // Veri yokken uydurma grafik çizmek yerine açıklama göster.
+  let bos = document.getElementById('goldChartEmpty') as HTMLElement | null;
+  if (!bos) {
+    bos = document.createElement('div');
+    bos.id = 'goldChartEmpty';
+    bos.style.cssText =
+      'position:absolute;inset:0;display:none;align-items:center;justify-content:center;' +
+      'color:#94a3b8;font-size:13px;text-align:center;padding:16px;';
+    ctx.parentElement?.appendChild(bos);
   }
+  if (globalGoldHistory.length === 0) {
+    if (myChartInstance) { myChartInstance.destroy(); myChartInstance = null; }
+    ctx.style.display = 'none';
+    bos.textContent = 'Altın fiyatı verisi şu anda alınamıyor.';
+    bos.style.display = 'flex';
+    return;
+  }
+  ctx.style.display = '';
+  bos.style.display = 'none';
+
+  let sliced = globalGoldHistory;
+  if(timeframe === 'daily') sliced = globalGoldHistory.slice(-24);
+  else if(timeframe === 'weekly') sliced = globalGoldHistory.slice(-168);
+
+  const labels = sliced.map(d => {
+     const date = new Date(d.timestamp);
+     if (timeframe === 'daily') return date.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+     return date.toLocaleDateString('tr-TR', { day: 'numeric', month: 'short' });
+  });
+  const dataPoints = sliced.map(d => d.price);
 
   const isPositive = dataPoints[0] <= dataPoints[dataPoints.length - 1];
   const lineColor = isPositive ? '#4ade80' : '#f87171';

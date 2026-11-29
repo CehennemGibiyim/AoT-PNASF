@@ -264,7 +264,7 @@
       // Gerçek zamanlı piyasa analizi yap
       // Bu fonksiyon API'den gelen verileri analiz eder
       
-      const domain = window.getAlbionApiDomain?.() || 'albion-online-data.com';
+      const domain = window.getAlbionApiDomain?.() || 'europe.albion-online-data.com';
       
       try {
         // Örnek: Tier 6-8 eşyaların fiyatlarını çek
