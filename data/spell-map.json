@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-04T20:44:19.442Z",
+ "fetchedAt": "2026-12-05T07:36:10.119Z",
  "source": "albiononlinegrind.com",
  "weapons": [
   {
@@ -2909,43 +2909,6 @@
    ]
   },
   {
-   "id": "MAIN_FROSTSTAFF",
-   "name": "Frost Staff",
-   "builds": 4,
-   "skills": [
-    {
-     "slot": "W",
-     "id": "FROSTNOVA",
-     "count": 4
-    },
-    {
-     "slot": "E",
-     "id": "FREEZINGWIND",
-     "count": 4
-    },
-    {
-     "slot": "Q",
-     "id": "SHATTER_Q",
-     "count": 3
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_FROST",
-     "count": 3
-    },
-    {
-     "slot": "Q",
-     "id": "ICESHARD",
-     "count": 1
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_CASTINGSPEED_CHANCE_FROSTSTAFF",
-     "count": 1
-    }
-   ]
-  },
-  {
    "id": "2H_MACE",
    "name": "Heavy Mace",
    "builds": 4,
@@ -2983,6 +2946,43 @@
     {
      "slot": "P",
      "id": "PASSIVE_ENERGYCHANCE_MACE",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "MAIN_FROSTSTAFF",
+   "name": "Frost Staff",
+   "builds": 4,
+   "skills": [
+    {
+     "slot": "W",
+     "id": "FROSTNOVA",
+     "count": 4
+    },
+    {
+     "slot": "E",
+     "id": "FREEZINGWIND",
+     "count": 4
+    },
+    {
+     "slot": "Q",
+     "id": "SHATTER_Q",
+     "count": 3
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_FROST",
+     "count": 3
+    },
+    {
+     "slot": "Q",
+     "id": "ICESHARD",
+     "count": 1
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_CASTINGSPEED_CHANCE_FROSTSTAFF",
      "count": 1
     }
    ]
@@ -4341,6 +4341,38 @@
    ]
   },
   {
+   "id": "2H_AXE_AVALON",
+   "name": "Realmbreaker",
+   "builds": 2,
+   "skills": [
+    {
+     "slot": "W",
+     "id": "BLADE_AURA",
+     "count": 2
+    },
+    {
+     "slot": "E",
+     "id": "LETHAL_CLEAVER",
+     "count": 2
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_BLEEDCHANCE",
+     "count": 2
+    },
+    {
+     "slot": "Q",
+     "id": "RENDINGCOMBO",
+     "count": 1
+    },
+    {
+     "slot": "Q",
+     "id": "RENDINGSPIN",
+     "count": 1
+    }
+   ]
+  },
+  {
    "id": "2H_GLACIALSTAFF",
    "name": "Glacial Staff",
    "builds": 2,
@@ -4733,33 +4765,6 @@
     {
      "slot": "P",
      "id": "PASSIVE_ENERGYCHANCE_MACE",
-     "count": 1
-    }
-   ]
-  },
-  {
-   "id": "2H_AXE_AVALON",
-   "name": "Realmbreaker",
-   "builds": 1,
-   "skills": [
-    {
-     "slot": "Q",
-     "id": "RENDINGCOMBO",
-     "count": 1
-    },
-    {
-     "slot": "W",
-     "id": "BLADE_AURA",
-     "count": 1
-    },
-    {
-     "slot": "E",
-     "id": "LETHAL_CLEAVER",
-     "count": 1
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_BLEEDCHANCE",
      "count": 1
     }
    ]
