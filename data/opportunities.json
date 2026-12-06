@@ -1,20 +1,20 @@
 {
-  "lastUpdate": "2026-12-06T14:51:55.417Z",
+  "lastUpdate": "2026-12-06T23:44:01.323Z",
   "generatedBy": "market-api",
   "source": "https://europe.albion-online-data.com/api/v2/stats/prices",
   "opportunities": [
     {
-      "id": "market_T6_CAPE_Martlock_Lymhurst",
+      "id": "market_T7_BAG_Thetford_Bridgewatch",
       "type": "flip",
-      "item": "T6_CAPE",
-      "itemName": "T6_CAPE",
-      "from": "Martlock",
-      "to": "Lymhurst",
-      "buyPrice": 9998,
-      "sellPrice": 21586,
-      "profit": 10660,
-      "profitPercent": "106.6",
-      "timestamp": "2026-12-06T14:51:55.417Z",
+      "item": "T7_BAG",
+      "itemName": "T7_BAG",
+      "from": "Thetford",
+      "to": "Bridgewatch",
+      "buyPrice": 99998,
+      "sellPrice": 101200,
+      "profit": 1105,
+      "profitPercent": "1.1",
+      "timestamp": "2026-12-06T23:44:01.323Z",
       "source": "albion-online-data.com",
       "verified": true
     }
