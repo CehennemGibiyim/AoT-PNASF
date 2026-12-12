@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-11T09:10:42.302Z",
+ "fetchedAt": "2026-12-12T05:48:22.708Z",
  "source": "albiononlinegrind.com",
  "weapons": [
   {
@@ -489,6 +489,58 @@
    ]
   },
   {
+   "id": "MAIN_AXE",
+   "name": "Battleaxe",
+   "builds": 11,
+   "skills": [
+    {
+     "slot": "E",
+     "id": "AXETHROW",
+     "count": 11
+    },
+    {
+     "slot": "Q",
+     "id": "RENDINGCOMBO",
+     "count": 10
+    },
+    {
+     "slot": "W",
+     "id": "AXEBOOST",
+     "count": 9
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_BLEEDCHANCE",
+     "count": 7
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_HEALTHCHANCE_MACE",
+     "count": 2
+    },
+    {
+     "slot": "W",
+     "id": "AXESMASH",
+     "count": 2
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_INCREASED_DAMAGE",
+     "count": 1
+    },
+    {
+     "slot": "Q",
+     "id": "RENDINGSPIN",
+     "count": 1
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_HEALTHCHANCE_AXE",
+     "count": 1
+    }
+   ]
+  },
+  {
    "id": "2H_DUALAXE_KEEPER",
    "name": "Bear Paws",
    "builds": 11,
@@ -593,48 +645,6 @@
     {
      "slot": "P",
      "id": "PASSIVE_ENERGYCHANCE_QUARTERSTAFF",
-     "count": 1
-    }
-   ]
-  },
-  {
-   "id": "MAIN_AXE",
-   "name": "Battleaxe",
-   "builds": 10,
-   "skills": [
-    {
-     "slot": "Q",
-     "id": "RENDINGCOMBO",
-     "count": 10
-    },
-    {
-     "slot": "E",
-     "id": "AXETHROW",
-     "count": 10
-    },
-    {
-     "slot": "W",
-     "id": "AXEBOOST",
-     "count": 8
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_BLEEDCHANCE",
-     "count": 7
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_HEALTHCHANCE_MACE",
-     "count": 2
-    },
-    {
-     "slot": "W",
-     "id": "AXESMASH",
-     "count": 2
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_INCREASED_DAMAGE",
      "count": 1
     }
    ]
@@ -1311,6 +1321,63 @@
    ]
   },
   {
+   "id": "MAIN_MACE",
+   "name": "Mace",
+   "builds": 7,
+   "skills": [
+    {
+     "slot": "E",
+     "id": "MACELEAP",
+     "count": 7
+    },
+    {
+     "slot": "Q",
+     "id": "SACRED_GROUND",
+     "count": 4
+    },
+    {
+     "slot": "W",
+     "id": "PBAOE_PULL",
+     "count": 3
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_STUNCHANCE",
+     "count": 3
+    },
+    {
+     "slot": "Q",
+     "id": "THREATENINGSMASH",
+     "count": 3
+    },
+    {
+     "slot": "W",
+     "id": "GROUNDSHAKER",
+     "count": 2
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_ENERGYCHANCE_MACE",
+     "count": 2
+    },
+    {
+     "slot": "W",
+     "id": "CHARGE_ROOT",
+     "count": 2
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_ENERGYCHANCE_HOLYSTAFF",
+     "count": 1
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_STUNCHANCE_QUARTERSTAFF",
+     "count": 1
+    }
+   ]
+  },
+  {
    "id": "2H_DUALSWORD",
    "name": "Dual Swords",
    "builds": 6,
@@ -1625,6 +1692,53 @@
    ]
   },
   {
+   "id": "2H_POLEHAMMER",
+   "name": "Polehammer ",
+   "builds": 6,
+   "skills": [
+    {
+     "slot": "E",
+     "id": "GROUNDBREAKER2",
+     "count": 6
+    },
+    {
+     "slot": "Q",
+     "id": "IRONBREAKER",
+     "count": 4
+    },
+    {
+     "slot": "W",
+     "id": "CHARGESLOWAE",
+     "count": 4
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_ENERGYCHANCE_HAMMER",
+     "count": 4
+    },
+    {
+     "slot": "W",
+     "id": "GEYSER",
+     "count": 2
+    },
+    {
+     "slot": "Q",
+     "id": "HAMMER_SHOVE",
+     "count": 2
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_ENERGYCHANCE_MACE",
+     "count": 1
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_HEALTHCHANCE_HAMMER",
+     "count": 1
+    }
+   ]
+  },
+  {
    "id": "2H_CLAYMORE_AVALON",
    "name": "Kingmaker",
    "builds": 6,
@@ -1828,58 +1942,6 @@
     {
      "slot": "E",
      "id": "DIVINE_JUMP",
-     "count": 1
-    }
-   ]
-  },
-  {
-   "id": "MAIN_MACE",
-   "name": "Mace",
-   "builds": 6,
-   "skills": [
-    {
-     "slot": "E",
-     "id": "MACELEAP",
-     "count": 6
-    },
-    {
-     "slot": "Q",
-     "id": "SACRED_GROUND",
-     "count": 4
-    },
-    {
-     "slot": "W",
-     "id": "PBAOE_PULL",
-     "count": 3
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_STUNCHANCE",
-     "count": 3
-    },
-    {
-     "slot": "W",
-     "id": "GROUNDSHAKER",
-     "count": 2
-    },
-    {
-     "slot": "Q",
-     "id": "THREATENINGSMASH",
-     "count": 2
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_ENERGYCHANCE_MACE",
-     "count": 2
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_ENERGYCHANCE_HOLYSTAFF",
-     "count": 1
-    },
-    {
-     "slot": "W",
-     "id": "CHARGE_ROOT",
      "count": 1
     }
    ]
@@ -2167,48 +2229,6 @@
     {
      "slot": "P",
      "id": "PASSIVE_ENERGYCHANCE_QUARTERSTAFF",
-     "count": 1
-    }
-   ]
-  },
-  {
-   "id": "2H_POLEHAMMER",
-   "name": "Polehammer ",
-   "builds": 5,
-   "skills": [
-    {
-     "slot": "E",
-     "id": "GROUNDBREAKER2",
-     "count": 5
-    },
-    {
-     "slot": "Q",
-     "id": "IRONBREAKER",
-     "count": 4
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_ENERGYCHANCE_HAMMER",
-     "count": 4
-    },
-    {
-     "slot": "W",
-     "id": "CHARGESLOWAE",
-     "count": 3
-    },
-    {
-     "slot": "W",
-     "id": "GEYSER",
-     "count": 2
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_ENERGYCHANCE_MACE",
-     "count": 1
-    },
-    {
-     "slot": "Q",
-     "id": "HAMMER_SHOVE",
      "count": 1
     }
    ]
@@ -2548,48 +2568,6 @@
     {
      "slot": "P",
      "id": "PASSIVE_INCREASED_DAMAGE",
-     "count": 1
-    }
-   ]
-  },
-  {
-   "id": "2H_SHAPESHIFTER_SET1",
-   "name": "Prowling Staff",
-   "builds": 4,
-   "skills": [
-    {
-     "slot": "Q",
-     "id": "SHAPE_Q_CONE_MELEE",
-     "count": 4
-    },
-    {
-     "slot": "E",
-     "id": "SHAPESHIFT_PANTHER",
-     "count": 4
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_SHAPESHIFT_ATTACK_BUFF",
-     "count": 3
-    },
-    {
-     "slot": "W",
-     "id": "SHAPE_W_POLYMORPH",
-     "count": 2
-    },
-    {
-     "slot": "W",
-     "id": "SHAPE_W_DAMAGE_AOE",
-     "count": 1
-    },
-    {
-     "slot": "W",
-     "id": "SHAPE_W_TETHERBEAM",
-     "count": 1
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_SHAPESHIFT_GATHER_CHARGES",
      "count": 1
     }
    ]
@@ -3233,6 +3211,48 @@
     {
      "slot": "W",
      "id": "MIMIC",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "2H_SHAPESHIFTER_SET1",
+   "name": "Prowling Staff",
+   "builds": 3,
+   "skills": [
+    {
+     "slot": "Q",
+     "id": "SHAPE_Q_CONE_MELEE",
+     "count": 3
+    },
+    {
+     "slot": "E",
+     "id": "SHAPESHIFT_PANTHER",
+     "count": 3
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_SHAPESHIFT_ATTACK_BUFF",
+     "count": 2
+    },
+    {
+     "slot": "W",
+     "id": "SHAPE_W_DAMAGE_AOE",
+     "count": 1
+    },
+    {
+     "slot": "W",
+     "id": "SHAPE_W_TETHERBEAM",
+     "count": 1
+    },
+    {
+     "slot": "W",
+     "id": "SHAPE_W_POLYMORPH",
+     "count": 1
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_SHAPESHIFT_GATHER_CHARGES",
      "count": 1
     }
    ]
