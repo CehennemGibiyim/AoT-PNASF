@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-12T05:48:22.708Z",
+ "fetchedAt": "2026-12-12T22:00:08.031Z",
  "source": "albiononlinegrind.com",
  "weapons": [
   {
@@ -5155,33 +5155,6 @@
     {
      "slot": "P",
      "id": "PASSIVE_BURN",
-     "count": 1
-    }
-   ]
-  },
-  {
-   "id": "2H_KNUCKLES_MORGANA",
-   "name": "Ravenstrike Cestus",
-   "builds": 1,
-   "skills": [
-    {
-     "slot": "Q",
-     "id": "SHOCKWAVE_PUNCH",
-     "count": 1
-    },
-    {
-     "slot": "W",
-     "id": "BACKHAND_KNOCKBACK",
-     "count": 1
-    },
-    {
-     "slot": "E",
-     "id": "GROWING_PUNCH",
-     "count": 1
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_KNUCKLE_COMBOBREAKER",
      "count": 1
     }
    ]
