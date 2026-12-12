@@ -27,5 +27,17 @@
       "Güncelleyici, indiricinin kabul etmeyeceği dosya adlarını artık seçmiyor.",
       "Paket toplama sırasında aynı ada sahip iki dosya varsa sessizce üzerine yazmak yerine hata veriyor."
     ]
+  },
+  "1.1.2": {
+    "ozet": "Piyasa verisi, sunucu bağlantısı ve önbellek hataları düzeltildi.",
+    "yenilikler": [
+      "Amerika (Amerika sunucusu) seçildiğinde doğru veri adresi kullanılıyor: west.albion-online-data.com."
+    ],
+    "duzeltmeler": [
+      "Aktif oyuncu sayısı artık uydurulmuyor; kaynak veri yoksa \"—\" ve açıklama gösteriliyor.",
+      "Altın fiyatı ve fiyat grafiği uydurulmuyor; veri yoksa alanlar boş kalıyor.",
+      "Servis çalışanı yalnızca gerçek API adreslerini önbelleğe alıyor ve yalnızca başarılı yanıtları saklıyor; önbellek sürümü v5 oldu.",
+      "Akıllı tarayıcı, sunucu adresi bulunamazsa varsayılan olarak Avrupa verisine düşüyor."
+    ]
   }
 }
