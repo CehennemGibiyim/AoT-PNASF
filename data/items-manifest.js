@@ -1,6 +1,6 @@
 // Generated item manifest
 window.AO_ITEMS_MANIFEST = {
-  "version": 77,
+  "version": 78,
   "mode": "category-chunks",
   "files": [
     "items-sword.js",
