@@ -1,20 +1,20 @@
 {
-  "lastUpdate": "2026-12-14T23:52:22.245Z",
+  "lastUpdate": "2026-12-18T17:04:30.348Z",
   "generatedBy": "market-api",
   "source": "https://europe.albion-online-data.com/api/v2/stats/prices",
   "opportunities": [
     {
-      "id": "market_T7_MOUNT_HORSE_Lymhurst_Martlock",
+      "id": "market_T7_BAG_Fort Sterling_Bridgewatch",
       "type": "flip",
-      "item": "T7_MOUNT_HORSE",
-      "itemName": "T7_MOUNT_HORSE",
-      "from": "Lymhurst",
-      "to": "Martlock",
-      "buyPrice": 460000,
-      "sellPrice": 512075,
-      "profit": 47909,
-      "profitPercent": "10.4",
-      "timestamp": "2026-12-14T23:52:22.245Z",
+      "item": "T7_BAG",
+      "itemName": "T7_BAG",
+      "from": "Fort Sterling",
+      "to": "Bridgewatch",
+      "buyPrice": 100000,
+      "sellPrice": 102573,
+      "profit": 2367,
+      "profitPercent": "2.4",
+      "timestamp": "2026-12-18T17:04:30.348Z",
       "source": "albion-online-data.com",
       "verified": true
     }
