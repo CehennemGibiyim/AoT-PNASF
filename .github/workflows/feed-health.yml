@@ -62,3 +62,11 @@ jobs:
           else
             echo "Açık feed-health issue yok — sorun yok."
           fi
+
+      # Sorun varsa iş SONUNDA kırmızıya döner (issue açıldıktan sonra);
+      # dashboard'da da görünür sinyal.
+      - name: Kırmızı sinyal
+        if: steps.health.outputs.ok == 'false'
+        run: |
+          echo "Feed sağlığı bozuk — issue açıldı/güncellendi."
+          exit 1
