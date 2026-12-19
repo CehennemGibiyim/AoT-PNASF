@@ -165,7 +165,8 @@ function steamRssItems(xml) {
     if (items.length >= 8) break;
     const baslik = cdataTemizle((blok.match(/<title>([\s\S]*?)<\/title>/i) || [])[1]);
     if (!baslik || baslik.length < 8) continue;
-    const link = String((blok.match(/<link>([\s\S]*?)<\/link>/i) || [])[1] || '').trim();
+    // Steam RSS <link> alanını da CDATA ile sarar — temizlenmeli
+    const link = cdataTemizle((blok.match(/<link>([\s\S]*?)<\/link>/i) || [])[1]).trim();
     const pub = String((blok.match(/<pubDate>([\s\S]*?)<\/pubDate>/i) || [])[1] || '').trim();
     const resmi = (blok.match(/https?:\/\/albiononline\.com\/(?:news|update|changelog)\/[A-Za-z0-9\-_/]+/i) || [])[0];
     const url = resmi || link;
