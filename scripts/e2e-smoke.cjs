@@ -128,6 +128,20 @@ async function main() {
     sayfa = await context.newPage();
 
     sayfa.on('pageerror', (hata) => hatalar.push(`Yakalanmamış istisna: ${hata.message}`));
+
+    // Şüpheli üçüncü taraf isteklerini izle (firebase/gstatic vb. kaynağı bulmak için)
+    sayfa.on('request', (istek) => {
+      const u = istek.url();
+      if (/gstatic|firebase|googletagmanager|google-analytics/.test(u)) {
+        let cerceve = '?';
+        try {
+          cerceve = istek.frame() === sayfa.mainFrame() ? 'ANA-SAYFA' : `frame:${istek.frame().url()}`;
+        } catch (_) { /* yarım istek */ }
+        const iz = `${u.slice(0, 140)} [${cerceve.slice(0, 120)}]`;
+        console.log('  🔎 şüpheli istek:', iz);
+        bildir('notice', `E2E iz: ${iz}`);
+      }
+    });
     sayfa.on('console', (msg) => {
       if (msg.type() !== 'error') return;
       const metin = msg.text();
@@ -194,6 +208,21 @@ async function main() {
       });
       if (!acik) hatalar.push('Haritalar sekmesine geçiş yapılamadı');
       else notlar.push('Haritalar sekme geçişi ✓');
+    }
+
+    // Hata varsa sayfa hâlâ açıkken kanıt topla (hangi frame/script yükledi?)
+    if (hatalar.length) {
+      try {
+        const kanit = await sayfa.evaluate(() =>
+          JSON.stringify({
+            url: location.href,
+            firebaseScripts: [...document.scripts].map((s) => s.src).filter((s) => /gstatic|firebase/.test(s)),
+            iframes: [...document.querySelectorAll('iframe')].map((f) => f.src).slice(0, 8),
+            scriptSayisi: document.scripts.length,
+          })
+        );
+        hatalar.push(`Sayfa kanıtı: ${kanit.slice(0, 500)}`);
+      } catch (_) { /* evaluate kapalı olabilir */ }
     }
   } finally {
     await acilmis.tarayici.close().catch(() => {});
