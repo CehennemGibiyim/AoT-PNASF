@@ -6,18 +6,25 @@ on:
     - cron: '0 3 * * *'
   workflow_dispatch:
 
+# Veri yazan tüm botlar tek grupta sıraya girer; aynı anda push edip
+# non-fast-forward hatası almaları engellenir.
+concurrency:
+  group: bot-data-writes
+  cancel-in-progress: false
+
 jobs:
   update-game-data:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      actions: write
 
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '20'
 
@@ -39,7 +46,7 @@ jobs:
           tar -czf "${backup_name}.tar.gz" "$backup_name"
 
       - name: Upload pre-update backup
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: aot-pnasf-pre-update-${{ github.run_id }}
           path: aot-pnasf-pre-update-${{ github.run_id }}.tar.gz
@@ -59,13 +66,36 @@ jobs:
         run: npm run quality
 
       - name: Commit Updated Game Data
+        id: commit
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/items-data.js data/items-*.js data/items-weight.json data/spells-data.json data/sync-info.json locales/tr-official.json locales/tr-official-*.json
           if git diff --staged --quiet; then
             echo "Güncel veri değişmedi."
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git commit -m "chore(data): update Albion items, weights, spells and Turkish names"
+          git pull --rebase
           git push
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+      # Bot push'ları GITHUB_TOKEN ile yapıldığı için `on: push` deploy'u
+      # tetiklemez (GitHub kuralı); canlı site bot verisini bu yüzden
+      # güncelleyemiyordu. Veri değişikliği bilinçli olarak dispatch edilir.
+      # GitHub Pages saatlik ~10 yayın sınırı için en az 10 dk aralıkla.
+      - name: Deploy tetikle
+        if: steps.commit.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          son=$(gh run list --workflow=deploy.yml -L1 --json createdAt --jq '.[0].createdAt' 2>/dev/null || true)
+          if [ -n "$son" ]; then
+            gecen=$(( $(date +%s) - $(date -u -d "$son" +%s 2>/dev/null || echo 0) ))
+            if [ "$gecen" -lt 600 ]; then
+              echo "Son deploy ${gecen} sn önce (<10 dk) — atlandı; sonraki veri koşusu tekrar deneyecek."
+              exit 0
+            fi
+          fi
+          gh workflow run deploy.yml -f data-only=true
+          echo "✅ deploy.yml tetiklendi"

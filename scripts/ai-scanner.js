@@ -55,13 +55,17 @@ function loadItems() {
   }
 }
 
-async function fetchText(url) {
+// Albion'un haber sayfası bot User-Agent'larını engelleyebiliyor (Cloudflare);
+// HTML sayfası tarayıcı kimliğiyle, fiyat API'si bot kimliğiyle çekilir.
+const BROWSER_UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36';
+
+async function fetchText(url, userAgent = 'AoT-PNASF/verified-scanner') {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT);
   try {
     const response = await fetch(url, {
       signal: controller.signal,
-      headers: { 'User-Agent': 'AoT-PNASF/verified-scanner', Accept: 'application/json,text/html' }
+      headers: { 'User-Agent': userAgent, Accept: 'application/json,text/html' }
     });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     return await response.text();
@@ -118,20 +122,32 @@ function buildOpportunities(rows) {
 }
 
 function stripHtml(value) {
-  return value.replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/&#39;|&apos;/g, "'")
-    .replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim();
+  return value.replace(/<[^>]*>/g, ' ')
+    .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+    .replace(/&#39;|&#x27;|&apos;/g, "'").replace(/&quot;/g, '"')
+    .replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
 async function fetchOfficialNews() {
-  const html = await fetchText(NEWS_URL);
+  // Tarayıcı kimliğiyle dene; engellenirse bot kimliğiyle tekrar dene.
+  let html;
+  try {
+    html = await fetchText(NEWS_URL, BROWSER_UA);
+  } catch (_) {
+    html = await fetchText(NEWS_URL);
+  }
   const seen = new Set();
   const items = [];
-  const pattern = /<a[^>]+href=["'](\/news\/[^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi;
+  // Yalnızca göreli /news/ bağlantıları değil, sayfada mutlak olarak da
+  // verilen tüm haber bağlantıları yakalanır (sayfa şeması değişse bile).
+  const pattern = /<a[^>]+href=["']([^"'\s]*\/news\/[^"'\s]*)["'][^>]*>([\s\S]*?)<\/a>/gi;
   let match;
   while ((match = pattern.exec(html)) && items.length < 8) {
     const title = stripHtml(match[2]);
-    const url = new URL(match[1], NEWS_URL).toString();
-    if (title.length < 8 || seen.has(url) || /read more|devamını oku/i.test(title)) continue;
+    if (title.length < 8 || /read more|devamını oku/i.test(title)) continue;
+    let url;
+    try { url = new URL(match[1], NEWS_URL).toString(); } catch (_) { continue; }
+    if (seen.has(url)) continue;
     seen.add(url);
     items.push({ title, type: 'official-news', summary: 'Albion Online resmi haber kaynağı', date: new Date().toISOString(), url, verified: true });
   }
@@ -154,16 +170,28 @@ async function main() {
     console.warn('[Scanner] Piyasa verisi alınamadı; eski fırsat verisi korunuyor:', error.message);
   }
 
+  // Haber feed'i: sessizce eski hâlinde kalmaması için durum feed.json'a
+  // yazılır; ancak aynı hata tekrar ediyorsa dosya değiştirilmez (gereksiz
+  // bot commit'i üretmemek için).
+  const feedDurumuGuncelle = (yeniDurum, extra = {}) => {
+    const mevcut = readJson(FEED_FILE, { items: [] });
+    if (mevcut.status === yeniDurum && (extra.lastError || '') === (mevcut.lastError || '')) return;
+    writeJson(FEED_FILE, { ...mevcut, source: NEWS_URL, status: yeniDurum, ...extra });
+    console.error(`[Scanner] Feed durumu güncellendi: ${yeniDurum}${extra.lastError ? ` (${extra.lastError})` : ''}`);
+  };
+
   try {
     const news = await fetchOfficialNews();
     if (news.length) {
-      writeJson(FEED_FILE, { lastUpdate: new Date().toISOString(), source: NEWS_URL, items: news });
+      writeJson(FEED_FILE, { lastUpdate: new Date().toISOString(), source: NEWS_URL, status: 'ok', items: news });
       console.log(`[Scanner] ${news.length} resmi haber kaydedildi.`);
     } else {
-      console.warn('[Scanner] Resmi haber başlığı bulunamadı; mevcut feed korunuyor.');
+      console.error('[Scanner] Resmi haber başlığı bulunamadı — sayfa şeması değişmiş olabilir.');
+      feedDurumuGuncelle('no_items_found');
     }
   } catch (error) {
-    console.warn('[Scanner] Resmi haber alınamadı; mevcut feed korunuyor:', error.message);
+    console.error('[Scanner] Resmi haber alınamadı:', error.message);
+    feedDurumuGuncelle('fetch_error', { lastError: error.message });
   }
 }
 

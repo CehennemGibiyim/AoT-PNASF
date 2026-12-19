@@ -7,14 +7,17 @@
     "build": "vite build",
     "typecheck": "tsc --noEmit",
     "test": "npm run typecheck && npm run validate && npm run quality && npm run test:desktop && node scripts/test-release-notes.cjs",
+    "test:e2e": "node scripts/e2e-smoke.cjs",
     "validate": "node scripts/validate-project.cjs",
     "validate:generated": "node scripts/validate-project.cjs --generated",
     "quality": "node scripts/check-quality.cjs",
+    "health": "node scripts/feed-health.cjs",
     "test:desktop": "node desktop/scripts/test-serve.cjs && node desktop/scripts/test-collect.cjs && node desktop/scripts/test-update.cjs",
     "windows:installer": "powershell -NoProfile -ExecutionPolicy Bypass -File desktop/scripts/build-windows.ps1",
     "windows:collect": "node desktop/scripts/collect-windows.mjs",
     "split-locales": "node scripts/split-locales.cjs",
     "dev": "vite",
+    "prepare": "git config core.hooksPath .githooks 2>/dev/null || true",
     "preview": "vite preview --port 3000 --host 0.0.0.0",
     "update-feed": "node scripts/pvp-fetcher.cjs",
     "maps:fetch": "node scripts/zone-maps-fetcher.cjs",
@@ -47,6 +50,7 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.6",
+    "playwright": "^1.66.1",
     "typescript": "^5.9.3",
     "vite": "^8.3.5"
   }

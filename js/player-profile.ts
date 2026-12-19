@@ -1,5 +1,8 @@
 // AoT-PNASF — Oyuncu & Lonca Profili (Atölye → Oyuncu)
 //
+// Dış kaynaklı ad/lonca/ittifak metinleri escapeHtml ile kaçırılır (XSS).
+import { escapeHtml } from './dom-utils';
+//
 // Resmî Albion gameinfo API'sinden oyuncu/lonca arar, istatistik kartı ve son
 // kill/death akışını gösterir. Fame geçmişi tarayıcıda günlük anlık görüntü
 // olarak saklanır (localStorage) ve mini grafikle çizilir — sunucu tarafında
@@ -108,7 +111,7 @@ function olaySatiri(ev: any, tip: 'kill' | 'death'): string {
   const zaman = ev.TimeStamp ? new Date(ev.TimeStamp).toLocaleString('tr-TR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '';
   return `<div style="display:flex;justify-content:space-between;gap:10px;padding:5px 10px;font-size:12px;border-bottom:1px solid rgba(255,255,255,0.05)">
     <span style="color:${tip === 'kill' ? '#00d4aa' : '#ff6b6b'};white-space:nowrap">${tip === 'kill' ? '⚔ öldürdü' : '☠ öldü'}</span>
-    <span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${karsi?.Name || '—'}${karsi?.GuildName ? ` <span style="color:var(--text-muted);font-size:10px">[${karsi.GuildName}]</span>` : ''}</span>
+    <span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escapeHtml(karsi?.Name || '—')}${karsi?.GuildName ? ` <span style="color:var(--text-muted);font-size:10px">[${escapeHtml(karsi.GuildName)}]</span>` : ''}</span>
     <span style="color:#d4af37;white-space:nowrap">★ ${sayi(fame)}</span>
     <span style="color:var(--text-muted);white-space:nowrap;font-size:10px">${zaman}</span>
   </div>`;
@@ -136,12 +139,12 @@ async function profilCiz(oyuncu: any): Promise<void> {
 
   kutu.innerHTML = `
     <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap">
-      <div style="width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,#d4af37,#8a6d1f);display:flex;align-items:center;justify-content:center;font-weight:900;color:#141006">${(oyuncu.Name || '?').slice(0, 2).toUpperCase()}</div>
+      <div style="width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,#d4af37,#8a6d1f);display:flex;align-items:center;justify-content:center;font-weight:900;color:#141006">${escapeHtml(String(oyuncu.Name || '?').slice(0, 2).toUpperCase())}</div>
       <div>
-        <div style="font-size:16px;font-weight:800">${oyuncu.Name}</div>
+        <div style="font-size:16px;font-weight:800">${escapeHtml(oyuncu.Name)}</div>
         <div style="font-size:11px;color:var(--text-muted)">
-          ${oyuncu.GuildName ? `${oyuncu.GuildName}` : (dil() === 'tr' ? 'Loncasız' : 'No guild')}
-          ${oyuncu.AllianceName ? ` · ${oyuncu.AllianceName}` : ''}
+          ${oyuncu.GuildName ? `${escapeHtml(oyuncu.GuildName)}` : (dil() === 'tr' ? 'Loncasız' : 'No guild')}
+          ${oyuncu.AllianceName ? ` · ${escapeHtml(oyuncu.AllianceName)}` : ''}
         </div>
       </div>
     </div>
@@ -189,8 +192,8 @@ async function loncaCiz(lonca: any): Promise<void> {
 
   kutu.innerHTML = `
     <div style="margin-bottom:10px">
-      <div style="font-size:16px;font-weight:800">${lonca.Name}</div>
-      <div style="font-size:11px;color:var(--text-muted)">${lonca.AllianceName || (dil() === 'tr' ? 'İttifaksız' : 'No alliance')}</div>
+      <div style="font-size:16px;font-weight:800">${escapeHtml(lonca.Name)}</div>
+      <div style="font-size:11px;color:var(--text-muted)">${escapeHtml(lonca.AllianceName || (dil() === 'tr' ? 'İttifaksız' : 'No alliance'))}</div>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
       ${kart('Üye', sayi(lonca.MemberCount))}
@@ -202,9 +205,9 @@ async function loncaCiz(lonca: any): Promise<void> {
       <div style="padding:6px 10px;font-size:10px;text-transform:uppercase;color:var(--text-muted);border-bottom:1px solid rgba(255,255,255,0.1)">Üyeler (kill fame sırasıyla ilk 25)</div>
       ${uyeler.slice().sort((a, b) => (b.KillFame || 0) - (a.KillFame || 0)).slice(0, 25).map((u) => `
         <div style="display:grid;grid-template-columns:1fr 100px 70px;gap:8px;padding:5px 10px;font-size:12px;border-bottom:1px solid rgba(255,255,255,0.05)">
-          <span>${u.Name}</span>
+          <span>${escapeHtml(u.Name)}</span>
           <span style="text-align:right;color:#d4af37">★ ${sayi(u.KillFame)}</span>
-          <span style="text-align:right;color:var(--text-muted)">${u.GuildRole || ''}</span>
+          <span style="text-align:right;color:var(--text-muted)">${escapeHtml(u.GuildRole || '')}</span>
         </div>`).join('') || '<div style="padding:10px;font-size:11px;color:var(--text-muted)">Üye listesi alınamadı.</div>'}
     </div>
   `;

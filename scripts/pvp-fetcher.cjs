@@ -8,6 +8,11 @@ const path  = require('path');
 // Repo kök klasörüne göre output path
 const OUTPUT = path.resolve(__dirname, '..', 'data', 'pvp-feed.json');
 const META_OUTPUT = path.resolve(__dirname, '..', 'data', 'meta-craft.json');
+// Çevrimdışı yedek arama dizisi: proxy'ler/gameinfo erişilemezken pvp.ts
+// bu dosyadan oyuncu arar (son 7 günde kill feed'inde görülen oyuncular).
+const SEARCH_INDEX = path.resolve(__dirname, '..', 'data', 'search-index.json');
+const INDEX_PENCERE_MS = 7 * 24 * 60 * 60 * 1000; // 7 gün
+const INDEX_TAVAN = 3000;
 
 // Craft meta istatistikleri için sunucu başına çekilecek sayfa sayısı.
 // gameinfo /events en fazla 51 kayıt döndürüyor; 6 sayfa ≈ 300 kill.
@@ -84,6 +89,82 @@ function cleanKill(e) {
     killerEquipment: cleanEq(e.Killer?.Equipment),
     partySize:      (e.GroupMembers?.length || 0) + 1,
   };
+}
+
+// Kill event'lerindeki oyunculardan arama dizisi kayıtları üretir:
+// [id, ad, lonca, ittifak, IP, son görülme] — pvp.ts yedek araması bunu kullanır.
+function collectSightings(events) {
+  const byId = new Map();
+  for (const e of events) {
+    const ts = e.TimeStamp || '';
+    for (const [kim, oldurdu] of [[e.Killer, true], [e.Victim, false]]) {
+      if (!kim || !kim.Id || !kim.Name) continue;
+      const id = String(kim.Id);
+      let p = byId.get(id);
+      if (!p) {
+        p = { id, name: kim.Name, guild: '', alliance: '', ip: 0, lastSeen: '' };
+        byId.set(id, p);
+      }
+      const ip = Math.round(kim.AverageItemPower || 0);
+      if (ip > p.ip) p.ip = ip;
+      if (!p.lastSeen || ts >= p.lastSeen) {
+        p.lastSeen = ts;
+        p.name = kim.Name;
+        p.guild = kim.GuildName || p.guild;
+        p.alliance = kim.AllianceName || p.alliance;
+        if (ip > p.ip) p.ip = ip;
+      }
+      void oldurdu;
+    }
+  }
+  return [...byId.values()];
+}
+
+// Sunucu görülmelerini eski dizinle birleştirir, 7 günlük pencereyi uygular,
+// lastSeen'i saate yuvarlar (her 5 dakikada bir değişip commit'i şişirmesin)
+// ve içerik anlamlı biçimde değişmedikçe dosyayı yeniden yazmaz.
+function mergeSearchIndex(result) {
+  const simdi = Date.now();
+  let eski = {};
+  try { eski = JSON.parse(fs.readFileSync(SEARCH_INDEX, 'utf8')); } catch (_) { /* ilk çalıştırma */ }
+  const byId = new Map();
+  for (const p of Array.isArray(eski.players) ? eski.players : []) {
+    if (p && p.id) byId.set(String(p.id), p);
+  }
+  for (const srv of Object.values(result.servers)) {
+    if (!srv) continue;
+    for (const p of srv.playerSightings || []) {
+      const mevcut = byId.get(p.id);
+      if (!mevcut) { byId.set(p.id, { ...p }); continue; }
+      if ((p.lastSeen || '') >= (mevcut.lastSeen || '')) {
+        byId.set(p.id, { ...p, ip: Math.max(p.ip || 0, mevcut.ip || 0) });
+      } else {
+        mevcut.ip = Math.max(mevcut.ip || 0, p.ip || 0);
+      }
+    }
+    delete srv.playerSightings; // feed dosyasına sızmaz (meta gibi)
+  }
+  const oyuncular = [...byId.values()]
+    .filter((p) => {
+      const t = Date.parse(p.lastSeen || '');
+      return Number.isFinite(t) && simdi - t < INDEX_PENCERE_MS;
+    })
+    .map((p) => ({ ...p, lastSeen: (p.lastSeen || '').slice(0, 13) + ':00:00.000Z' }))
+    .sort((a, b) => (b.lastSeen || '').localeCompare(a.lastSeen || ''))
+    .slice(0, INDEX_TAVAN);
+
+  const yeni = { generatedAt: new Date().toISOString(), window: '7d', players: oyuncular };
+  const yeniMetin = JSON.stringify(yeni, null, 1);
+  let eskiMetin = '';
+  try { eskiMetin = fs.readFileSync(SEARCH_INDEX, 'utf8'); } catch (_) { /* yok */ }
+  const normalize = (m) => m.replace(/"generatedAt":\s*"[^"]*",?\s*/g, '');
+  if (normalize(yeniMetin) !== normalize(eskiMetin)) {
+    fs.mkdirSync(path.dirname(SEARCH_INDEX), { recursive: true });
+    fs.writeFileSync(SEARCH_INDEX, yeniMetin, 'utf8');
+    console.log(`\n🔎 Arama dizini → ${oyuncular.length} oyuncu (7 gün)`);
+  } else {
+    console.log('\n🔎 Arama dizini değişmedi');
+  }
 }
 
 function cleanBattle(b) {
@@ -179,6 +260,8 @@ async function fetchServer(key, hostname) {
         .sort((a,b) => (b.TotalVictimKillFame||0) - (a.TotalVictimKillFame||0))
         .slice(0, 20).map(cleanKill).filter(Boolean);
       d.ok = true;
+      // Çevrimdışı yedek arama dizini için görülmeler (main'de birleştirilir)
+      d.playerSightings = collectSightings(events);
 
       // Ölen / öldüren tarafı için ekipman kullanım istatistikleri
       const victimSide = newSideStats();
@@ -249,6 +332,7 @@ async function main() {
   }
 
   fs.mkdirSync(path.dirname(OUTPUT), { recursive: true });
+  mergeSearchIndex(result); // playerSightings'ı tüketir ve feed'e yazmaz
   fs.writeFileSync(OUTPUT, JSON.stringify(result, null, 2), 'utf8');
   if (Object.keys(meta.servers).length) {
     fs.writeFileSync(META_OUTPUT, JSON.stringify(meta, null, 1), 'utf8');

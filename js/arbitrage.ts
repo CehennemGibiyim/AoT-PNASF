@@ -1,3 +1,4 @@
+import { escapeHtml } from './dom-utils';
 // Güvenli market JSON fetch — market-network.js yoksa doğrudan fetch'e düşer.
 async function fetchMarketJson(url, timeoutMs = 15000) {
     if (typeof window.fetchWithProxies === 'function') {
@@ -1663,7 +1664,7 @@ function loadArbitrageModule() {
             renderOppTable();
         } catch(e) {
             console.error('Fetch error:', e);
-            document.getElementById('oppTableBody').innerHTML = `<tr><td colspan="5" class="text-center p-8 text-red-400">Veri çekilemedi: ${e.message}</td></tr>`;
+            document.getElementById('oppTableBody').innerHTML = `<tr><td colspan="5" class="text-center p-8 text-red-400">Veri çekilemedi: ${escapeHtml(e.message)}</td></tr>`;
         } finally {
             loading.classList.add('hidden');
         }

@@ -5774,5 +5774,21 @@
     "zh": "此城市可制作的物品（T4 预览）",
     "id": "Item yang Bisa Dibuat di Kota Ini (pratinjau T4)",
     "ar": "العناصر القابلة للتصنيع في هذه المدينة (معاينة T4)"
+  },
+  "crafting-metaCraft": {
+    "tr": "Meta Craft",
+    "en": "Meta Craft",
+    "ru": "Meta Craft",
+    "de": "Meta Craft",
+    "fr": "Meta Craft",
+    "pl": "Meta Craft",
+    "pt": "Meta Craft",
+    "es": "Meta Craft",
+    "kr": "Meta Craft",
+    "it": "Meta Craft",
+    "ja": "Meta Craft",
+    "zh": "Meta Craft",
+    "id": "Meta Craft",
+    "ar": "Meta Craft"
   }
 }

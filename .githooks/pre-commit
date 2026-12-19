@@ -1,0 +1,20 @@
+#!/bin/sh
+# Yerel commit öncesi hızlı kontrol (~5 sn): typecheck + validate.
+# Atlamak için:  SKIP_HOOKS=1 git commit ...
+# Kurulum: npm install (prepare betiği `git config core.hooksPath .githooks` çalıştırır)
+
+if [ "${SKIP_HOOKS:-}" = "1" ]; then
+  echo "pre-commit: atlandı (SKIP_HOOKS=1)"
+  exit 0
+fi
+
+echo "pre-commit: typecheck + validate..."
+if ! npm run typecheck; then
+  echo "❌ typecheck başarısız — commit engellendi."
+  exit 1
+fi
+if ! npm run validate; then
+  echo "❌ validate başarısız — commit engellendi."
+  exit 1
+fi
+echo "pre-commit: ✓"
