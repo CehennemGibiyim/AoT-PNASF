@@ -130,11 +130,21 @@
         });
         
         if (response.ok) {
-          const data = await response.json();
-          if (data.topKills && Array.isArray(data.topKills)) {
+          const data: any = await response.json();
+          // İki şema desteklenir:
+          //  - pvp-fetcher.cjs : { fetchedAt, servers: { us, eu, asia: { topKills } } }
+          //  - pvp-fencher.cjs : { topKills: [...] } (kök düzeyde)
+          let topKills: any[] = [];
+          if (Array.isArray(data.topKills)) {
+            topKills = data.topKills;
+          } else if (data.servers && typeof data.servers === 'object') {
+            topKills = Object.values(data.servers as Record<string, any>)
+              .flatMap(sunucu => (sunucu && Array.isArray(sunucu.topKills) ? sunucu.topKills : []));
+          }
+          if (topKills.length) {
             // PvP feed'ini ilgili modüle bildir
             window.dispatchEvent(new CustomEvent('pvp-feed-updated', { 
-              detail: data 
+              detail: { ...data, topKills, fetchedAt: data.fetchedAt || data.lastUpdate || null }
             }));
           }
         }
@@ -149,15 +159,31 @@
       if (!banner || !items.length) return;
       
       const latestNews = items.slice(0, 3);
-      const html = latestNews.map(item => `
+      const html = latestNews.map(item => {
+        // Dış kaynaklı başlık/URL güvenli hâle getirilir (XSS koruması)
+        const url = (typeof item.url === 'string' && /^https?:\/\//i.test(item.url)) ? item.url : null;
+        if (!url) return '';
+        const baslik = this.escapeText(item.title);
+        return `
         <span class="inline-flex items-center mx-4">
           <span class="bg-albion-accent/20 text-albion-accent px-2 py-0.5 rounded text-[10px] font-bold mr-2">HABER</span>
-          <a href="${item.url}" target="_blank" class="text-gray-300 hover:text-white transition-colors">${item.title}</a>
+          <a href="${url}" target="_blank" rel="noopener noreferrer" class="text-gray-300 hover:text-white transition-colors">${baslik}</a>
           <span class="text-gray-500 text-[10px] ml-2">${this.timeAgo(item.date)}</span>
         </span>
-      `).join('');
+      `;}).filter(Boolean).join('');
       
-      banner.innerHTML = html;
+      if (html) banner.innerHTML = html;
+    },
+
+    // Basit HTML kaçışı (küçük metinler için; dom-utils ile aynı kural)
+    escapeText(deger) {
+      if (deger === null || deger === undefined) return '';
+      return String(deger)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     },
 
     // Ticker'ı başlat - DISABLED: main.js'teki API tabanlı ticker kullanılıyor
@@ -187,13 +213,13 @@
           <span class="${typeInfo.bg} ${typeInfo.color} border ${typeInfo.color.replace('text', 'border')}/30 px-2 py-0.5 rounded text-[10px] font-black tracking-wider mr-2">
             <i class="fa-solid ${typeInfo.icon} mr-1"></i>${typeInfo.text}
           </span>
-          <span class="font-bold text-white">${opp.itemName}</span>
+          <span class="font-bold text-white">${this.escapeText(opp.itemName)}</span>
           <span class="text-gray-400 mx-2">→</span>
-          <span class="${typeInfo.color}">${opp.from}</span>
+          <span class="${typeInfo.color}">${this.escapeText(opp.from)}</span>
           <span class="text-gray-500 mx-1">→</span>
-          <span class="${typeInfo.color}">${opp.to}</span>
-          <span class="text-green-400 font-bold ml-2">+${opp.profit.toLocaleString()}🥈</span>
-          <span class="text-green-400/70 text-[10px] ml-1">(%${opp.profitPercent})</span>
+          <span class="${typeInfo.color}">${this.escapeText(opp.to)}</span>
+          <span class="text-green-400 font-bold ml-2">+${Number(opp.profit || 0).toLocaleString()}🥈</span>
+          <span class="text-green-400/70 text-[10px] ml-1">(%${this.escapeText(opp.profitPercent)})</span>
         </span>
       `;
     },

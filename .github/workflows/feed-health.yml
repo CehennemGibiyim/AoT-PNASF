@@ -1,0 +1,17 @@
+name: Feed Sağlığı
+
+# Botların veriyi sessizce güncellemeyi bırakmasını engeller: feed'ler
+# bayat/boşsa bu iş kırmızı yanar (repo sahibine bildirim gider).
+on:
+  schedule:
+    - cron: '30 */6 * * *' # her 6 saatte bir
+  workflow_dispatch:
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Feed sağlığını denetle
+        run: node scripts/feed-health.cjs

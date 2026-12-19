@@ -11,6 +11,12 @@ on:
         required: false
         default: '16'
 
+# Veri yazan tüm botlar tek grupta sıraya girer; aynı anda push edip
+# non-fast-forward hatası almaları engellenir.
+concurrency:
+  group: bot-data-writes
+  cancel-in-progress: false
+
 jobs:
   sync-builds:
     runs-on: ubuntu-latest
@@ -42,4 +48,5 @@ jobs:
             exit 0
           fi
           git commit -m "chore(data): sync community build library and weapon skill map"
+          git pull --rebase
           git push

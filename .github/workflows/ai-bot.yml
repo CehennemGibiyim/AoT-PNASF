@@ -5,6 +5,12 @@ on:
     - cron: '0 */6 * * *'  # Her 6 saatte bir
   workflow_dispatch:  # Manuel tetikleme desteği
 
+# Veri yazan tüm botlar tek grupta sıraya girer; aynı anda push edip
+# non-fast-forward hatası almaları engellenir.
+concurrency:
+  group: bot-data-writes
+  cancel-in-progress: false
+
 jobs:
   update-feed:
     runs-on: ubuntu-latest
@@ -40,6 +46,7 @@ jobs:
           fi
           
           git commit -m "🤖 AI Bot: Otomatik veri güncellemesi [$(date +'%Y-%m-%d %H:%M')]"
+          git pull --rebase
           git push
           
           echo "✅ Değişiklikler commitlendi ve push edildi"

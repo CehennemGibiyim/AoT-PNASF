@@ -11,7 +11,8 @@ permissions:
   contents: write
 
 concurrency:
-  group: ao-archive
+  # Arşiv de bir veri yazarı; diğer botlarla aynı grupta sıraya girer.
+  group: bot-data-writes
   cancel-in-progress: false
 
 jobs:
@@ -42,4 +43,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/archive
           git commit -m "chore(archive): savaş, meta ve fame snapshot'ı [$(date -u +%Y-%m-%d)]"
+          git pull --rebase
           git push

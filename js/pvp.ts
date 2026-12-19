@@ -1,3 +1,5 @@
+import { escapeHtml, sanitizeAssetId } from './dom-utils';
+
 function initPvpModule() {
   const container = document.getElementById('pvpApp');
   if (!container) return;
@@ -227,14 +229,14 @@ function initPvpModule() {
     const spells = [...(item.ActiveSpells || []), ...(item.PassiveSpells || [])].filter(s => s && s !== "null" && s !== "");
     if (spells.length > 0) {
       spellsHtml = `<div class="flex mt-1.5 w-full justify-center gap-0.5">` + 
-        spells.map(s => `<img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" class="w-4 h-4 md:w-4 md:h-4 rounded-sm border border-gray-600 bg-black shadow-sm hover:scale-150 transition-transform origin-top z-20" title="${s}" data-spell="${s}">`).join('') +
+        spells.map(s => `<img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" class="w-4 h-4 md:w-4 md:h-4 rounded-sm border border-gray-600 bg-black shadow-sm hover:scale-150 transition-transform origin-top z-20" title="${escapeHtml(s)}" data-spell="${sanitizeAssetId(s)}">`).join('') +
         `</div>`;
     }
 
     return `
       <div class="flex flex-col items-center flex-shrink-0 w-12 md:w-14">
          <div class="w-full aspect-square bg-gradient-to-br from-[#1a2233] to-[#0a0d14] border ${borderClass} rounded shadow-lg relative flex items-center justify-center group p-0.5">
-           <img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" class="w-full h-full object-contain drop-shadow-md group-hover:scale-110 transition-transform" title="${item.Type}" data-item="${item.Type}" data-quality="${item.Quality || 1}" data-size="${size}">
+           <img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" class="w-full h-full object-contain drop-shadow-md group-hover:scale-110 transition-transform" title="${escapeHtml(item.Type)}" data-item="${sanitizeAssetId(item.Type)}" data-quality="${Number(item.Quality) || 1}" data-size="${size}">
            ${teBadge}
            ${item.Count > 1 ? `<div class="absolute top-0 right-0 text-[10px] text-white font-black drop-shadow-[0_2px_2px_rgba(0,0,0,1)] pr-1">${item.Count}</div>` : ''}
          </div>
@@ -297,11 +299,11 @@ function initPvpModule() {
            <div class="flex flex-col xl:flex-row justify-between items-start xl:items-center gap-4">
               <div class="flex flex-col flex-1">
                  <div class="text-blue-400 font-black text-lg flex items-center tracking-wide">
-                    <i class="fa-solid fa-khanda mr-2 text-blue-500/70"></i> ${killer.Name}
+                    <i class="fa-solid fa-khanda mr-2 text-blue-500/70"></i> ${escapeHtml(killer.Name)}
                  </div>
                  <div class="flex items-center text-xs text-gray-400 mt-1 space-x-3">
                     <span class="bg-gray-800 border border-gray-600 px-2 py-0.5 rounded text-white font-bold" title="Item Power"><i class="fa-solid fa-bolt text-albion-accent mr-1"></i>${Math.round(killer.AverageItemPower || 0)} IP</span>
-                    ${killer.GuildName ? `<span title="Lonca"><i class="fa-solid fa-shield-halved text-gray-500 mr-1"></i>${killer.GuildName}</span>` : ''}
+                    ${killer.GuildName ? `<span title="Lonca"><i class="fa-solid fa-shield-halved text-gray-500 mr-1"></i>${escapeHtml(killer.GuildName)}</span>` : ''}
                     ${(isMyWin && myDamage > 0) ? `<span class="text-green-400 font-bold" title="Verilen Hasar"><i class="fa-solid fa-fire mr-1"></i>${myDamage} Dmg</span>` : ''}
                  </div>
               </div>
@@ -317,11 +319,11 @@ function initPvpModule() {
            <div class="flex flex-col xl:flex-row justify-between items-start xl:items-center gap-4">
               <div class="flex flex-col flex-1">
                  <div class="text-red-400 font-black text-lg flex items-center tracking-wide">
-                    <i class="fa-solid fa-skull mr-2 text-red-500/70"></i> ${victim.Name}
+                    <i class="fa-solid fa-skull mr-2 text-red-500/70"></i> ${escapeHtml(victim.Name)}
                  </div>
                  <div class="flex items-center text-xs text-gray-400 mt-1 space-x-3">
                     <span class="bg-gray-800 border border-gray-600 px-2 py-0.5 rounded text-white font-bold" title="Item Power"><i class="fa-solid fa-bolt text-albion-accent mr-1"></i>${Math.round(victim.AverageItemPower || 0)} IP</span>
-                    ${victim.GuildName ? `<span title="Lonca"><i class="fa-solid fa-shield-halved text-gray-500 mr-1"></i>${victim.GuildName}</span>` : ''}
+                    ${victim.GuildName ? `<span title="Lonca"><i class="fa-solid fa-shield-halved text-gray-500 mr-1"></i>${escapeHtml(victim.GuildName)}</span>` : ''}
                  </div>
               </div>
               <div class="w-full xl:w-auto flex flex-wrap justify-center xl:justify-start">
@@ -446,7 +448,7 @@ function initPvpModule() {
         
         if (recentEquip && recentEquip.MainHand) {
            recentWeaponName = recentEquip.MainHand.Type;
-           document.getElementById('pvpAvatar').innerHTML = `<img src="https://render.albiononline.com/v1/item/${recentEquip.MainHand.Type}.png" class="w-full h-full object-contain p-1 transform scale-125">`;
+           document.getElementById('pvpAvatar').innerHTML = `<img src="https://render.albiononline.com/v1/item/${sanitizeAssetId(recentEquip.MainHand.Type)}.png" class="w-full h-full object-contain p-1 transform scale-125">`;
         }
       }
 
@@ -467,7 +469,7 @@ function initPvpModule() {
       resultBox.classList.remove('hidden');
 
     } catch (err) {
-      errorBox.innerHTML = `<i class="fa-solid fa-triangle-exclamation mr-3 text-2xl shrink-0"></i> <span>${err.message}</span>`;
+      errorBox.innerHTML = `<i class="fa-solid fa-triangle-exclamation mr-3 text-2xl shrink-0"></i> <span>${escapeHtml(err.message)}</span>`;
       errorBox.classList.remove('hidden');
     } finally {
       loading.classList.add('hidden');
@@ -509,7 +511,7 @@ Son Görülen Silah: ${currentPlayerStatsForAI.recentWeapon}
 
        const analysisText = window.miniappsAI.extractText(result);
        
-       aiAnalysisContent.innerHTML = analysisText.replace(/\\n/g, '<br>');
+       aiAnalysisContent.innerHTML = escapeHtml(analysisText).replace(/\\n/g, '<br>');
        aiAnalysisBox.classList.remove('hidden');
        
      } catch (err) {

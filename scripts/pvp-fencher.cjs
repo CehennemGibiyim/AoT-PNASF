@@ -170,6 +170,22 @@ async function main() {
     recentBattles
   };
   
+  // Güvenlik: canlı feed'i yazan pvp-fetcher.cjs farklı bir şemayla çalışır
+  // ({ fetchedAt, servers: { us/eu/asia: { topKills } } }). Bu eski betik
+  // aynı dosyaya kök düzeydeki topKills şemasıyla yazarsa site bozulur.
+  // Varsayılan olarak reddedilir; farklı hedef için outputFile değiştirilmeli
+  // veya bilinçli olarak --force verilmelidir.
+  if (!process.argv.includes('--force')) {
+    let mevcut = null;
+    try { mevcut = JSON.parse(fs.readFileSync(CONFIG.outputFile, 'utf8')); } catch (_) { /* dosya yok */ }
+    if (mevcut && mevcut.servers && typeof mevcut.servers === 'object') {
+      console.error('⛔ data/pvp-feed.json güncel pvp-fetcher şemasıyla (servers) dolu.');
+      console.error('   Bu betik onu kök düzeydeki topKills şemasıyla ezerdi — yazma reddedildi.');
+      console.error('   Farklı bir hedef için outputFile\'u değiştirin veya --force ile bilinçli ezin.');
+      process.exit(1);
+    }
+  }
+
   // JSON olarak kaydet
   fs.mkdirSync(path.dirname(CONFIG.outputFile), { recursive: true });
   fs.writeFileSync(CONFIG.outputFile, JSON.stringify(output, null, 2));

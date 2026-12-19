@@ -5,6 +5,12 @@ on:
     - cron: '*/5 * * * *'  # Her 5 dakikada bir
   workflow_dispatch:  # Manuel tetikleme
 
+# Veri yazan tüm botlar tek grupta sıraya girer; aynı anda push edip
+# non-fast-forward hatası almaları engellenir.
+concurrency:
+  group: bot-data-writes
+  cancel-in-progress: false
+
 jobs:
   fetch-pvp:
     runs-on: ubuntu-latest
@@ -40,6 +46,7 @@ jobs:
           fi
           
           git commit -m "⚔️ PvP Feed Güncellendi [$(date +'%H:%M')]"
+          git pull --rebase
           git push
           
           echo "✅ PvP feed güncellendi"
