@@ -81,8 +81,10 @@
     async fetchOpportunities() {
       try {
         // Önce local data/opportunities.json dene
+        // Timeout: askıda kalan istek init'i (auto-update başlangıcını) kilitlemesin
         const response = await fetch('data/opportunities.json?_=' + Date.now(), {
-          cache: 'no-cache'
+          cache: 'no-cache',
+          signal: AbortSignal.timeout(8000)
         });
         
         if (response.ok) {
@@ -108,7 +110,8 @@
     async fetchNewsFeed() {
       try {
         const response = await fetch('data/feed.json?_=' + Date.now(), {
-          cache: 'no-cache'
+          cache: 'no-cache',
+          signal: AbortSignal.timeout(8000)
         });
         
         if (response.ok) {
@@ -127,7 +130,8 @@
     async fetchPvPFeed() {
       try {
         const response = await fetch('data/pvp-feed.json?_=' + Date.now(), {
-          cache: 'no-cache'
+          cache: 'no-cache',
+          signal: AbortSignal.timeout(8000)
         });
         
         if (response.ok) {

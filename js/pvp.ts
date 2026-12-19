@@ -375,9 +375,10 @@ function initPvpModule() {
   // "proxy'ler düştüyse PvP araması yine de çalışır".
   const cevrimdisiArama = async (aranan: string) => {
     try {
+      // Timeout: çevrimdışı yedek isteği askıda kalırsa arama dönmesin
       const [dizinYanit, feedYanit] = await Promise.all([
-        fetch('data/search-index.json?_=' + Date.now(), { cache: 'no-cache' }),
-        fetch('data/pvp-feed.json?_=' + Date.now(), { cache: 'no-cache' }),
+        fetch('data/search-index.json?_=' + Date.now(), { cache: 'no-cache', signal: AbortSignal.timeout(8000) }),
+        fetch('data/pvp-feed.json?_=' + Date.now(), { cache: 'no-cache', signal: AbortSignal.timeout(8000) }),
       ]);
       if (!dizinYanit.ok) return null;
       const dizin = await dizinYanit.json();

@@ -4,6 +4,13 @@ on:
   push:
     branches: [main, master]
   workflow_dispatch:
+    inputs:
+      data-only:
+        # Bot push'ları GITHUB_TOKEN ile yapılır ve `on: push`'ı tetiklemez;
+        # botlar deploy'u bu girdiyle bilinçli olarak çağırır (bak. pvp-fetcher.yml).
+        description: 'Yalnızca bot verisi değişti; test paketini atla'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -27,7 +34,13 @@ jobs:
         id: changes
         env:
           HEAD_COMMIT: ${{ toJSON(github.event.head_commit) }}
+          DATA_ONLY: ${{ inputs.data-only }}
         run: |
+          # Bot dispatch'i: veri-only işareti geldiyse test atlanır
+          if [ "$DATA_ONLY" = "true" ]; then
+            echo "code=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           if [ "$GITHUB_EVENT_NAME" != "push" ] || [ -z "$HEAD_COMMIT" ] || [ "$HEAD_COMMIT" = "null" ]; then
             echo "code=true" >> "$GITHUB_OUTPUT"
             exit 0
