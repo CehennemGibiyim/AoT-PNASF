@@ -33,6 +33,11 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          # Gövde boşsa (health raporu hiç yazılamadı) yedek metin koy —
+          # gh --body-file boş dosyayla API hatası verir, issue'ya ulaşılamazdı.
+          if [ ! -s /tmp/feed-health.txt ]; then
+            echo "Feed sağlığı denetimi rapor üretemedi (scripts/feed-health.cjs çökmüş olabilir)." > /tmp/feed-health.txt
+          fi
           gh label create feed-health --color d73a4a --description 'Otomatik feed sağlığı bildirimi' --force
           mevcut=$(gh issue list --label feed-health --state open --json number --jq '.[0].number // empty')
           if [ -n "$mevcut" ]; then

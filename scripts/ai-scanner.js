@@ -247,8 +247,20 @@ async function main() {
   try {
     const news = await fetchOfficialNews();
     if (news.length) {
-      writeJson(FEED_FILE, { lastUpdate: new Date().toISOString(), source: news[0].source || NEWS_URL, status: 'ok', items: news });
-      console.log(`[Scanner] ${news.length} resmi haber kaydedildi.`);
+      // Haberler değişmediyse ve feed <24 saat tazeyse YAZMA: her koşuda
+      // lastUpdate değiştiği için feed.json farkı → gereksiz bot commit'i +
+      // deploy dispatch'i üretiyordu. (feed-health eşiği7 gün —24 saat
+      // tazelik fazlasıyla yeterli.)
+      const mevcut = readJson(FEED_FILE, { items: [] });
+      const ozet = (liste) => JSON.stringify((liste || []).map((x) => `${x.title}|${x.url}`));
+      const ayniHaberler = mevcut.status === 'ok' && ozet(mevcut.items) === ozet(news);
+      const guncelMi = mevcut.lastUpdate && Date.now() - Date.parse(mevcut.lastUpdate) < 24 * 60 * 60 * 1000;
+      if (ayniHaberler && guncelMi) {
+        console.log('[Scanner] Haberler değişmedi ve feed <24 saat taze — feed.json yazılmadı.');
+      } else {
+        writeJson(FEED_FILE, { lastUpdate: new Date().toISOString(), source: news[0].source || NEWS_URL, status: 'ok', items: news });
+        console.log(`[Scanner] ${news.length} resmi haber kaydedildi.`);
+      }
     } else {
       console.error('[Scanner] Resmi haber başlığı bulunamadı — sayfa şeması değişmiş olabilir.');
       feedDurumuGuncelle('no_items_found');

@@ -43,10 +43,19 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/archive
-          git commit -m "chore(archive): savaş, meta ve fame snapshot'ı [$(date -u +%Y-%m-%d)]"
-          git pull --rebase
-          git push
+          git add -A data/archive
+          if ! cikti=$(git commit -m "chore(archive): savaş, meta ve fame snapshot'ı [$(date -u +%Y-%m-%d)]" 2>&1); then
+            echo "::error::git commit başarısız: $cikti"
+            exit 1
+          fi
+          if ! cikti=$(git pull --rebase 2>&1); then
+            echo "::error::git pull --rebase başarısız: $cikti"
+            exit 1
+          fi
+          if ! cikti=$(git push 2>&1); then
+            echo "::error::git push başarısız: $cikti"
+            exit 1
+          fi
           echo "pushed=true" >> "$GITHUB_OUTPUT"
       # Bot push'ları GITHUB_TOKEN ile yapıldığı için `on: push` deploy'u
       # tetiklemez (GitHub kuralı); canlı site bot verisini bu yüzden

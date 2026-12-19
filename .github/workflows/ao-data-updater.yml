@@ -70,15 +70,25 @@ jobs:
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/items-data.js data/items-*.js data/items-weight.json data/spells-data.json data/sync-info.json locales/tr-official.json locales/tr-official-*.json
+          # Dizin kapsamı: belirli dosya/glob pathspec'leri (shard silinirse fatal)
+          git add -A data/ locales/
           if git diff --staged --quiet; then
             echo "Güncel veri değişmedi."
             echo "pushed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          git commit -m "chore(data): update Albion items, weights, spells and Turkish names"
-          git pull --rebase
-          git push
+          if ! cikti=$(git commit -m "chore(data): update Albion items, weights, spells and Turkish names" 2>&1); then
+            echo "::error::git commit başarısız: $cikti"
+            exit 1
+          fi
+          if ! cikti=$(git pull --rebase 2>&1); then
+            echo "::error::git pull --rebase başarısız: $cikti"
+            exit 1
+          fi
+          if ! cikti=$(git push 2>&1); then
+            echo "::error::git push başarısız: $cikti"
+            exit 1
+          fi
           echo "pushed=true" >> "$GITHUB_OUTPUT"
       # Bot push'ları GITHUB_TOKEN ile yapıldığı için `on: push` deploy'u
       # tetiklemez (GitHub kuralı); canlı site bot verisini bu yüzden
