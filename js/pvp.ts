@@ -287,7 +287,7 @@ function initPvpModule() {
     const isMyWin = killer.Id === myPlayerId;
     
     let myDamage = 0;
-    const participantMe = ev.Participants.find(p => p.Id === myPlayerId);
+    const participantMe = (ev.Participants || []).find(p => p.Id === myPlayerId);
     if (participantMe) {
       myDamage = Math.round(participantMe.DamageDone || 0);
     }
@@ -369,6 +369,129 @@ function initPvpModule() {
     throw new Error("Albion API veri bağlantısı sağlanamadı. Sunucular aşırı yüklü olabilir.");
   };
 
+  // ─── ÇEVRİMDIŞI YEDEK ARAMA ───
+  // Proxy'ler/gameinfo erişilemezse bot feed'inin arama dizisi (son 7 günde
+  // kill feed'inde görülen oyuncular) ve data/pvp-feed.json kullanılır;
+  // "proxy'ler düştüyse PvP araması yine de çalışır".
+  const cevrimdisiArama = async (aranan: string) => {
+    try {
+      const [dizinYanit, feedYanit] = await Promise.all([
+        fetch('data/search-index.json?_=' + Date.now(), { cache: 'no-cache' }),
+        fetch('data/pvp-feed.json?_=' + Date.now(), { cache: 'no-cache' }),
+      ]);
+      if (!dizinYanit.ok) return null;
+      const dizin = await dizinYanit.json();
+      if (!dizin || !Array.isArray(dizin.players) || !dizin.players.length) return null;
+      const feed = feedYanit.ok ? await feedYanit.json() : null;
+
+      const q = aranan.toLowerCase();
+      const tam = dizin.players.filter((p: any) => (p.name || '').toLowerCase() === q);
+      const adaylar = tam.length
+        ? tam
+        : dizin.players.filter((p: any) => (p.name || '').toLowerCase().startsWith(q));
+      if (adaylar.length !== 1) return null; // yok veya belirsiz (birden fazla) → yedek yok
+      const oyuncu = adaylar[0];
+
+      const havuz: any[] = [];
+      if (feed && feed.servers && typeof feed.servers === 'object') {
+        for (const s of Object.values<any>(feed.servers)) {
+          if (Array.isArray(s?.recentKills)) havuz.push(...s.recentKills);
+          if (Array.isArray(s?.topKills)) havuz.push(...s.topKills);
+        }
+      }
+      const gorulen = new Set<string>();
+      const olaylar = havuz
+        .filter((k) => {
+          if (!k || (k.killer !== oyuncu.name && k.victim !== oyuncu.name)) return false;
+          const anahtar = `${k.id}|${k.timestamp}|${k.killer}|${k.victim}`;
+          if (gorulen.has(anahtar)) return false;
+          gorulen.add(anahtar);
+          return true;
+        })
+        .sort((a, b) => Date.parse(b.timestamp || '') - Date.parse(a.timestamp || ''))
+        .slice(0, 25);
+      return { oyuncu, olaylar, feedZamani: feed?.fetchedAt || null };
+    } catch {
+      return null;
+    }
+  };
+
+  // cleanKill ekipmanı ({ MainHand: { type, quality } }) → gameinfo şekli
+  const feedEqToApiEq = (eq: any) => {
+    if (!eq) return null;
+    const cikti: any = {};
+    for (const [apiSlot, esya] of Object.entries<any>(eq)) {
+      if (esya && esya.type) cikti[apiSlot] = { Type: esya.type, Quality: esya.quality || 1 };
+    }
+    return Object.keys(cikti).length ? cikti : null;
+  };
+
+  const offlineSlot = (eq: any, slot: string) => {
+    const esya = eq && eq[slot];
+    if (!esya || !esya.type) return '';
+    return `<img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" class="w-10 h-10 rounded border border-gray-600 bg-black object-contain" data-item="${sanitizeAssetId(esya.type)}" data-quality="${Number(esya.quality) || 1}" data-size="60" title="${escapeHtml(esya.type)}">`;
+  };
+
+  const createOfflineVsCard = (k: any) => {
+    const kazanan = Number(k.killerIP) >= Number(k.victimIP) ? 'border-l-blue-500' : 'border-l-red-500';
+    return `
+      <div class="bg-[#151a23] border border-gray-700 border-l-4 ${kazanan} rounded-xl overflow-hidden mb-3">
+        <div class="flex items-center justify-between gap-3 p-3">
+          <div class="flex items-center gap-2 min-w-0 flex-1">
+            <span class="flex gap-1 shrink-0">${offlineSlot(k.killerEquipment, 'MainHand')}${offlineSlot(k.killerEquipment, 'Armor')}</span>
+            <div class="min-w-0">
+              <div class="text-blue-400 font-bold truncate">${escapeHtml(k.killer || '?')}</div>
+              <div class="text-[10px] text-gray-500">${Number(k.killerIP) || 0} IP${k.killerGuild ? ` · ${escapeHtml(k.killerGuild)}` : ''}</div>
+            </div>
+          </div>
+          <span class="text-albion-accent text-[10px] font-black shrink-0">VS</span>
+          <div class="flex items-center gap-2 min-w-0 flex-1 flex-row-reverse">
+            <span class="flex gap-1 shrink-0">${offlineSlot(k.equipment, 'MainHand')}${offlineSlot(k.equipment, 'Armor')}</span>
+            <div class="min-w-0 text-right">
+              <div class="text-red-400 font-bold truncate">${escapeHtml(k.victim || '?')}</div>
+              <div class="text-[10px] text-gray-500">${Number(k.victimIP) || 0} IP${k.victimGuild ? ` · ${escapeHtml(k.victimGuild)}` : ''}</div>
+            </div>
+          </div>
+        </div>
+        <div class="flex justify-between gap-2 px-3 py-2 text-[11px] text-gray-400 border-t border-gray-800">
+          <span class="text-albion-accent font-bold">★ ${formatNumber(k.totalFame)} kill fame</span>
+          <span class="truncate">${k.location ? escapeHtml(k.location) : ''}</span>
+          <span class="shrink-0">${formatTime(k.timestamp)}</span>
+        </div>
+      </div>`;
+  };
+
+  const cevrimdisiGoster = (veri: any) => {
+    const { oyuncu, olaylar, feedZamani } = veri;
+    document.getElementById('pvpFullName').innerText = oyuncu.name || 'Bilinmiyor';
+    document.getElementById('pvpKillFame').innerText = '—';
+    document.getElementById('pvpDeathFame').innerText = '—';
+    document.getElementById('pvpGuild').innerText = oyuncu.guild || 'Yok';
+    document.getElementById('pvpAlliance').innerText = oyuncu.alliance || 'Yok';
+    document.getElementById('pvpKdRatio').innerText = '—';
+    document.getElementById('pvpPveFame').innerText = '—';
+    document.getElementById('pvpCraftFame').innerText = '—';
+    document.getElementById('pvpGatherFame').innerText = '—';
+    document.getElementById('pvpTotalFame').innerText = '—';
+    currentPlayerStatsForAI = null; // lifetime veri yok → AI butonu erken çıkış yapar
+
+    const bilgi = `<div class="bg-yellow-900/30 border border-yellow-700 text-yellow-200 rounded-lg px-4 py-3 text-xs mb-3"><i class="fa-solid fa-triangle-exclamation mr-2"></i>Canlı API'ye ulaşılamadı — bot feed'inin son 7 gününden sonuçlar gösteriliyor${feedZamani ? ` (son veri: ${formatTime(feedZamani)})` : ''}. Lifetime istatistikler bu modda görüntülenemez.</div>`;
+    const feedBox = document.getElementById('pvpVsFeed');
+    feedBox.innerHTML = bilgi + (olaylar.length
+      ? olaylar.map(createOfflineVsCard).join('')
+      : `<div class="text-center text-gray-500 py-8">Bu oyuncu bot feed'i penceresinde kill almamış/vermemiş.</div>`);
+
+    const enYeni = olaylar[0];
+    const benimEq = enYeni ? (enYeni.victim === oyuncu.name ? enYeni.equipment : enYeni.killerEquipment) : null;
+    const apiEq = feedEqToApiEq(benimEq);
+    document.getElementById('pvpLastSeenSet').innerHTML = renderLastSeenSet(apiEq);
+    const silah = apiEq && apiEq.MainHand ? apiEq.MainHand.Type : '';
+    if (silah) {
+      document.getElementById('pvpAvatar').innerHTML = `<img src="https://render.albiononline.com/v1/item/${sanitizeAssetId(silah)}.png" class="w-full h-full object-contain p-1 transform scale-125">`;
+    }
+    resultBox.classList.remove('hidden');
+  };
+
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const name = document.getElementById('playerName').value.trim();
@@ -387,7 +510,9 @@ function initPvpModule() {
       const searchData = await fetchWithFallback(`${baseUrl}/search?q=${name}`);
 
       if (!searchData || !searchData.players || searchData.players.length === 0) {
-        throw new Error(`"${name}" adlı oyuncu bulunamadı.`);
+        const bulunamadi: any = new Error(`"${name}" adlı oyuncu bulunamadı.`);
+        bulunamadi.canliSonuc = true; // canlı arama çalıştı, sonuç boş → yedek arama denemez
+        throw bulunamadi;
       }
 
       const baseInfo = searchData.players.find(p => p.Name.toLowerCase() === name.toLowerCase()) || searchData.players[0];
@@ -437,8 +562,25 @@ function initPvpModule() {
       let recentWeaponName = "Bilinmiyor";
       const feedContainer = document.getElementById('pvpVsFeed');
       if (events.length === 0) {
-        feedContainer.innerHTML = `<div class="text-center text-gray-500 py-10"><i class="fa-solid fa-ghost text-4xl mb-3 opacity-50"></i><p >${window.t('pvp-noCombat', 'Yakın zamanda hiç savaşa girmemiş.')}</p></div>`;
-        document.getElementById('pvpLastSeenSet').innerHTML = renderLastSeenSet(null);
+        // Killboard çekilemediyse (proxy/gameinfo erişimi koptu) bot feed'i
+        // penceresinden son kill'lerle doldur; boşsa klasik mesaj göster.
+        const yedek = await cevrimdisiArama(pData.Name);
+        if (yedek && yedek.olaylar.length) {
+          feedContainer.innerHTML = `<div class="bg-blue-900/20 border border-blue-800 text-blue-200 rounded-lg px-4 py-3 text-xs mb-3"><i class="fa-solid fa-rotate mr-2"></i>Canlı killboard'a erişilemedi; bot feed'inden son kill'ler:</div>` + yedek.olaylar.map(createOfflineVsCard).join('');
+          const enYeniYedek = yedek.olaylar[0];
+          const yedekEq = enYeniYedek
+            ? (enYeniYedek.victim === pData.Name ? enYeniYedek.equipment : enYeniYedek.killerEquipment)
+            : null;
+          document.getElementById('pvpLastSeenSet').innerHTML = renderLastSeenSet(feedEqToApiEq(yedekEq));
+          const yedekSilah = yedekEq && yedekEq.MainHand ? yedekEq.MainHand.type : '';
+          if (yedekSilah) {
+            recentWeaponName = yedekSilah;
+            document.getElementById('pvpAvatar').innerHTML = `<img src="https://render.albiononline.com/v1/item/${sanitizeAssetId(yedekSilah)}.png" class="w-full h-full object-contain p-1 transform scale-125">`;
+          }
+        } else {
+          feedContainer.innerHTML = `<div class="text-center text-gray-500 py-10"><i class="fa-solid fa-ghost text-4xl mb-3 opacity-50"></i><p >${window.t('pvp-noCombat', 'Yakın zamanda hiç savaşa girmemiş.')}</p></div>`;
+          document.getElementById('pvpLastSeenSet').innerHTML = renderLastSeenSet(null);
+        }
       } else {
         feedContainer.innerHTML = events.map(ev => createVsCard(ev, pData.Id)).join('');
         
@@ -468,9 +610,16 @@ function initPvpModule() {
 
       resultBox.classList.remove('hidden');
 
-    } catch (err) {
-      errorBox.innerHTML = `<i class="fa-solid fa-triangle-exclamation mr-3 text-2xl shrink-0"></i> <span>${escapeHtml(err.message)}</span>`;
-      errorBox.classList.remove('hidden');
+    } catch (err: any) {
+      // Canlı arama çalışıp boş sonuç verdiyse yedek denenmez; bağlantı
+      // hatasıysa bot feed'inin arama dizisiyle çevrimdışı sonuç gösterilir.
+      const cevrimdisi = err && err.canliSonuc ? null : await cevrimdisiArama(name);
+      if (cevrimdisi) {
+        cevrimdisiGoster(cevrimdisi);
+      } else {
+        errorBox.innerHTML = `<i class="fa-solid fa-triangle-exclamation mr-3 text-2xl shrink-0"></i> <span>${escapeHtml(err.message)}</span>`;
+        errorBox.classList.remove('hidden');
+      }
     } finally {
       loading.classList.add('hidden');
       loading.classList.remove('flex');

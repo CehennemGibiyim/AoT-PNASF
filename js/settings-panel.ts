@@ -2,6 +2,7 @@
 // Yan çekmecer (drawer) formatında ayarlar paneli
 
 import { APP_VERSION, BUILD_COMMIT, BUILD_DATE, BUILD_SOURCE, getPlatformBilgisi, surumOzeti } from './app-info';
+import { escapeHtml } from './dom-utils';
 import { guncellemeKontrolEt, guncellemeUygula, type GuncellemeDurumu } from './update-check';
 
 // ─── TEMALAR ─────────────────────────────────────────────
@@ -234,6 +235,12 @@ function buildSettingsPanel() {
         </div>
       </div>
 
+      <!-- Veri Tazeliği -->
+      <div class="sp-section">
+        <div class="sp-label">🩺 <span class="sp-acc" data-i18n="settings-dataFreshness">Veri Tazeliği</span></div>
+        <div id="spFeedHealth" style="font-size:11px;color:var(--text-muted);line-height:1.9">Yükleniyor...</div>
+      </div>
+
       <!-- Hakkında -->
       <div class="sp-section">
         <div class="sp-label">ℹ <span class="sp-acc">Hakkında</span></div>
@@ -295,6 +302,7 @@ function openSettingsPanel() {
   if (!document.getElementById('spPanel')) buildSettingsPanel();
   document.getElementById('spOverlay').style.display = 'block';
   document.getElementById('spDrawer').classList.add('open');
+  void updateSpFeedHealth();
 }
 
 function closeSettingsPanel() {
@@ -590,6 +598,42 @@ function selectSpFontSize(sz) {
   document.querySelectorAll('.sp-srv-btn[data-fontsize]').forEach(b => {
     b.classList.toggle('active', b.dataset.fontsize === sz);
   });
+}
+
+// ─── VERİ TAZELİĞİ ───────────────────────────────────────
+// Bot feed'lerinin yaşı; bot çökerse panelde kırmızı görünür.
+// CI tarafı: scripts/feed-health.cjs (npm run health).
+function feedSatiri(ad: string, yas: string, renk: string, ozet: string): string {
+  return `<div style="display:flex;justify-content:space-between;gap:8px;"><span>${escapeHtml(ad)}</span><span><strong style="color:${renk}">${escapeHtml(yas)}</strong>${ozet ? ` · ${escapeHtml(ozet)}` : ''}</span></div>`;
+}
+
+async function updateSpFeedHealth() {
+  const kutu = document.getElementById('spFeedHealth');
+  if (!kutu) return;
+  const kaynaklar: Array<[string, string, (d: any) => string | undefined, (d: any) => string]> = [
+    ['PvP bot feed', 'data/pvp-feed.json', (d) => d.fetchedAt, (d) => `${Object.keys(d.servers || {}).length} sunucu`],
+    ['Haber feed', 'data/feed.json', (d) => d.lastUpdate, (d) => `${Array.isArray(d.items) ? d.items.length : 0} haber`],
+    ['Piyasa fırsatları', 'data/opportunities.json', (d) => d.lastUpdate, (d) => `${Array.isArray(d.opportunities) ? d.opportunities.length : 0} fırsat`],
+    ['Savaş arşivi', 'data/archive/meta.json', (d) => d.generatedAt || d.lastUpdate, () => 'günlük snapshot'],
+  ];
+  const satirlar = await Promise.all(kaynaklar.map(async ([ad, yol, zaman, ozet]) => {
+    try {
+      const yanit = await fetch(`${yol}?_=${Date.now()}`, { cache: 'no-cache' });
+      if (!yanit.ok) throw new Error(`HTTP ${yanit.status}`);
+      const veri = await yanit.json();
+      const t = Date.parse(zaman(veri) || '');
+      if (!Number.isFinite(t)) return feedSatiri(ad, 'tarih yok', '#f87171', ozet(veri));
+      const dk = Math.round((Date.now() - t) / 60000);
+      const renk = dk <= 30 ? '#4ade80' : dk <= 1440 ? '#fbbf24' : '#f87171';
+      const yas = dk < 90 ? `${dk} dk önce`
+        : dk < 48 * 60 ? `${Math.round(dk / 60)} saat önce`
+        : `${Math.round(dk / 1440)} gün önce`;
+      return feedSatiri(ad, yas, renk, ozet(veri));
+    } catch {
+      return feedSatiri(ad, 'erişilemedi', '#f87171', '');
+    }
+  }));
+  kutu.innerHTML = satirlar.join('');
 }
 
 // ─── ÖNBELLEK ────────────────────────────────────────────

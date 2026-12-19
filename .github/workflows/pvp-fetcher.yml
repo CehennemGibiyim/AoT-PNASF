@@ -37,7 +37,7 @@ jobs:
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action Bot"
           
-          git add data/pvp-feed.json
+          git add data/pvp-feed.json data/search-index.json
           
           # Değişiklik varsa commit et
           if git diff --staged --quiet; then

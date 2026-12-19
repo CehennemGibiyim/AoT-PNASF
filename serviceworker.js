@@ -1,6 +1,9 @@
 // AoT-PNASF Service Worker
 // GitHub Pages için önbellekleme sistemi
 
+// Sürüm, production derlemesinde vite.config.mts tarafından commit'e
+// damgalanır (aot-pnasf-<commit>); buradaki 'v5' yalnızca geliştirme
+// sunucusu ve damgalanamayan yedek değerdir.
 const CACHE_NAME = 'aot-pnasf-v5';
 const CACHE_VERSION = 'v5';
 

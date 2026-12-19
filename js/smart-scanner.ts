@@ -37,6 +37,7 @@
       // İlk yükleme
       await this.fetchOpportunities();
       await this.fetchNewsFeed();
+      await this.fetchPvPFeed();
       
       // Periyodik güncelleme başlat
       this.startAutoUpdate();

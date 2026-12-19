@@ -79,6 +79,19 @@ function copyStaticAssets(): Plugin {
         if (!existsSync(from)) continue;
         cpSync(from, resolve(outDir, rel), { recursive: true });
       }
+
+      // Service worker önbellek adını commit'e damgalar: her yeni dağıtım
+      // benzersiz CACHE_NAME üretir, eski önbellek activate'te silinir.
+      // Manuel sürüm bump'u unutulamaz (kaynak dosyada 'v5' yedeği kalır;
+      // geliştirme sunucusu damgalanmamış dosyayı sunar).
+      const swPath = resolve(outDir, 'serviceworker.js');
+      if (existsSync(swPath)) {
+        const damga = surumBilgisi.commit === 'bilinmiyor' ? `v${surumBilgisi.date}` : surumBilgisi.commit;
+        const sw = readFileSync(swPath, 'utf8')
+          .replace(/aot-pnasf-v\d+/g, `aot-pnasf-${damga}`)
+          .replace(/const CACHE_VERSION = 'v\d+'/g, `const CACHE_VERSION = '${damga}'`);
+        writeFileSync(swPath, sw);
+      }
     },
   };
 }

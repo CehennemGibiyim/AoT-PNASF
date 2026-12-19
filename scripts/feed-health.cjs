@@ -84,6 +84,22 @@ if (!pvp) {
   }
 }
 
+// --- Çevrimdışı arama dizini (pvp-fetcher.cjs) ---
+const dizin = oku('search-index.json');
+if (!dizin) {
+  rapor('UYARI', 'search-index.json', 'dosya yok (çevrimdışı yedek arama çalışmaz)');
+} else {
+  const yas = yasBilgisi(dizin.generatedAt);
+  const sayi = Array.isArray(dizin.players) ? dizin.players.length : 0;
+  if (!sayi) {
+    rapor('UYARI', 'search-index.json', 'boş (0 oyuncu)');
+  } else if (yas.ms > 48 * SAAT) {
+    rapor('UYARI', 'search-index.json', `${sayi} oyuncu ama bayat (${yas.metin})`);
+  } else {
+    rapor('OK', 'search-index.json', `${sayi} oyuncu · ${yas.metin}`);
+  }
+}
+
 // --- Resmi haber feed'i (ai-scanner.js, 6 saatte bir) ---
 const feed = oku('feed.json');
 if (!feed) {
