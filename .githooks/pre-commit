@@ -3,6 +3,14 @@
 # Atlamak için:  SKIP_HOOKS=1 git commit ...
 # Kurulum: npm install (prepare betiği `git config core.hooksPath .githooks` çalıştırır)
 
+# CI'da ATLA: GitHub Actions bot commit'leri `npm ci --omit=dev` ile koşar
+# (typescript devDep'te yoktur) ve hook commit'i reddederdi — bu, tüm veri
+# botlarının (ai-bot, pvp-fetcher, ...) push'larını kırıyordu. CI'daki asıl
+# kapı deploy'daki `npm test` olduğundan hook'a burada ihtiyaç yoktur.
+if [ "${CI:-}" = "true" ]; then
+  exit 0
+fi
+
 if [ "${SKIP_HOOKS:-}" = "1" ]; then
   echo "pre-commit: atlandı (SKIP_HOOKS=1)"
   exit 0
