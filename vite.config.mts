@@ -79,6 +79,19 @@ function copyStaticAssets(): Plugin {
         if (!existsSync(from)) continue;
         cpSync(from, resolve(outDir, rel), { recursive: true });
       }
+
+      // Service worker önbellek adını commit'e damgalar: her yeni dağıtım
+      // benzersiz CACHE_NAME üretir, eski önbellek activate'te silinir.
+      // Manuel sürüm bump'u unutulamaz (kaynak dosyada 'v5' yedeği kalır;
+      // geliştirme sunucusu damgalanmamış dosyayı sunar).
+      const swPath = resolve(outDir, 'serviceworker.js');
+      if (existsSync(swPath)) {
+        const damga = surumBilgisi.commit === 'bilinmiyor' ? `v${surumBilgisi.date}` : surumBilgisi.commit;
+        const sw = readFileSync(swPath, 'utf8')
+          .replace(/aot-pnasf-v\d+/g, `aot-pnasf-${damga}`)
+          .replace(/const CACHE_VERSION = 'v\d+'/g, `const CACHE_VERSION = '${damga}'`);
+        writeFileSync(swPath, sw);
+      }
     },
   };
 }
@@ -106,6 +119,20 @@ export default defineConfig({
     assetsInlineLimit: 0,
     rollupOptions: {
       input: htmlInputs,
+      output: {
+        // Parçalama: sekme özellikleri ayrı chunk'ta toplanır — ilk yükleme
+        // çekirdeği (main/i18n/ayarlar) küçük kalır, önbellek granüler olur
+        // ve 500 kB chunk bütçesine sığılır. ESM içe aktarma grafiği
+        // korunduğu için yükleme sırası ve çalışma zamanı değişmez;
+        // tarayıcı tarafı doğrulama deploy'daki E2E ile yapılır.
+        manualChunks(id: string) {
+          const yol = id.replace(/\\/g, '/');
+          if (yol.includes('/node_modules/')) return 'vendor';
+          const ozellik =
+            /\/js\/(arbitrage|ai-build|build-maker|build-library|crafting|meta-craft|pvp|loot|loot-split|session|mists|gathering|farming|production|spells|spec|fame|fame-history|mobs|player-profile|battles|events|atolye|avalon|watchlist|silver-calculator|smart-scanner|kill-toast|quick-search|live-stats-bar|image-cache|item-locales)\.ts$/.test(yol);
+          return ozellik ? 'ozellikler' : undefined;
+        },
+      },
     },
   },
   plugins: [copyStaticAssets(), surumBildirimi()],

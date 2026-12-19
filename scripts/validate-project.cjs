@@ -219,6 +219,51 @@ function checkVersions() {
   }
 }
 
+// ─── I18N TUTARLILIK ───
+// HTML'deki data-i18n anahtarları ve kod içindeki t('literal') çağrıları
+// ui-i18n.json sözlüğünde bulunmalı; bulunamazsa çeviri sessizce fallback'e
+// düşer ve arayüz başka dillerde yanlış metin gösterir.
+// Birleştirme önekleri (ör. 'mists-rarity-' + key) tire ile bittiği için
+// atlanır; sözlükte karşılığı olan türev anahtarlar ayrıca kontrol edilir.
+function checkI18nKeys() {
+  let sozluk;
+  try {
+    sozluk = JSON.parse(read('locales/ui-i18n.json'));
+  } catch (_) {
+    return; // JSON hatası zaten parseJson/read tarafından raporlanır
+  }
+  const anahtarlar = new Set(Object.keys(sozluk || {}));
+  const eksik = new Set();
+
+  for (const relativePath of ['index.html', '404.html']) {
+    const html = read(relativePath);
+    for (const eslesme of html.matchAll(/data-i18n(?:-ph)?="([^"]+)"/g)) {
+      if (!anahtarlar.has(eslesme[1])) eksik.add(`${eslesme[1]} (HTML: ${relativePath})`);
+    }
+  }
+
+  const tarama = (dizin) => {
+    if (!fs.existsSync(dizin)) return;
+    for (const girdi of fs.readdirSync(dizin, { withFileTypes: true })) {
+      const tam = path.join(dizin, girdi.name);
+      if (girdi.isDirectory()) { tarama(tam); continue; }
+      if (!girdi.name.endsWith('.ts')) continue;
+      const kaynak = fs.readFileSync(tam, 'utf8');
+      for (const eslesme of kaynak.matchAll(/\b(?:window\.)?t\(\s*'([A-Za-z0-9_-]+)'/g)) {
+        const anahtar = eslesme[1];
+        if (anahtar.endsWith('-')) continue; // birleştirme öneki
+        if (!anahtarlar.has(anahtar)) {
+          eksik.add(`${anahtar} (${path.relative(ROOT, tam).replace(/\\/g, '/')})`);
+        }
+      }
+    }
+  };
+  tarama(path.join(ROOT, 'js'));
+  tarama(path.join(ROOT, 'lib'));
+
+  for (const bildirim of [...eksik].sort()) failures.push(`i18n eksik anahtar: ${bildirim}`);
+}
+
 function markSyncValidated() {
   if (!generatedMode) return;
   const relativePath = 'data/sync-info.json';
@@ -238,6 +283,7 @@ function main() {
   checkDataQuality();
   checkLocaleShards();
   checkVersions();
+  checkI18nKeys();
   const itemCount = checkItems();
 
   if (failures.length) {

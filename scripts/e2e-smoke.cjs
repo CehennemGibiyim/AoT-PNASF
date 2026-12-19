@@ -1,0 +1,194 @@
+#!/usr/bin/env node
+/**
+ * E2E duman testi (Playwright).
+ *
+ * dist/ klasörünü yerelde sunar, sayfayı gerçek bir tarayıcıda açar ve
+ * sessiz ölümleri yakalar:
+ *   • yakalanmamış JS istisnaları (pageerror)
+ *   • CSP ihlalleri (ör. unpkg izni unutulup Haritalar sekmesinin ölümesi)
+ *   • temel kontroller: window.L (Leaflet), window.t (i18n), #newsBanner,
+ *     sekme geçişi, AIFeed
+ *
+ * Tarayıcı stratejisi:
+ *   1) sistem Chrome (CI: ubuntu-latest üzerinde hazır gelir) — channel:'chrome'
+ *   2) Playwright indirdiği chromium
+ *   3) ikisi de yoksa: REQUIRE_E2E=1 ise HATA, değilse atla (exit 0)
+ *
+ * Kullanım:
+ *   npm run build && npm run test:e2e          # yerel
+ *   REQUIRE_E2E=1 npm run test:e2e             # CI (tarayıcı zorunlu)
+ */
+
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+const { chromium } = require('playwright');
+
+const ROOT = path.join(__dirname, '..');
+const DIST = path.join(ROOT, 'dist');
+const PORT = Number(process.env.E2E_PORT) || 4173;
+const ZORUNLU = process.env.REQUIRE_E2E === '1';
+
+const MIME = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.mjs': 'text/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.ico': 'image/x-icon',
+  '.woff2': 'font/woff2',
+  '.woff': 'font/woff',
+  '.ttf': 'font/ttf',
+  '.map': 'application/json',
+  '.txt': 'text/plain; charset=utf-8',
+};
+
+function statikSunucu() {
+  return http.createServer((istek, yanit) => {
+    let yol = decodeURIComponent((istek.url || '/').split('?')[0]);
+    if (yol === '/') yol = '/index.html';
+    let dosya = path.join(DIST, yol);
+    // Dizin kaçışı koruması
+    if (!dosya.startsWith(DIST)) {
+      yanit.writeHead(403); yanit.end(); return;
+    }
+    if (!fs.existsSync(dosya) || fs.statSync(dosya).isDirectory()) {
+      // SPA fallback (uzantısız yollar)
+      if (!path.extname(yol)) dosya = path.join(DIST, 'index.html');
+      else { yanit.writeHead(404); yanit.end(); return; }
+    }
+    const uzanti = path.extname(dosya).toLowerCase();
+    yanit.writeHead(200, { 'content-type': MIME[uzanti] || 'application/octet-stream' });
+    fs.createReadStream(dosya).pipe(yanit);
+  });
+}
+
+async function tarayiciAc() {
+  try {
+    return { tarayici: await chromium.launch({ channel: 'chrome', headless: true }), kaynak: 'system-chrome' };
+  } catch (_) { /* sistem chrome yok */ }
+  try {
+    return { tarayici: await chromium.launch({ headless: true }), kaynak: 'playwright-chromium' };
+  } catch (_) { /* indirilmemiş */ }
+  return null;
+}
+
+async function main() {
+  if (!fs.existsSync(path.join(DIST, 'index.html'))) {
+    console.error('❌ dist/index.html yok — önce `npm run build` çalıştırın.');
+    process.exit(1);
+  }
+
+  const acilmis = await tarayiciAc();
+  if (!acilmis) {
+    const mesaj = 'Tarayıcı bulunamadı (system chrome ve playwright-chromium yok).';
+    if (ZORUNLU) {
+      console.error(`❌ E2E zorunlu ama ${mesaj}`);
+      console.error("   CI önerisi: npx playwright install chromium veya CI runner'ında hazır Chrome kanalı.");
+      process.exit(1);
+    }
+    console.log(`⏭️  Atlandı: ${mesaj} (yerel ortam; CI'da REQUIRE_E2E=1 ile zorunlu)`);
+    return;
+  }
+
+  const sunucu = statikSunucu();
+  await new Promise((c) => sunucu.listen(PORT, '127.0.0.1', c));
+  const url = `http://127.0.0.1:${PORT}/`;
+
+  const hatalar = [];
+  const notlar = [];
+  let sayfa;
+
+  try {
+    const context = await acilmis.tarayici.newContext();
+    sayfa = await context.newPage();
+
+    sayfa.on('pageerror', (hata) => hatalar.push(`Yakalanmamış istisna: ${hata.message}`));
+    sayfa.on('console', (msg) => {
+      if (msg.type() !== 'error') return;
+      const metin = msg.text();
+      // CSP ihlalleri her zaman hatadır (ör. unpkg script-src'de unutulursa)
+      if (metin.includes('Content Security Policy')) {
+        hatalar.push(`CSP ihlali: ${metin.slice(0, 300)}`);
+        return;
+      }
+      // Kaynak yükleme hataları ağ koşullarına duyarlıdır: not olarak geçer
+      if (metin.includes('Failed to load resource') || metin.includes('net::ERR')) {
+        notlar.push(`kaynak: ${metin.slice(0, 160)}`);
+        return;
+      }
+      hatalar.push(`Konsol hatası: ${metin.slice(0, 300)}`);
+    });
+
+    await sayfa.goto(url, { waitUntil: 'load', timeout: 30000 });
+    await sayfa.waitForTimeout(2500);
+
+    // 1) Leaflet yüklü mü? (CSP/untuk regresyonu)
+    try {
+      await sayfa.waitForFunction(() => typeof window.L !== 'undefined', null, { timeout: 15000 });
+      notlar.push('window.L tanımlı ✓');
+    } catch {
+      hatalar.push('window.L tanımsız — Leaflet yüklenmedi (CSP veya CDN)');
+    }
+
+    // 2) Temel modüller
+    const temel = await sayfa.evaluate(() => ({
+      t: typeof window.t === 'function',
+      aif: typeof window.AIFeed === 'object' && window.AIFeed !== null,
+      banner: !!document.getElementById('newsBanner'),
+      ticker: !!document.getElementById('marketTicker'),
+      pvpBtn: !!document.querySelector('.tab-btn[data-tab="tab-pvp"]'),
+    }));
+    if (!temel.t) hatalar.push('window.t (i18n) tanımsız');
+    if (!temel.aif) hatalar.push('window.AIFeed tanımsız (smart-scanner yüklenmedi)');
+    if (!temel.banner) hatalar.push('#newsBanner elementi yok');
+    if (!temel.ticker) hatalar.push('#marketTicker elementi yok');
+    if (!temel.pvpBtn) hatalar.push('PvP sekme düğmesi yok');
+
+    // 3) Sekme geçişi: PvP sekmesi açılıyor mu?
+    if (temel.pvpBtn) {
+      await sayfa.click('.tab-btn[data-tab="tab-pvp"]');
+      await sayfa.waitForTimeout(800);
+      const acik = await sayfa.evaluate(() => {
+        const bolum = document.getElementById('tab-pvp');
+        return !!bolum && !bolum.classList.contains('hidden');
+      });
+      if (!acik) hatalar.push('PvP sekmesine geçiş yapılamadı');
+      else notlar.push('PvP sekme geçişi ✓');
+    }
+
+    // 4) Haritalar sekmesi (ölü sekme kontrolü)
+    const mapsBtn = await sayfa.evaluate(() => !!document.querySelector('.tab-btn[data-tab="tab-maps"]'));
+    if (mapsBtn) {
+      await sayfa.click('.tab-btn[data-tab="tab-maps"]');
+      await sayfa.waitForTimeout(800);
+      const acik = await sayfa.evaluate(() => {
+        const bolum = document.getElementById('tab-maps');
+        return !!bolum && !bolum.classList.contains('hidden');
+      });
+      if (!acik) hatalar.push('Haritalar sekmesine geçiş yapılamadı');
+      else notlar.push('Haritalar sekme geçişi ✓');
+    }
+  } finally {
+    await acilmis.tarayici.close().catch(() => {});
+    sunucu.close();
+  }
+
+  console.log('🧪 E2E duman testi —', new Date().toISOString());
+  for (const n of notlar) console.log('  ✓', n);
+  if (hatalar.length) {
+    console.error(`\n❌ ${hatalar.length} hata:`);
+    hatalar.forEach((h) => console.error('  -', h));
+    process.exit(1);
+  }
+  console.log('\n✅ E2E duman testi başarılı.');
+}
+
+main().catch((hata) => {
+  console.error('❌ E2E beklenmeyen hata:', hata);
+  process.exit(1);
+});

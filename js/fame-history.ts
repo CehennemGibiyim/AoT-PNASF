@@ -1,5 +1,8 @@
 // AoT-PNASF — Fame Geçmişi (Atölye → Oyuncu & Lonca)
 //
+// Arşivdeki oyuncu/lonca/ittifak adları escapeHtml ile kaçırılır (XSS).
+import { escapeHtml } from './dom-utils';
+//
 // data/archive/fame.json günlük iş tarafından üretilir: savaş arşivinde en çok
 // kill fame toplayan oyuncular ve loncalar her gün gameinfo profilinden
 // okunur. Bu panel yaşam boyu fame toplamlarının gün gün değişimini çizer.
@@ -113,7 +116,7 @@ function grafik(kayit: Kayit, tur: 'oyuncu' | 'lonca'): string {
         <span>${gunKisa(liste[0].g)} → ${gunKisa(liste[liste.length - 1].g)}</span>
       </div>
       <svg viewBox="0 0 320 118" preserveAspectRatio="none" role="img"
-        aria-label="${kayit.ad} fame değişim grafiği, ${liste.length} gün" style="width:100%;height:150px;margin-top:4px">
+        aria-label="${escapeHtml(kayit.ad)} fame değişim grafiği, ${liste.length} gün" style="width:100%;height:150px;margin-top:4px">
         ${izgara}${cizim}
         <text x="34" y="116" font-size="6.5" fill="rgba(255,255,255,0.45)">${gunKisa(liste[0].g)}</text>
         <text x="312" y="116" text-anchor="end" font-size="6.5" fill="rgba(255,255,255,0.45)">${gunKisa(liste[liste.length - 1].g)}</text>
@@ -182,7 +185,7 @@ function ciz(kok: HTMLElement, veri: any, anahtar: string, tur: 'oyuncu' | 'lonc
       </div>
       <select id="fameSecim" aria-label="Fame geçmişi gösterilecek kayıt"
         style="flex:1;min-width:190px;background:#141414;border:1px solid #333;border-radius:6px;padding:7px 9px;color:#fff;font-size:12.5px">
-        ${liste.map((k) => `<option value="${k.id}" ${k.id === seciliId ? 'selected' : ''}>${k.ad}${k.lonca ? ` — ${k.lonca}` : (k.ittifak ? ` — ${k.ittifak}` : '')}</option>`).join('')}
+        ${liste.map((k) => `<option value="${escapeHtml(k.id)}" ${k.id === seciliId ? 'selected' : ''}>${escapeHtml(k.ad)}${k.lonca ? ` — ${escapeHtml(k.lonca)}` : (k.ittifak ? ` — ${escapeHtml(k.ittifak)}` : '')}</option>`).join('')}
       </select>
     </div>
     <div id="fameGrafik"></div>

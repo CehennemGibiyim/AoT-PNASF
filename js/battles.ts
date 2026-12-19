@@ -1,5 +1,9 @@
 // AoT-PNASF — Savaş Özetleri (Atölye → Savaşlar)
 //
+// API/arşiv kaynaklı lonca, ittifak, oyuncu ve konum metinleri escapeHtml
+// ile kaçırılır (XSS).
+import { escapeHtml } from './dom-utils';
+//
 // Resmî Albion API'sinde "battle report" uç noktası yok; bu panel son kill
 // akışını (/events) konum + 10 dakikalık zaman penceresine göre kümeler ve
 // büyük çatışmaları özetler: toplam fame, kill sayısı, katılımcı ve loncalar.
@@ -91,11 +95,11 @@ function ciz(kumeler: Kume[], toplam: number): void {
     ${kumeler.map((k) => {
       const sure = Math.max(1, Math.round((k.bitis - k.baslangic) / 60000));
       const loncalar = Array.from(k.loncalar.entries()).sort((a, b) => b[1] - a[1])
-        .map(([ad, adet]) => `${ad} (${adet})`).slice(0, 3).join(' · ') || 'loncasız';
+        .map(([ad, adet]) => `${escapeHtml(ad)} (${adet})`).slice(0, 3).join(' · ') || 'loncasız';
       const zaman = new Date(k.baslangic).toLocaleString('tr-TR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
       return `<div style="padding:8px 10px;border-bottom:1px solid rgba(255,255,255,0.05)">
         <div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline">
-          <strong style="font-size:12.5px">${k.yer}</strong>
+          <strong style="font-size:12.5px">${escapeHtml(k.yer)}</strong>
           <span style="color:#d4af37;font-size:12px">★ ${sayi(k.fame)}</span>
         </div>
         <div style="font-size:10.5px;color:var(--text-muted);margin-top:2px">
@@ -152,13 +156,13 @@ async function arsivYukle(): Promise<void> {
                 <span style="color:var(--text-muted)">${x.p} oyuncu</span>
               </div>
               ${(x.g || []).map((g: any) => `<div style="display:grid;grid-template-columns:1fr 34px 34px 70px;gap:6px;font-size:11px;padding:2px 0">
-                <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${g[0]}${g[1] ? ` <span style="color:var(--text-muted);font-size:9px">[${g[1]}]</span>` : ''}</span>
+                <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escapeHtml(g[0])}${g[1] ? ` <span style="color:var(--text-muted);font-size:9px">[${escapeHtml(g[1])}]</span>` : ''}</span>
                 <span style="text-align:right;color:#00d4aa">${g[2]}K</span>
                 <span style="text-align:right;color:#ff6b6b">${g[3]}D</span>
                 <span style="text-align:right;color:var(--text-muted);font-size:10px">${sayi(g[4])}</span>
               </div>`).join('')}
               ${(x.pl || []).length ? `<div style="margin-top:5px;font-size:10px;color:var(--text-muted);line-height:1.5">
-                ${x.pl.slice(0, 3).map((p: any) => `${p[0]} ${p[2]}K/${p[3]}D`).join(' · ')}
+                ${x.pl.slice(0, 3).map((p: any) => `${escapeHtml(p[0])} ${p[2]}K/${p[3]}D`).join(' · ')}
               </div>` : ''}
             </div>`).join('')}
         </div>`;
