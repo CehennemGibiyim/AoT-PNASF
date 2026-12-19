@@ -144,19 +144,27 @@ async function main() {
     });
     sayfa.on('console', (msg) => {
       if (msg.type() !== 'error') return;
-      // Üçüncü taraf iframe'lerin konsol hataları bizim sorunumuz değil:
-      // örn. gömülü loot-logger viewer'ın bozuk Firebase anahtarı ana
-      // sayfanın konsoluna da düşer. Ana çerçeve dışı her şey gürültü sayılır.
+      const metin = msg.text();
+
+      // Çerçeve: OOPIF (cross-origin iframe) mesajları Playwright'ta ana
+      // çerçeveye atfedilebiliyor — bu yüzden ayrıca kaynağa da bakılır.
       let anaCercevede = true;
-      try { anaCercevede = msg.frame() === sayfa.mainFrame(); } catch (_) { /* yarım mesaj */ }
-      if (!anaCercevede) {
-        notlar.push(`iframe gürültüsü: ${msg.text().slice(0, 140)}`);
+      try { anaCercevede = !msg.frame() || msg.frame() === sayfa.mainFrame(); } catch (_) { /* yarım */ }
+      let kaynak = '';
+      try { kaynak = (msg.location() || {}).url || ''; } catch (_) { /* yarım */ }
+      const bizimKaynak = !kaynak || /127\.0\.0\.1|localhost|blob:|about:blank/.test(kaynak);
+
+      // CSP ihlalleri ana çerçevemizdeyse her zaman hatadır
+      // (ör. unpkg script-src'de unutulursa Haritalar sekmesi ölürdü)
+      if (metin.includes('Content Security Policy')) {
+        if (anaCercevede) hatalar.push(`CSP ihlali: ${metin.slice(0, 300)}`);
+        else notlar.push(`iframe CSP gürültüsü: ${metin.slice(0, 140)}`);
         return;
       }
-      const metin = msg.text();
-      // CSP ihlalleri her zaman hatadır (ör. unpkg script-src'de unutulursa)
-      if (metin.includes('Content Security Policy')) {
-        hatalar.push(`CSP ihlali: ${metin.slice(0, 300)}`);
+      // Üçüncü taraf kaynaklı hatalar (gömülü iframe'lerin kendi bozuk
+      // servisleri, ör. loot-logger viewer'ın Firebase anahtarı) gürültüdür.
+      if (!anaCercevede || !bizimKaynak) {
+        notlar.push(`üçüncü taraf gürültüsü [${(kaynak || '?').slice(0, 80)}]: ${metin.slice(0, 110)}`);
         return;
       }
       // Kaynak yükleme hataları ağ koşullarına duyarlıdır: not olarak geçer
