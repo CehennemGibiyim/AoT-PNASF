@@ -144,6 +144,15 @@ async function main() {
     });
     sayfa.on('console', (msg) => {
       if (msg.type() !== 'error') return;
+      // Üçüncü taraf iframe'lerin konsol hataları bizim sorunumuz değil:
+      // örn. gömülü loot-logger viewer'ın bozuk Firebase anahtarı ana
+      // sayfanın konsoluna da düşer. Ana çerçeve dışı her şey gürültü sayılır.
+      let anaCercevede = true;
+      try { anaCercevede = msg.frame() === sayfa.mainFrame(); } catch (_) { /* yarım mesaj */ }
+      if (!anaCercevede) {
+        notlar.push(`iframe gürültüsü: ${msg.text().slice(0, 140)}`);
+        return;
+      }
       const metin = msg.text();
       // CSP ihlalleri her zaman hatadır (ör. unpkg script-src'de unutulursa)
       if (metin.includes('Content Security Policy')) {
