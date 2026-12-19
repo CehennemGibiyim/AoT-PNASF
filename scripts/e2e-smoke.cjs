@@ -67,6 +67,14 @@ function statikSunucu() {
   });
 }
 
+// GitHub Actions annotasyonu: log indirme engelli ortamlarda hataları
+// check-runs annotations API üzerinden okunabilir kılar.
+function bildir(seviye, mesaj) {
+  if (process.env.GITHUB_ACTIONS === 'true') {
+    console.log(`::${seviye}::${String(mesaj).replace(/\r?\n/g, ' | ')}`);
+  }
+}
+
 async function tarayiciAc() {
   try {
     return { tarayici: await chromium.launch({ channel: 'chrome', headless: true }), kaynak: 'system-chrome' };
@@ -74,6 +82,17 @@ async function tarayiciAc() {
   try {
     return { tarayici: await chromium.launch({ headless: true }), kaynak: 'playwright-chromium' };
   } catch (_) { /* indirilmemiş */ }
+  // CI'da son çare: chromium'u indirip yeniden dene (runner'da internet var)
+  if (ZORUNLU) {
+    console.log('Tarayıcı yok → playwright install chromium deneniyor...');
+    try {
+      const { execSync } = require('child_process');
+      execSync('npx playwright install --with-deps chromium', { stdio: 'inherit', timeout: 300000 });
+      return { tarayici: await chromium.launch({ headless: true }), kaynak: 'playwright-chromium-indirildi' };
+    } catch (hata) {
+      console.error('chromium indirilemedi:', hata.message);
+    }
+  }
   return null;
 }
 
@@ -89,6 +108,7 @@ async function main() {
     if (ZORUNLU) {
       console.error(`❌ E2E zorunlu ama ${mesaj}`);
       console.error("   CI önerisi: npx playwright install chromium veya CI runner'ında hazır Chrome kanalı.");
+      bildir('error', `E2E: ${mesaj} (chromium indirme denemesi de başarısız)`);
       process.exit(1);
     }
     console.log(`⏭️  Atlandı: ${mesaj} (yerel ortam; CI'da REQUIRE_E2E=1 ile zorunlu)`);
@@ -124,8 +144,10 @@ async function main() {
       hatalar.push(`Konsol hatası: ${metin.slice(0, 300)}`);
     });
 
+    bildir('notice', 'E2E aşama: tarayıcı açıldı, sayfaya gidiliyor');
     await sayfa.goto(url, { waitUntil: 'load', timeout: 30000 });
     await sayfa.waitForTimeout(2500);
+    bildir('notice', 'E2E aşama: sayfa yüklendi (load + 2.5s)');
 
     // 1) Leaflet yüklü mü? (CSP/untuk regresyonu)
     try {
@@ -183,12 +205,22 @@ async function main() {
   if (hatalar.length) {
     console.error(`\n❌ ${hatalar.length} hata:`);
     hatalar.forEach((h) => console.error('  -', h));
+    hatalar.forEach((h) => bildir('error', `E2E: ${h}`));
+    if (process.env.GITHUB_STEP_SUMMARY) {
+      const fs2 = require('fs');
+      fs2.appendFileSync(
+        process.env.GITHUB_STEP_SUMMARY,
+        '## 🧪 E2E duman testi: BAŞARISIZ\n\n' + hatalar.map((h) => `- ${h}`).join('\n') + '\n'
+      );
+    }
     process.exit(1);
   }
+  bildir('notice', 'E2E aşama: tüm kontroller geçti');
   console.log('\n✅ E2E duman testi başarılı.');
 }
 
 main().catch((hata) => {
   console.error('❌ E2E beklenmeyen hata:', hata);
+  bildir('error', `E2E beklenmeyen hata: ${hata && hata.message ? hata.message : hata}`);
   process.exit(1);
 });
