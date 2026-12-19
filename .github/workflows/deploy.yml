@@ -28,6 +28,16 @@ jobs:
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
+      # node + bağımlılıklar HER KOŞULDA kurulur: build (vite) npm ci'ye muhtaç,
+      # test paketi ise yalnızca kod değişince koşar (aşağıdaki changes adımı).
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: npm ci
+
       # Yalnızca data/ içeriği değiştiyse (PvP botu 5 dakikada bir commit atar)
       # tam test paketi atlanır; derleme yine koşar çünkü dist/ data'yı kopyalar.
       - name: Değişen yolları belirle
@@ -46,7 +56,9 @@ jobs:
             exit 0
           fi
           files=$(printf '%s' "$HEAD_COMMIT" | jq -r '(.added // []) + (.modified // []) + (.removed // []) | .[]')
-          if printf '%s\n' "$files" | grep -v -e '^data/' | grep -q .; then
+          # Merge commit'lerinde push payload'unda dosya listesi boş gelebiliyor;
+          # "data-only" kanıtı yoksa güvenli tarafı seç: testler koşsun.
+          if [ -z "$files" ] || printf '%s\n' "$files" | grep -v -e '^data/' | grep -q .; then
             echo "code=true" >> "$GITHUB_OUTPUT"
           else
             echo "code=false" >> "$GITHUB_OUTPUT"
