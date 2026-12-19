@@ -167,6 +167,17 @@ async function main() {
         notlar.push(`üçüncü taraf gürültüsü [${(kaynak || '?').slice(0, 80)}]: ${metin.slice(0, 110)}`);
         return;
       }
+      // OOPIF'te frame ve location atfetmesi güvenilmez (FirebaseError'de
+      // ikisi de ana çerçeveye görünmüştü): mesaj yığınındaki tüm kaynaklar
+      // üçüncü tarafsa (gstatic vb.) kesin kanıt — gürültü say.
+      const yiginUrl = metin
+        .split('\n')
+        .filter((l) => l.trim().startsWith('at '))
+        .flatMap((l) => [...l.matchAll(/https?:\/\/[^\s)]+/g)].map((m) => m[0]));
+      if (yiginUrl.length > 0 && yiginUrl.every((u) => !/127\.0\.0\.1|localhost/.test(u))) {
+        notlar.push(`üçüncü taraf yığını: ${yiginUrl[0].slice(0, 100)}`);
+        return;
+      }
       // Kaynak yükleme hataları ağ koşullarına duyarlıdır: not olarak geçer
       if (metin.includes('Failed to load resource') || metin.includes('net::ERR')) {
         notlar.push(`kaynak: ${metin.slice(0, 160)}`);
