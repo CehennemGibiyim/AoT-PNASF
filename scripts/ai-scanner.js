@@ -15,6 +15,9 @@ const OPPORTUNITIES_FILE = path.join(DATA_DIR, 'opportunities.json');
 const FEED_FILE = path.join(DATA_DIR, 'feed.json');
 const PRICE_API = 'https://europe.albion-online-data.com/api/v2/stats/prices';
 const NEWS_URL = 'https://albiononline.com/news';
+// Cloudflare, GitHub Actions IP'lerinden albiononline.com/news'a403 veriyor.
+// Yedek kaynak: Albion'un resmi Steam duyuru RSS akışı (aynı içerik).
+const STEAM_RSS_URL = 'https://steamcommunity.com/games/761890/rss/';
 const LOCATIONS = ['Caerleon', 'Bridgewatch', 'Martlock', 'Lymhurst', 'Thetford', 'Fort Sterling'];
 const REQUEST_TIMEOUT = 25000;
 
@@ -128,14 +131,7 @@ function stripHtml(value) {
     .replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
-async function fetchOfficialNews() {
-  // Tarayıcı kimliğiyle dene; engellenirse bot kimliğiyle tekrar dene.
-  let html;
-  try {
-    html = await fetchText(NEWS_URL, BROWSER_UA);
-  } catch (_) {
-    html = await fetchText(NEWS_URL);
-  }
+function haberBaglantilari(html) {
   const seen = new Set();
   const items = [];
   // Yalnızca göreli /news/ bağlantıları değil, sayfada mutlak olarak da
@@ -149,9 +145,76 @@ async function fetchOfficialNews() {
     try { url = new URL(match[1], NEWS_URL).toString(); } catch (_) { continue; }
     if (seen.has(url)) continue;
     seen.add(url);
-    items.push({ title, type: 'official-news', summary: 'Albion Online resmi haber kaynağı', date: new Date().toISOString(), url, verified: true });
+    items.push({ title, type: 'official-news', summary: 'Albion Online resmi haber kaynağı', date: new Date().toISOString(), url, source: NEWS_URL, verified: true });
   }
   return items;
+}
+
+function cdataTemizle(deger) {
+  return stripHtml(String(deger || '').replace(/^\s*<!\[CDATA\[|\]\]>\s*$/g, ''));
+}
+
+// Steam RSS öğelerini resmi habere çevirir. Açıklama/metin içindeki
+// albiononline.com/news bağlantısı varsa onu kullanılır (asıl resmi URL);
+// yoksa Steam duyuru bağlantısı kalır — yine resmi kaynaktır.
+function steamRssItems(xml) {
+  const seen = new Set();
+  const items = [];
+  const bloklar = xml.match(/<item[\s>][\s\S]*?<\/item>/gi) || [];
+  for (const blok of bloklar) {
+    if (items.length >= 8) break;
+    const baslik = cdataTemizle((blok.match(/<title>([\s\S]*?)<\/title>/i) || [])[1]);
+    if (!baslik || baslik.length < 8) continue;
+    const link = String((blok.match(/<link>([\s\S]*?)<\/link>/i) || [])[1] || '').trim();
+    const pub = String((blok.match(/<pubDate>([\s\S]*?)<\/pubDate>/i) || [])[1] || '').trim();
+    const resmi = (blok.match(/https?:\/\/albiononline\.com\/(?:news|update|changelog)\/[A-Za-z0-9\-_/]+/i) || [])[0];
+    const url = resmi || link;
+    if (!url || seen.has(url)) continue;
+    seen.add(url);
+    const tarih = pub ? new Date(pub) : null;
+    items.push({
+      title: baslik,
+      type: 'official-news',
+      summary: 'Albion Online resmi haber kaynağı (Steam duyuruları)',
+      date: tarih && !Number.isNaN(tarih.getTime()) ? tarih.toISOString() : new Date().toISOString(),
+      url,
+      source: STEAM_RSS_URL,
+      verified: true
+    });
+  }
+  return items;
+}
+
+async function fetchOfficialNews() {
+  const hatalar = [];
+
+  // 1) Resmi haber sayfası: tarayıcı kimliğiyle dene, engellenirse bot
+  //    kimliğiyle tekrar dene.
+  try {
+    let html;
+    try {
+      html = await fetchText(NEWS_URL, BROWSER_UA);
+    } catch (_) {
+      html = await fetchText(NEWS_URL);
+    }
+    const items = haberBaglantilari(html);
+    if (items.length) return items;
+    hatalar.push('sayfa: haber bağlantısı bulunamadı');
+  } catch (error) {
+    hatalar.push(`sayfa: ${error.message}`);
+  }
+
+  // 2) Steam RSS yedeği (Cloudflare403'e karşı)
+  try {
+    const xml = await fetchText(STEAM_RSS_URL, BROWSER_UA);
+    const items = steamRssItems(xml);
+    if (items.length) return items;
+    hatalar.push('rss: öğe bulunamadı');
+  } catch (error) {
+    hatalar.push(`rss: ${error.message}`);
+  }
+
+  throw new Error(hatalar.join(' | '));
 }
 
 async function main() {
@@ -183,7 +246,7 @@ async function main() {
   try {
     const news = await fetchOfficialNews();
     if (news.length) {
-      writeJson(FEED_FILE, { lastUpdate: new Date().toISOString(), source: NEWS_URL, status: 'ok', items: news });
+      writeJson(FEED_FILE, { lastUpdate: new Date().toISOString(), source: news[0].source || NEWS_URL, status: 'ok', items: news });
       console.log(`[Scanner] ${news.length} resmi haber kaydedildi.`);
     } else {
       console.error('[Scanner] Resmi haber başlığı bulunamadı — sayfa şeması değişmiş olabilir.');
