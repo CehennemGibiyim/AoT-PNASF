@@ -1,6 +1,7 @@
 {
   "lastUpdate": "2026-05-16T13:48:22.222Z",
   "source": "https://albiononline.com/news",
-  "status": "pending_verified_refresh",
-  "items": []
+  "status": "fetch_error",
+  "items": [],
+  "lastError": "HTTP 403"
 }
