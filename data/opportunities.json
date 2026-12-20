@@ -1,20 +1,20 @@
 {
-  "lastUpdate": "2026-12-20T11:22:12.568Z",
+  "lastUpdate": "2026-12-20T16:30:21.340Z",
   "generatedBy": "market-api",
   "source": "https://europe.albion-online-data.com/api/v2/stats/prices",
   "opportunities": [
     {
-      "id": "market_T6_CAPE_Thetford_Lymhurst",
+      "id": "market_T6_CAPE_Thetford_Martlock",
       "type": "flip",
       "item": "T6_CAPE",
       "itemName": "T6_CAPE",
       "from": "Thetford",
-      "to": "Lymhurst",
-      "buyPrice": 14315,
-      "sellPrice": 15057,
-      "profit": 682,
-      "profitPercent": "4.8",
-      "timestamp": "2026-12-20T11:22:12.567Z",
+      "to": "Martlock",
+      "buyPrice": 11998,
+      "sellPrice": 18552,
+      "profit": 6029,
+      "profitPercent": "50.3",
+      "timestamp": "2026-12-20T16:30:21.340Z",
       "source": "albion-online-data.com",
       "verified": true
     }
