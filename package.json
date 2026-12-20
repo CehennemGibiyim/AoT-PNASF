@@ -34,6 +34,10 @@
     "type": "git",
     "url": "git+https://github.com/cehennemgibiyim/AoT-PNASF.git"
   },
+  "homepage": "https://cehennemgibiyim.github.io/AoT-PNASF/",
+  "bugs": {
+    "url": "https://github.com/CehennemGibiyim/AoT-PNASF/issues"
+  },
   "keywords": [
     "albion-online",
     "albion",

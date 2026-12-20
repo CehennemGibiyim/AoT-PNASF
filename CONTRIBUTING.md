@@ -44,3 +44,8 @@ Gereksinim: **Node.js22+** (`package.json` → `engines`).
 
 Güvenlik açıklarını **herkese açık issue olarak açmayın** — bkz.
 [SECURITY.md](SECURITY.md).
+
+## Topluluk
+
+Bu projede [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) geçerlidir — katılan
+herkesin saygılı, kapsayıcı ve yapıcı bir ortam sağlaması beklenir.
