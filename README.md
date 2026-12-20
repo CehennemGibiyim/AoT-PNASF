@@ -449,10 +449,13 @@ Sürüm numarası tek kaynaktan gelir: kök `package.json`. Masaüstü kabuklar�
 - **Masaüstü:** aynı bölüm GitHub Releases'teki en son `v*` sürümünü denetler.
   “Güncelle” kurulum dosyasını indirir, `SHA256SUMS.txt` ile doğrular ve
   başlatır; doğrulama başarısızsa hiçbir şey çalıştırılmaz.
-- **Yeni sürüm yayımlama:** kök `package.json` sürümünü yükselt, diğer üç
-  manifestoyu eşitle, `npm test` + `npm run build` çalıştır, `v1.1.0`
-  biçiminde etiket atıp push et. `desktop-build.yml` Windows paketlerini
-  üretip GitHub Release'e ekler.
+- **Yeni sürüm yayımlama:** önce `docs/surum-notlari.json`'a sürümün
+  Türkçe notlarını ekle — GitHub Release gövdesi bu dosyadan üretilir
+  (kayıt yoksa script, son etiketten bu yana commit başlıklarından otomatik
+  özet üretir), kök `package.json` sürümünü yükselt, diğer üç manifestoyu
+  eşitle, `npm test` + `npm run build` çalıştır, `v1.1.0` biçiminde etiket
+  atıp push et. `desktop-build.yml` Windows paketlerini notlarla birlikte
+  GitHub Release'e ekler.
 
 ### Dil / i18n Sistemi
 
