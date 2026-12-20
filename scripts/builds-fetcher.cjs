@@ -118,26 +118,40 @@ function normalizeBuild(raw) {
 
 async function fetchPage(page) {
   const url = page === 1 ? `${BASE}/builds` : `${BASE}/builds?page=${page}`;
-  const res = await fetch(url, {
-    headers: { 'user-agent': UA, accept: 'text/html' },
-    redirect: 'follow',
-  });
-  if (!res.ok) throw new Error(`${url} → HTTP ${res.status}`);
-  const html = await res.text();
-  const m = html.match(/<script id="__NEXT_DATA__" type="application\/json">([\s\S]*?)<\/script>/);
-  if (!m) throw new Error(`${url} → __NEXT_DATA__ bulunamadı`);
-  const data = JSON.parse(m[1]);
-  const pp = data?.props?.pageProps || {};
-  return {
-    builds: Array.isArray(pp.initialBuilds) ? pp.initialBuilds : [],
-    hasMore: Boolean(pp.initialHasMore),
-  };
+  let sonHata = null;
+  // Geçici hatalar (429/5xx/ağ) için3 deneme + artan bekleme.
+  for (let deneme = 1; deneme <= 3; deneme += 1) {
+    try {
+      const res = await fetch(url, {
+        headers: { 'user-agent': UA, accept: 'text/html' },
+        redirect: 'follow',
+      });
+      if (!res.ok) throw new Error(`${url} → HTTP ${res.status}`);
+      const html = await res.text();
+      const m = html.match(/<script id="__NEXT_DATA__" type="application\/json">([\s\S]*?)<\/script>/);
+      if (!m) throw new Error(`${url} → __NEXT_DATA__ bulunamadı`);
+      const data = JSON.parse(m[1]);
+      const pp = data?.props?.pageProps || {};
+      return {
+        builds: Array.isArray(pp.initialBuilds) ? pp.initialBuilds : [],
+        hasMore: Boolean(pp.initialHasMore),
+      };
+    } catch (error) {
+      sonHata = error;
+      if (deneme < 3) {
+        console.error(`[builds] sayfa ${page} denemesi ${deneme}/3 başarısız (${error.message}) — ${1500 * deneme} ms sonra tekrar…`);
+        await sleep(1500 * deneme);
+      }
+    }
+  }
+  throw sonHata;
 }
 
 async function main() {
   const bySlug = new Map();
   let pagesRead = 0;
   let lastError = null;
+  let basarisizSayfa = 0;
 
   for (let page = 1; page <= MAX_PAGES; page += 1) {
     try {
@@ -151,15 +165,24 @@ async function main() {
       if (!hasMore || !builds.length) break;
     } catch (error) {
       lastError = error;
+      basarisizSayfa += 1;
       console.error(`[builds] sayfa ${page} hatası: ${error.message}`);
       if (!bySlug.size) break;
     }
     await sleep(DELAY_MS);
   }
 
-  if (!bySlug.size) {
-    console.error('[builds] Hiç build çekilemedi, mevcut dosya korunuyor.');
+  // Toplam başarısızlık YA DA okunan sayfaların yarısından fazlası
+  // başarısızsa kısmi veri yazma — mevcut dosya korunur ve annotation
+  // log indirilemeyen ortamda hatayı API üzerinden görünür kılar.
+  if (!bySlug.size || basarisizSayfa > pagesRead) {
+    const detay = lastError ? ` — son hata: ${lastError.message}` : '';
+    console.error(`[builds] Yeterli veri çekilemedi (okunan: ${pagesRead}, başarısız: ${basarisizSayfa})${detay}; mevcut dosya korunuyor.`);
+    console.error(`::error::builds-fetcher: okunan ${pagesRead} sayfa / başarısız ${basarisizSayfa} sayfa${detay}`);
     process.exit(1);
+  }
+  if (basarisizSayfa > 0) {
+    console.error(`::warning::builds-fetcher: ${basarisizSayfa} sayfa başarısız (${pagesRead} okundu) — veri kısmi olabilir.`);
   }
 
   const builds = [...bySlug.values()].sort((a, b) => b.upvotes - a.upvotes || a.title.localeCompare(b.title));
