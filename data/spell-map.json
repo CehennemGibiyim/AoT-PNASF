@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-19T05:00:31.958Z",
+ "fetchedAt": "2026-12-20T04:43:04.408Z",
  "source": "albiononlinegrind.com",
  "weapons": [
   {
@@ -578,6 +578,48 @@
    ]
   },
   {
+   "id": "MAIN_1HCROSSBOW",
+   "name": "Light Crossbow",
+   "builds": 10,
+   "skills": [
+    {
+     "slot": "W",
+     "id": "CALTROPS",
+     "count": 10
+    },
+    {
+     "slot": "E",
+     "id": "EXPLODING_SHOT",
+     "count": 10
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_CD_RESET_Q",
+     "count": 9
+    },
+    {
+     "slot": "Q",
+     "id": "BOLTSHOT",
+     "count": 8
+    },
+    {
+     "slot": "Q",
+     "id": "AUTOFIRE2",
+     "count": 1
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_ENERGYCHANCE_MACE",
+     "count": 1
+    },
+    {
+     "slot": "Q",
+     "id": "EXPLODING_SHOT",
+     "count": 1
+    }
+   ]
+  },
+  {
    "id": "2H_DUALAXE_KEEPER",
    "name": "Bear Paws",
    "builds": 10,
@@ -620,48 +662,6 @@
     {
      "slot": "W",
      "id": "BLADE_AURA",
-     "count": 1
-    }
-   ]
-  },
-  {
-   "id": "MAIN_1HCROSSBOW",
-   "name": "Light Crossbow",
-   "builds": 10,
-   "skills": [
-    {
-     "slot": "W",
-     "id": "CALTROPS",
-     "count": 10
-    },
-    {
-     "slot": "E",
-     "id": "EXPLODING_SHOT",
-     "count": 10
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_CD_RESET_Q",
-     "count": 9
-    },
-    {
-     "slot": "Q",
-     "id": "BOLTSHOT",
-     "count": 8
-    },
-    {
-     "slot": "Q",
-     "id": "AUTOFIRE2",
-     "count": 1
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_ENERGYCHANCE_MACE",
-     "count": 1
-    },
-    {
-     "slot": "Q",
-     "id": "EXPLODING_SHOT",
      "count": 1
     }
    ]
@@ -761,6 +761,53 @@
    ]
   },
   {
+   "id": "2H_NATURESTAFF_HELL",
+   "name": "Blight Staff",
+   "builds": 10,
+   "skills": [
+    {
+     "slot": "P",
+     "id": "PASSIVE_HEALPOWERCHANCE",
+     "count": 10
+    },
+    {
+     "slot": "E",
+     "id": "ROTTENVINES",
+     "count": 9
+    },
+    {
+     "slot": "Q",
+     "id": "REJUVENATION",
+     "count": 5
+    },
+    {
+     "slot": "Q",
+     "id": "REJUVMUSHROOM_GRENADE",
+     "count": 5
+    },
+    {
+     "slot": "W",
+     "id": "REJUVENATING_BREEZE",
+     "count": 4
+    },
+    {
+     "slot": "W",
+     "id": "NATURERESILIENCE",
+     "count": 4
+    },
+    {
+     "slot": "W",
+     "id": "CLEANSEHEAL",
+     "count": 2
+    },
+    {
+     "slot": "E",
+     "id": "CIRCLEOFLIFE",
+     "count": 1
+    }
+   ]
+  },
+  {
    "id": "2H_SHAPESHIFTER_SET2",
    "name": "Rootbound Staff",
    "builds": 9,
@@ -818,53 +865,6 @@
     {
      "slot": "W",
      "id": "SHAPE_W_TETHERBEAM",
-     "count": 1
-    }
-   ]
-  },
-  {
-   "id": "2H_NATURESTAFF_HELL",
-   "name": "Blight Staff",
-   "builds": 9,
-   "skills": [
-    {
-     "slot": "P",
-     "id": "PASSIVE_HEALPOWERCHANCE",
-     "count": 9
-    },
-    {
-     "slot": "E",
-     "id": "ROTTENVINES",
-     "count": 8
-    },
-    {
-     "slot": "Q",
-     "id": "REJUVMUSHROOM_GRENADE",
-     "count": 5
-    },
-    {
-     "slot": "Q",
-     "id": "REJUVENATION",
-     "count": 4
-    },
-    {
-     "slot": "W",
-     "id": "NATURERESILIENCE",
-     "count": 4
-    },
-    {
-     "slot": "W",
-     "id": "REJUVENATING_BREEZE",
-     "count": 3
-    },
-    {
-     "slot": "W",
-     "id": "CLEANSEHEAL",
-     "count": 2
-    },
-    {
-     "slot": "E",
-     "id": "CIRCLEOFLIFE",
      "count": 1
     }
    ]
@@ -1479,6 +1479,53 @@
    ]
   },
   {
+   "id": "MAIN_NATURESTAFF_KEEPER",
+   "name": "Druidic Staff",
+   "builds": 6,
+   "skills": [
+    {
+     "slot": "Q",
+     "id": "THORNSAREA",
+     "count": 6
+    },
+    {
+     "slot": "E",
+     "id": "NATURE_ULTIMATE_SINGLE",
+     "count": 6
+    },
+    {
+     "slot": "W",
+     "id": "BRAMBLESEED",
+     "count": 4
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_ENERGYCHANCE_MACE",
+     "count": 3
+    },
+    {
+     "slot": "W",
+     "id": "REANIMATE",
+     "count": 2
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_ENERGYCHANCE_NATURESTAFF",
+     "count": 1
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_REDUCED_ENERGYCOST",
+     "count": 1
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_HEALPOWERCHANCE",
+     "count": 1
+    }
+   ]
+  },
+  {
    "id": "2H_DUALCROSSBOW_HELL",
    "name": "Boltcasters",
    "builds": 6,
@@ -1526,53 +1573,6 @@
     {
      "slot": "P",
      "id": "PASSIVE_SPELLPOWER_CASTER_FIRESTAFF",
-     "count": 1
-    }
-   ]
-  },
-  {
-   "id": "MAIN_NATURESTAFF_KEEPER",
-   "name": "Druidic Staff",
-   "builds": 6,
-   "skills": [
-    {
-     "slot": "Q",
-     "id": "THORNSAREA",
-     "count": 6
-    },
-    {
-     "slot": "E",
-     "id": "NATURE_ULTIMATE_SINGLE",
-     "count": 6
-    },
-    {
-     "slot": "W",
-     "id": "BRAMBLESEED",
-     "count": 4
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_ENERGYCHANCE_MACE",
-     "count": 3
-    },
-    {
-     "slot": "W",
-     "id": "REANIMATE",
-     "count": 2
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_ENERGYCHANCE_NATURESTAFF",
-     "count": 1
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_REDUCED_ENERGYCOST",
-     "count": 1
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_HEALPOWERCHANCE",
      "count": 1
     }
    ]
@@ -4831,6 +4831,33 @@
     {
      "slot": "P",
      "id": "PASSIVE_ENERGYCHANCE_MACE",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "2H_TRIDENT_UNDEAD",
+   "name": "Trinity Spear",
+   "builds": 1,
+   "skills": [
+    {
+     "slot": "Q",
+     "id": "SPIRITSPEAR",
+     "count": 1
+    },
+    {
+     "slot": "W",
+     "id": "GROUNDSPEAR",
+     "count": 1
+    },
+    {
+     "slot": "E",
+     "id": "TRIDENTTHROW",
+     "count": 1
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_HEALTHCHANCE_SPEAR",
      "count": 1
     }
    ]
