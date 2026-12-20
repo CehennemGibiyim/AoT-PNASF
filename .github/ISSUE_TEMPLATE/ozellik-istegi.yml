@@ -1,0 +1,53 @@
+name: ✨ Özellik İsteği
+description: Yeni bir özellik, iyileştirme veya veri kaynağı önerin
+title: "[Özellik]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Önerinizin hangi ihtiyacı karşıladığını anlatın — mümkünse kullanım
+        senaryosuyla birlikte.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / ihtiyaç
+      description: Hangi sorunu veya eksiği çözüyor?
+      placeholder: "Örn: PvP feed'inde yalnızca son24 saat görünüyor, tarihsel arama yok."
+    validations:
+      required: true
+
+  - type: textarea
+    id: cozum
+    attributes:
+      label: Önerilen çözüm
+      description: İstediğiniz davranış nasıl görünüyor?
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatif
+    attributes:
+      label: Alternatifler (varsa)
+      description: Düşündüğünüz başka yollar
+
+  - type: dropdown
+    id: kapsam
+    attributes:
+      label: Kapsam
+      options:
+        - Arayüz / kullanıcı deneyimi
+        - Veri botu / iş akışı
+        - Yeni araç veya sayfa
+        - Performans / güvenlik
+        - Diğer
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: katki
+    attributes:
+      label: Katkı
+      options:
+        - label: Bu özellik için PR açmaya gönüllüyüm

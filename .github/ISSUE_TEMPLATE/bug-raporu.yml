@@ -1,0 +1,82 @@
+name: 🐛 Hata Raporu
+description: Bir hata, çökme veya beklenmeyen davranış bildirin
+title: "[Hata]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Sorunu en kısa sürede çözebilmemiz için lütfen aşağıdaki alanları doldurun.
+        Veri botlarıyla ilgili sorunlarda (feed, PvP, build kütüphanesi) ilgili iş
+        akışının adını ve yaklaşık saatini belirtmeniz teşhisi hızlandırır.
+
+  - type: textarea
+    id: ozet
+    attributes:
+      label: Özet
+      description: Ne olduğunu bir-iki cümleyle anlatın
+      placeholder: "Örn: Crafting sayfasında seviye filtresi sonuçları temizlemiyor."
+    validations:
+      required: true
+
+  - type: input
+    id: etkilenen
+    attributes:
+      label: Etkilenen sayfa / araç
+      description: URL veya araç adı (ör. PvP Feed, Crafting, Harita, AI Tarayıcı)
+      placeholder: "ör. https://cehennemgibiyim.github.io/AoT-PNASF/#crafting"
+
+  - type: textarea
+    id: adimlar
+    attributes:
+      label: Yeniden üretme adımları
+      description: Hatayı görebilmem için adım adım
+      placeholder: |
+        1. Crafting sayfasını aç
+        2. "T8" seviyesini seç
+        3. Sonuç listesinde filtre uygula
+    validations:
+      required: true
+
+  - type: textarea
+    id: gerceklesen
+    attributes:
+      label: Gerçekleşen davranış
+      description: Hata mesajı, konsol çıktısı veya ekran görüntüsü (varsa)
+    validations:
+      required: true
+
+  - type: textarea
+    id: beklenen
+    attributes:
+      label: Beklenen davranış
+      description: Ne olması gerekiyordu?
+
+  - type: dropdown
+    id: ortam
+    attributes:
+      label: Ortam
+      options:
+        - GitHub Pages (üretim)
+        - Yerel geliştirme (npm run dev)
+        - GitHub Actions (bot/CI)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: tarayici
+    attributes:
+      label: Tarayıcı (arayüz hatasıysa)
+      options:
+        - Chrome / Edge
+        - Firefox
+        - Safari
+        - Diğer / mobil
+
+  - type: checkboxes
+    id: kontrol
+    attributes:
+      label: Son kontrol
+      options:
+        - label: Sayfayı yeniledikten (ve önbelleği temizledikten) sonra hâlâ oluştuğunu doğruladım
+          required: true

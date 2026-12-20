@@ -1,0 +1,27 @@
+version: 2
+updates:
+  # Uygulama bağımlılıkları (npm)
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    groups:
+      # Minor/patch tek PR'da toplansın; major'lar tek tek incelensin
+      npm-kucuk-guncellemeler:
+        update-types:
+          - "minor"
+          - "patch"
+
+  # GitHub Actions (SHA-pinli kullanımlar — Dependabot SHA + etiket yorumunu birlikte günceller)
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    groups:
+      tum-aksiyonlar:
+        patterns:
+          - "*"
