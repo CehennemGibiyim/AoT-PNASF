@@ -49,9 +49,9 @@
     "node-fetch": "^2.7.0"
   },
   "devDependencies": {
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.12",
     "playwright": "^1.66.1",
     "typescript": "^5.9.3",
-    "vite": "^8.3.5"
+    "vite": "^8.4.4"
   }
 }
