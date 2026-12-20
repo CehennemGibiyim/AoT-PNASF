@@ -78,15 +78,15 @@ jobs:
             exit 0
           fi
           if ! cikti=$(git commit -m "chore(data): update Albion items, weights, spells and Turkish names" 2>&1); then
-            echo "::error::git commit başarısız: $cikti"
+            echo "::error::git commit başarısız: ${cikti//$'\n'/%0A}"
             exit 1
           fi
-          if ! cikti=$(git pull --rebase 2>&1); then
-            echo "::error::git pull --rebase başarısız: $cikti"
+          if ! cikti=$(git pull --rebase -X theirs 2>&1); then
+            echo "::error::git pull --rebase başarısız: ${cikti//$'\n'/%0A}"
             exit 1
           fi
           if ! cikti=$(git push 2>&1); then
-            echo "::error::git push başarısız: $cikti"
+            echo "::error::git push başarısız: ${cikti//$'\n'/%0A}"
             exit 1
           fi
           echo "pushed=true" >> "$GITHUB_OUTPUT"
