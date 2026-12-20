@@ -1,5 +1,5 @@
 {
-  "lastUpdate": "2026-12-20T02:48:13.828Z",
+  "lastUpdate": "2026-12-20T11:22:12.568Z",
   "generatedBy": "market-api",
   "source": "https://europe.albion-online-data.com/api/v2/stats/prices",
   "opportunities": [
@@ -14,7 +14,7 @@
       "sellPrice": 15057,
       "profit": 682,
       "profitPercent": "4.8",
-      "timestamp": "2026-12-20T02:48:13.828Z",
+      "timestamp": "2026-12-20T11:22:12.567Z",
       "source": "albion-online-data.com",
       "verified": true
     }
