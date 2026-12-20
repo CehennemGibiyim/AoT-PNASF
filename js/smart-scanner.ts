@@ -136,9 +136,9 @@
         
         if (response.ok) {
           const data: any = await response.json();
-          // İki şema desteklenir:
-          //  - pvp-fetcher.cjs : { fetchedAt, servers: { us, eu, asia: { topKills } } }
-          //  - pvp-fencher.cjs : { topKills: [...] } (kök düzeyde)
+        // İki şema desteklenir:
+        //  - pvp-fetcher.cjs : { fetchedAt, servers: { us, eu, asia: { topKills } } }
+        //  - eski kök şema: { topKills: [...] } (tarihsel uyumluluk)
           let topKills: any[] = [];
           if (Array.isArray(data.topKills)) {
             topKills = data.topKills;

@@ -60,8 +60,24 @@ function readObject(relativePath) {
 
 async function extractData() {
   console.log(`[Extractor] Albion item verisi indiriliyor: ${ITEMS_URL}`);
-  const response = await fetch(ITEMS_URL);
-  if (!response.ok) throw new Error(`Items HTTP ${response.status}`);
+  let response = null;
+  let sonHata = null;
+  // Geçici hatalar (429/5xx/ağ) için3 deneme + artan bekleme.
+  for (let deneme = 1; deneme <= 3; deneme += 1) {
+    try {
+      const res = await fetch(ITEMS_URL);
+      if (!res.ok) throw new Error(`Items HTTP ${res.status}`);
+      response = res;
+      break;
+    } catch (error) {
+      sonHata = error;
+      if (deneme < 3) {
+        console.error(`[Extractor] deneme ${deneme}/3 başarısız (${error.message}) — ${1500 * deneme} ms sonra tekrar…`);
+        await new Promise((r) => setTimeout(r, 1500 * deneme));
+      }
+    }
+  }
+  if (!response) throw sonHata;
   const items = await response.json();
   if (!Array.isArray(items) || items.length === 0) throw new Error('Geçersiz veya boş item verisi');
 
@@ -169,5 +185,6 @@ async function extractData() {
 
 extractData().catch(error => {
   console.error('[Extractor] KRİTİK HATA:', error.message);
+  console.error(`::error::ao-data-extractor: ${error.message}`);
   process.exit(1);
 });
