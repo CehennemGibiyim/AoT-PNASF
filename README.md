@@ -12,6 +12,16 @@
 [![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](LICENSE)
 [![Data](https://img.shields.io/badge/Data-AODP%20API-orange?style=for-the-badge)](https://www.albion-online-data.com/)
 
+[![Deploy](https://github.com/CehennemGibiyim/AoT-PNASF/actions/workflows/deploy.yml/badge.svg)](https://github.com/CehennemGibiyim/AoT-PNASF/actions/workflows/deploy.yml)
+[![Feed Sağlığı](https://github.com/CehennemGibiyim/AoT-PNASF/actions/workflows/feed-health.yml/badge.svg)](https://github.com/CehennemGibiyim/AoT-PNASF/actions/workflows/feed-health.yml)
+[![AI Bot](https://github.com/CehennemGibiyim/AoT-PNASF/actions/workflows/ai-bot.yml/badge.svg)](https://github.com/CehennemGibiyim/AoT-PNASF/actions/workflows/ai-bot.yml)
+[![PvP Feed](https://github.com/CehennemGibiyim/AoT-PNASF/actions/workflows/pvp-fetcher.yml/badge.svg)](https://github.com/CehennemGibiyim/AoT-PNASF/actions/workflows/pvp-fetcher.yml)
+[![Savaş Arşivi](https://github.com/CehennemGibiyim/AoT-PNASF/actions/workflows/ao-archive.yml/badge.svg)](https://github.com/CehennemGibiyim/AoT-PNASF/actions/workflows/ao-archive.yml)
+[![Veri Botu](https://github.com/CehennemGibiyim/AoT-PNASF/actions/workflows/ao-data-updater.yml/badge.svg)](https://github.com/CehennemGibiyim/AoT-PNASF/actions/workflows/ao-data-updater.yml)
+[![Build Kütüphanesi](https://github.com/CehennemGibiyim/AoT-PNASF/actions/workflows/builds-updater.yml/badge.svg)](https://github.com/CehennemGibiyim/AoT-PNASF/actions/workflows/builds-updater.yml)
+[![Zone Haritaları](https://github.com/CehennemGibiyim/AoT-PNASF/actions/workflows/zone-maps-updater.yml/badge.svg)](https://github.com/CehennemGibiyim/AoT-PNASF/actions/workflows/zone-maps-updater.yml)
+[![Masaüstü](https://github.com/CehennemGibiyim/AoT-PNASF/actions/workflows/desktop-build.yml/badge.svg)](https://github.com/CehennemGibiyim/AoT-PNASF/actions/workflows/desktop-build.yml)
+
 [🌐 Canlı Site](https://cehennemgibiyim.github.io/AoT-PNASF/) · [🗺️ Haritalar](https://cehennemgibiyim.github.io/AoT-PNASF/#haritalar) · [📚 Rehberler](https://cehennemgibiyim.github.io/AoT-PNASF/#rehberler) · [🛠️ Araçlar](https://cehennemgibiyim.github.io/AoT-PNASF/#araclar)
 
 </div>
@@ -489,6 +499,7 @@ Sürüm numarası tek kaynaktan gelir: kök `package.json`. Masaüstü kabuklar�
 ## 🤝 Katkı & Güvenlik
 
 - **Katkı rehberi:** [CONTRIBUTING.md](CONTRIBUTING.md) — kurulum, PR akışı, iş akışı kuralları
+- **Davranış kuralları:** [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) — saygılı ve kapsayıcı topluluk
 - **Hata/özellik bildirimi:** [Yeni issue](https://github.com/CehennemGibiyim/AoT-PNASF/issues/new/choose) — hazır şablonlarla (hata raporu / özellik isteği)
 - **Güvenlik açığı:** [SECURITY.md](SECURITY.md) — lütfen **açık issue yerine** Security sekmesinden bildirin
 - **Bağımlılıklar:** [Dependabot](.github/dependabot.yml) haftalık npm + GitHub Actions güncelleme PR'ları açar
