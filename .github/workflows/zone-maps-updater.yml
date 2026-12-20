@@ -9,6 +9,10 @@ on:
 
 # Veri yazan tüm botlar tek grupta sıraya girer; aynı anda push edip
 # non-fast-forward hatası almaları engellenir.
+permissions:
+  contents: write
+  actions: write
+
 concurrency:
   group: bot-data-writes
   cancel-in-progress: false
@@ -16,6 +20,7 @@ concurrency:
 jobs:
   sync-zone-maps:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: write
       actions: write
