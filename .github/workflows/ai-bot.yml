@@ -50,15 +50,15 @@ jobs:
 
           # Her adım annotasyonla raporlanır (teşhis: check-runs API).
           if ! cikti=$(git commit -m "🤖 AI Bot: Otomatik veri güncellemesi [$(date +'%Y-%m-%d %H:%M')]" 2>&1); then
-            echo "::error::git commit başarısız: $cikti"
+            echo "::error::git commit başarısız: ${cikti//$'\n'/%0A}"
             exit 1
           fi
-          if ! cikti=$(git pull --rebase 2>&1); then
-            echo "::error::git pull --rebase başarısız: $cikti"
+          if ! cikti=$(git pull --rebase -X theirs 2>&1); then
+            echo "::error::git pull --rebase başarısız: ${cikti//$'\n'/%0A}"
             exit 1
           fi
           if ! cikti=$(git push 2>&1); then
-            echo "::error::git push başarısız: $cikti"
+            echo "::error::git push başarısız: ${cikti//$'\n'/%0A}"
             exit 1
           fi
           echo "pushed=true" >> "$GITHUB_OUTPUT"
