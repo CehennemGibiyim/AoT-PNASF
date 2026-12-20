@@ -58,6 +58,11 @@ desktop/tauri/src-tauri/gen/
 desktop/electron/node_modules/
 desktop/tauri/node_modules/
 
+# CI masaüstü işi kök klasörleri (artifact indirme/üretim)
+/girdi/
+/cikti/
+/release-notes.md
+
 # Masaüstü ikonları depoda tutulur (yukarıdaki "build/" kuralının istisnası)
 !desktop/electron/build/
 !desktop/electron/build/**

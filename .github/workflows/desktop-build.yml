@@ -19,6 +19,7 @@ jobs:
   electron:
     name: Electron (NSIS + portable)
     runs-on: windows-latest
+    timeout-minutes: 30
     defaults:
       run:
         shell: bash
@@ -59,6 +60,7 @@ jobs:
   tauri:
     name: Tauri (NSIS + MSI)
     runs-on: windows-latest
+    timeout-minutes: 45
     defaults:
       run:
         shell: bash
@@ -118,6 +120,7 @@ jobs:
     name: Kurulum klasörünü topla
     needs: [electron, tauri]
     runs-on: windows-latest
+    timeout-minutes: 10
     defaults:
       run:
         shell: bash
@@ -162,6 +165,7 @@ jobs:
     needs: topla
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:

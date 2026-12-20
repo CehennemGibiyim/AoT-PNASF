@@ -284,13 +284,49 @@ Görev: gameinfo /battles ve /events'ten savaş özeti + silah kazanma oranı, e
 Not: API yalnızca son günleri tuttuğu için günlük snapshot tarihsel veri oluşturur
 ```
 
-### 4. GitHub Deploy (`deploy.yml`)
+### 4. ao-bin-dumps Eşya Veri Botu (`ao-data-updater.yml`)
 ```yaml
-Tetiklenme: Her push'ta
-Görev: GitHub Pages'e deploy
+Tetiklenme: Her gün 03:00 UTC + elle
+Görev: ao-bin-dumps formatted/items.json'tan eşya + ağırlık + yetenek verisini üretir, resmî Türkçe adları böler, kalite kontrol + öncesi yedek alır
+Çıktı: data/items-data.js, data/items-*.js, locales/tr-official-*.json, data/sync-info.json
+Not: Geçici hatalara karşı3 deneme; commit/push hataları annotation ile raporlanır
 ```
 
-### 5. ao-bin-dumps Verisi (elle / `npm run data:gen`)
+### 5. Build Kütüphanesi Botu (`builds-updater.yml`)
+```yaml
+Tetiklenme: Her 6 saatte bir (:15)
+Görev: albiononlinegrind.com build listesini çeker (3 deneme + kısmi veri guard'ı)
+Çıktı: data/builds-library.json, data/spell-map.json
+```
+
+### 6. Zone Harita İndeksi Botu (`zone-maps-updater.yml`)
+```yaml
+Tetiklenme: Pazartesi 03:40 UTC
+Görev: th.gl harita listesi + tile şablonlarını çeker (3 deneme + boş-guard)
+Çıktı: data/zone-maps.js
+```
+
+### 7. Feed Sağlığı Denetçisi (`feed-health.yml`)
+```yaml
+Tetiklenme: Her 6 saatte bir (:30)
+Görev: feed.json / pvp-feed.json / search-index.json tazeliğini denetler; sorun varsa issue açar-günceller-kapatır, kırmızı sinyalde koşuyu düşürür
+Çıktı: feed-health etiketli issue + iş akışı annotation'ları
+```
+
+### 8. GitHub Deploy (`deploy.yml`)
+```yaml
+Tetiklenme: Her push'ta + bot dispatch'i (data-only)
+Görev: GitHub Pages'e deploy (typecheck → test → build → E2E → Pages)
+```
+
+### 9. Windows Kurulum Paketleri (`desktop-build.yml`)
+```yaml
+Tetiklenme: v* etiketi + elle
+Görev: Electron (NSIS + portable) ve Tauri (NSIS + MSI) kurulumlarını Windows runner'da üretir; sürüm notlarıyla GitHub Release oluşturur (yerleşik gh CLI)
+Çıktı: Artifact (30 gün) + GitHub Release dosyaları
+```
+
+### 10. ao-bin-dumps Verisi (elle / `npm run data:gen`)
 ```yaml
 Komut: npm run data:gen
 Görev: items, craftingmodifiers, farmingmodifiers, loot, mobs, spells, localization çeker
@@ -312,7 +348,13 @@ AoT-PNASF/
 ├── 📁 .github/workflows/
 │   ├── deploy.yml                   # GitHub Pages deploy
 │   ├── ai-bot.yml                   # AI haber botu
-│   └── pvp-fetcher.yml              # PvP kill feed botu
+│   ├── pvp-fetcher.yml              # PvP kill feed botu
+│   ├── ao-archive.yml               # Savaş arşivi botu (günlük snapshot)
+│   ├── ao-data-updater.yml          # Eşya/yerelleştirme veri botu
+│   ├── builds-updater.yml           # Build kütüphanesi botu
+│   ├── zone-maps-updater.yml        # Zone harita indeksi botu
+│   ├── feed-health.yml              # Feed sağlığı denetçisi (issue)
+│   └── desktop-build.yml            # Windows kurulum paketleri + Release
 │
 ├── 📁 scripts/
 │   ├── ai-scanner.js                # Gemini AI tarayıcı
