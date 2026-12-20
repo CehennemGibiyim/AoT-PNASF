@@ -45,9 +45,6 @@
   ],
   "author": "CehennemGibiyim",
   "license": "MIT",
-  "dependencies": {
-    "node-fetch": "^2.7.0"
-  },
   "devDependencies": {
     "@types/node": "^26.6.12",
     "playwright": "^1.66.1",
