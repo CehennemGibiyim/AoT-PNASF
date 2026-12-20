@@ -181,10 +181,22 @@ jobs:
       - name: Türkçe sürüm notlarını hazırla
         run: node scripts/release-notes.cjs --surum "${GITHUB_REF_NAME#v}" --cikti release-notes.md
 
-      - uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
-        with:
-          name: AoT PNASF ${{ github.ref_name }}
-          body_path: release-notes.md
-          files: |
-            cikti/**
-          fail_on_unmatched_files: true
+      # softprops/action-gh-release henüz node24'e geçmedi (v2.6.2 hâlâ
+      # node20) — runner'da yerleşik gh CLI ile aynı semantik: dosya yoksa
+      # hata, varsa yayın oluştur veya mevcut yayını güncelle.
+      - name: Release oluştur veya güncelle (gh CLI)
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mapfile -t dosyalar < <(find cikti -type f)
+          if [ ${#dosyalar[@]} -eq 0 ]; then
+            echo "::error::Yayınlanacak dosya yok (cikti/**) — artifact indirilememiş olabilir."
+            exit 1
+          fi
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" "${dosyalar[@]}" --clobber
+            gh release edit "$GITHUB_REF_NAME" --title "AoT PNASF $GITHUB_REF_NAME" --notes-file release-notes.md
+          else
+            gh release create "$GITHUB_REF_NAME" "${dosyalar[@]}" --title "AoT PNASF $GITHUB_REF_NAME" --notes-file release-notes.md
+          fi
