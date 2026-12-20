@@ -486,6 +486,15 @@ Sürüm numarası tek kaynaktan gelir: kök `package.json`. Masaüstü kabuklar�
 
 ---
 
+## 🤝 Katkı & Güvenlik
+
+- **Katkı rehberi:** [CONTRIBUTING.md](CONTRIBUTING.md) — kurulum, PR akışı, iş akışı kuralları
+- **Hata/özellik bildirimi:** [Yeni issue](https://github.com/CehennemGibiyim/AoT-PNASF/issues/new/choose) — hazır şablonlarla (hata raporu / özellik isteği)
+- **Güvenlik açığı:** [SECURITY.md](SECURITY.md) — lütfen **açık issue yerine** Security sekmesinden bildirin
+- **Bağımlılıklar:** [Dependabot](.github/dependabot.yml) haftalık npm + GitHub Actions güncelleme PR'ları açar
+
+---
+
 ## ⚠️ Yasal Uyarı
 
 > Bu site Sandbox Interactive GmbH ile resmi olarak bağlantılı değildir. Tüm Albion Online varlıkları Sandbox Interactive GmbH'ın mülkiyetindedir.
@@ -498,7 +507,7 @@ Sürüm numarası tek kaynaktan gelir: kök `package.json`. Masaüstü kabuklar�
 
 <div align="center">
 
-**© 2025 AoT-PNASF · Powered by Claude AI & Gemini AI**
+**© 2025-2026 AoT-PNASF · Powered by Claude AI & Gemini AI**
 
 Geliştirici: [@CehennemGibiyim](https://github.com/CehennemGibiyim)
 
