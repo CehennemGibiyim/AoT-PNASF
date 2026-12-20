@@ -36,9 +36,22 @@ const UA =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36';
 
 async function get(url) {
-  const res = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'text/html,*/*' } });
-  if (!res.ok) throw new Error(`${url} → HTTP ${res.status}`);
-  return res.text();
+  let sonHata = null;
+  // Geçici hatalar (429/5xx/ağ) için3 deneme + artan bekleme.
+  for (let deneme = 1; deneme <= 3; deneme += 1) {
+    try {
+      const res = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'text/html,*/*' } });
+      if (!res.ok) throw new Error(`${url} → HTTP ${res.status}`);
+      return await res.text();
+    } catch (error) {
+      sonHata = error;
+      if (deneme < 3) {
+        console.error(`[zone-maps] deneme ${deneme}/3 başarısız (${error.message}) — ${1500 * deneme} ms sonra tekrar…`);
+        await new Promise((r) => setTimeout(r, 1500 * deneme));
+      }
+    }
+  }
+  throw sonHata;
 }
 
 /** HTML varlık kaçışlarını çözer (&#x27; gibi). */
@@ -134,6 +147,12 @@ function parseTilesConfig(html) {
     previewOnly++;
   }
 
+  // Hiç harita yoksa site değişmiş/çökmüş demektir — boş dosya YAZMA
+  // (aksi halde iyi veri boş `maps:{}` ile ezilirdi).
+  if (!Object.keys(maps).length) {
+    throw new Error(`Hiç harita çıkarılamadı (liste: ${list.length}, tile şablonu: ${tileKeys.length})`);
+  }
+
   const payload = {
     generatedAt: new Date().toISOString(),
     source: SITE,
@@ -172,5 +191,6 @@ function parseTilesConfig(html) {
   }
 })().catch((err) => {
   console.error('❌ Harita verisi alınamadı:', err.message);
+  console.error(`::error::zone-maps-fetcher: ${err.message}`);
   process.exit(1);
 });
