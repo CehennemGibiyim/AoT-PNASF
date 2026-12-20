@@ -39,5 +39,21 @@
       "Servis çalışanı yalnızca gerçek API adreslerini önbelleğe alıyor ve yalnızca başarılı yanıtları saklıyor; önbellek sürümü v5 oldu.",
       "Akıllı tarayıcı, sunucu adresi bulunamazsa varsayılan olarak Avrupa verisine düşüyor."
     ]
+  },
+  "1.1.3": {
+    "ozet": "Haber feed'i onarımı, CI'ın Node22'ye tam geçişi, bot dayanıklılığı ve topluluk/güvenlik dosyaları.",
+    "yenilikler": [
+      "Resmî haber akışı onarıldı: Steam RSS yedeği (HTTP403) + CDATA link temizliği; feed-health denetçisi sorunda kırmızı sinyal veriyor.",
+      "Issue/PR şablonları (hata, özellik, soru) + CONTRIBUTING, SECURITY ve CODE_OF_CONDUCT eklendi; topluluk profili %100.",
+      "Dependabot haftalık npm + GitHub Actions PR'ları açıyor; TypeScript7'ye geçildi, ölü node-fetch kaldırıldı.",
+      "README'ye9 iş akışı rozeti, katkı/güvenlik bölümü ve güncel yol haritası."
+    ],
+    "duzeltmeler": [
+      "GitHub Actions Node20 bayrağı tamamen kapatıldı: checkout/setup-node/artifact aksiyonları güncel sürümlere yükseltildi (deploy0 uyarı).",
+      "Veri botları eşzamanlı koştuğunda sync-info.json çakışması yaşanıyordu; git pull --rebase -X theirs ile kökten çözüldü.",
+      "Bot commit adımları çok satırlı git hatalarını %0A kodlamasıyla annotation'a taşıyor; tüm job'larda timeout-minutes var, workflow'larda asgari permissions tanımlı.",
+      "builds-fetcher, zone-maps ve ao-data geçici ağ hatalarına karşı3 denemeli; boş/ksıımlı veri asla dosyaya yazılmıyor.",
+      "Masaüstü sürüm yayını softprops yerine yerleşik gh CLI ile üretiliyor; E2E duman testi yeşil."
+    ]
   }
 }
