@@ -50,5 +50,8 @@
     "playwright": "^1.66.1",
     "typescript": "^7.0.2",
     "vite": "^8.4.4"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }
