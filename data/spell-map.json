@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-20T21:30:35.349Z",
+ "fetchedAt": "2026-12-21T05:26:32.508Z",
  "source": "albiononlinegrind.com",
  "weapons": [
   {
@@ -761,6 +761,78 @@
    ]
   },
   {
+   "id": "MAIN_CURSEDSTAFF",
+   "name": "Cursed Staff ",
+   "builds": 9,
+   "skills": [
+    {
+     "slot": "E",
+     "id": "DEATHCURSE2",
+     "count": 9
+    },
+    {
+     "slot": "Q",
+     "id": "CURSEDOT",
+     "count": 6
+    },
+    {
+     "slot": "W",
+     "id": "ARMORPIERCER",
+     "count": 5
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_SPELLPOWER_CASTER_CURSEDSTAFF",
+     "count": 3
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_MOVESPEED_CHANCE_CURSEDSTAFF",
+     "count": 2
+    },
+    {
+     "slot": "W",
+     "id": "CURSENOVA",
+     "count": 2
+    },
+    {
+     "slot": "Q",
+     "id": "CURSED_SPLAT",
+     "count": 2
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_CURSE",
+     "count": 2
+    },
+    {
+     "slot": "Q",
+     "id": "CURSEBLADE",
+     "count": 1
+    },
+    {
+     "slot": "W",
+     "id": "CURSEDHANDS_STACKUP",
+     "count": 1
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_ENERGYCHANCE_HOLYSTAFF",
+     "count": 1
+    },
+    {
+     "slot": "W",
+     "id": "CURSEDBEAM",
+     "count": 1
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_MOVESPEED_CHANCE_NATURESTAFF",
+     "count": 1
+    }
+   ]
+  },
+  {
    "id": "2H_SHAPESHIFTER_SET2",
    "name": "Rootbound Staff",
    "builds": 9,
@@ -912,73 +984,6 @@
     {
      "slot": "W",
      "id": "SKILLSHOT_FIREBALL",
-     "count": 1
-    }
-   ]
-  },
-  {
-   "id": "MAIN_CURSEDSTAFF",
-   "name": "Cursed Staff ",
-   "builds": 8,
-   "skills": [
-    {
-     "slot": "E",
-     "id": "DEATHCURSE2",
-     "count": 8
-    },
-    {
-     "slot": "Q",
-     "id": "CURSEDOT",
-     "count": 6
-    },
-    {
-     "slot": "W",
-     "id": "ARMORPIERCER",
-     "count": 4
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_MOVESPEED_CHANCE_CURSEDSTAFF",
-     "count": 2
-    },
-    {
-     "slot": "W",
-     "id": "CURSENOVA",
-     "count": 2
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_SPELLPOWER_CASTER_CURSEDSTAFF",
-     "count": 2
-    },
-    {
-     "slot": "Q",
-     "id": "CURSED_SPLAT",
-     "count": 2
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_CURSE",
-     "count": 2
-    },
-    {
-     "slot": "W",
-     "id": "CURSEDHANDS_STACKUP",
-     "count": 1
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_ENERGYCHANCE_HOLYSTAFF",
-     "count": 1
-    },
-    {
-     "slot": "W",
-     "id": "CURSEDBEAM",
-     "count": 1
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_MOVESPEED_CHANCE_NATURESTAFF",
      "count": 1
     }
    ]
@@ -2825,43 +2830,6 @@
    ]
   },
   {
-   "id": "MAIN_DAGGER_HELL",
-   "name": "Demonfang",
-   "builds": 4,
-   "skills": [
-    {
-     "slot": "Q",
-     "id": "QDASH",
-     "count": 4
-    },
-    {
-     "slot": "E",
-     "id": "BLOOD_BLADE",
-     "count": 4
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_BLEEDCHANCE",
-     "count": 3
-    },
-    {
-     "slot": "W",
-     "id": "THROWINGBLADES",
-     "count": 3
-    },
-    {
-     "slot": "W",
-     "id": "CHAINDASH",
-     "count": 1
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_HEALTHCHANCE_DAGGER",
-     "count": 1
-    }
-   ]
-  },
-  {
    "id": "2H_MACE",
    "name": "Heavy Mace",
    "builds": 4,
@@ -3500,6 +3468,43 @@
     {
      "slot": "P",
      "id": "PASSIVE_HEROICSTACK",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "MAIN_DAGGER_HELL",
+   "name": "Demonfang",
+   "builds": 3,
+   "skills": [
+    {
+     "slot": "Q",
+     "id": "QDASH",
+     "count": 3
+    },
+    {
+     "slot": "E",
+     "id": "BLOOD_BLADE",
+     "count": 3
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_BLEEDCHANCE",
+     "count": 2
+    },
+    {
+     "slot": "W",
+     "id": "THROWINGBLADES",
+     "count": 2
+    },
+    {
+     "slot": "W",
+     "id": "CHAINDASH",
+     "count": 1
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_HEALTHCHANCE_DAGGER",
      "count": 1
     }
    ]
