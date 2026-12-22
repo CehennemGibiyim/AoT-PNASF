@@ -53,8 +53,8 @@
 | Özellik | AoT-PNASF | Rakipler |
 |---------|-----------|----------|
 | 🇹🇷 Türkçe Destek | ✅ Tam | ❌ Yok |
-| 🌐 9 Dil | ✅ TR/EN/RU/DE/FR/PL/PT/ES/KR | ❌ Sadece EN |
-| 🤖 AI Rehber | ✅ Gemini AI | ❌ Yok |
+| 🌐 14 Dil | ✅ TR/EN/RU/DE/FR/PL/PT/ES/KR/IT/JA/ZH/ID/AR | ❌ Sadece EN |
+| 🤖 AI Rehber | ✅ Yerel Veri Motoru + Opsiyonel Gemini (Ücretsiz BYOK) | ❌ Yok |
 | 🎨 Tema Sistemi | ✅ 8 Tema + Özel | ❌ Yok |
 | 🗡️ Outlands Rest | ✅ Arthur's/Merlyn's/Morgana's | ❌ Eksik |
 | 💰 Maliyet | ✅ Ücretsiz | ❌ Ücretli özellikler |
@@ -91,7 +91,7 @@
 ```
 ✅ Oyuncu arama & profil (Kill/Death/Fame istatistikleri)
 ✅ Guild arama & üye listesi
-✅ Kill Feed — canlı (GitHub Actions her 5 dakikada günceller)
+✅ Kill Feed — otomatik arşivli (hedef 5 dk; GitHub cron gecikmesi nedeniyle genelde 3–7 saatte bir güncellenir)
 ✅ Battle Board — son ZvZ/GvG muharebeleri
 ✅ EU/US/Asia sunucu geçişi
 ✅ Ekipman görselleri kill kartlarında
@@ -124,7 +124,9 @@
 ⛔ Yapılmayacaklar: radar/cheat araçları, oyun istemcisini değiştirme, overlay,
    başka oyuncuların loot'unu izleme (ToS ihlali ve hesap riski).
 ⏳ Ertelenenler: Discord botu (kurulum bilgisi sonraki plan), hesap sistemi.
-🔜 Sıradaki: Electron paket dinleyicisi (loot/DPS/oturum), oyuncu & lonca fame geçmişi.
+✅ Eklenenler: Electron yerel olay alıcısı (`ingest.cjs` + Oturum paneli),
+   oyuncu & lonca fame geçmişi (`archive/fame.json`), ücretsiz BYOK Gemini AI +
+   yerel veri motoru (`js/ai-service.ts`), `Ctrl+K` hızlı arama paleti.
 ```
 
 ### 📚 Rehberler
@@ -280,7 +282,7 @@ API: Google Gemini API & Steam API
 
 ### 2. PvP Feed Fetcher (`pvp-fetcher.yml`)
 ```yaml
-Tetiklenme: Her 5 dakikada bir
+Tetiklenme: Hedef her 5 dk (GitHub cron gecikmesiyle genelde ~3–7 saat)
 Görev: GameInfo API'den kill feed + battle çeker
 Çıktı: data/pvp-feed.json güncellenir
 Sunucular: EU + US + Asia (3'ü birden)
@@ -391,7 +393,7 @@ AoT-PNASF/
     │   └── tools.ts                # Party builder, killboard analizi, PvE
     │
     ├── 📁 locales/
-    │   ├── ui-i18n.json            # Arayüz sözlüğü: 284 anahtar × 14 dil
+    │   ├── ui-i18n.json            # Arayüz sözlüğü: 363 anahtar × 14 dil
     │   └── tr-official/            # Resmî Türkçe eşya adları (shard'lar)
     │
     ├── 📁 styles/ + styles.css     # Global & modül CSS'leri
@@ -459,7 +461,7 @@ Sürüm numarası tek kaynaktan gelir: kök `package.json`. Masaüstü kabuklar�
 
 ### Dil / i18n Sistemi
 
-- Arayüz çevirileri **yerel** bir motordur: `js/i18n.ts` + `locales/ui-i18n.json` (284 anahtar × 14 dil: TR/EN/RU/DE/FR/PL/PT/ES/KR/IT/JA/ZH/ID/AR).
+- Arayüz çevirileri **yerel** bir motordur: `js/i18n.ts` + `locales/ui-i18n.json` (363 anahtar × 14 dil: TR/EN/RU/DE/FR/PL/PT/ES/KR/IT/JA/ZH/ID/AR).
 - HTML'de `data-i18n="anahtar"`, `data-i18n-ph="anahtar"` (placeholder) ve `data-i18n-title="anahtar"` öznitelikleri kullanılır; eski `data-tr`/`data-en` öznitelikleri de desteklenir.
 - Yeni çeviri eklemek için `locales/ui-i18n.json` içinde **tüm 14 dile** değer girin (eksik dil otomatik olarak TR→EN sırasıyla düşer).
 - Dil değişimi Ayarlar panelinden yapılır; seçim `localStorage` + kullanıcı ayarlarına yazılır, eşya adları da yeni dile geçer.
@@ -495,7 +497,7 @@ Sürüm numarası tek kaynaktan gelir: kök `package.json`. Masaüstü kabuklar�
 
 ## 🌐 Desteklenen Diller
 
-🇹🇷 Türkçe · 🇬🇧 English · 🇷🇺 Русский · 🇩🇪 Deutsch · 🇫🇷 Français · 🇵🇱 Polski · 🇵🇹 Português · 🇪🇸 Español · 🇰🇷 한국어
+🇹🇷 Türkçe · 🇬🇧 English · 🇷🇺 Русский · 🇩🇪 Deutsch · 🇫🇷 Français · 🇵🇱 Polski · 🇵🇹 Português · 🇪🇸 Español · 🇰🇷 한국어 · 🇮🇹 Italiano · 🇯🇵 日本語 · 🇨🇳 中文 · 🇮🇩 Indonesia · 🇸🇦 العربية
 
 ---
 
@@ -515,13 +517,13 @@ Sürüm numarası tek kaynaktan gelir: kök `package.json`. Masaüstü kabuklar�
 >
 > Market verileri [Albion Online Data Project (AODP)](https://www.albion-online-data.com/) tarafından sağlanmaktadır.
 >
-> AI içerikleri Google Gemini tarafından üretilmektedir.
+> AI özellikleri varsayılan olarak yerel veri motoruyla ücretsiz çalışır; isteğe bağlı olarak kullanıcı kendi Google AI Studio Gemini API anahtarını tarayıcısına ekleyebilir.
 
 ---
 
 <div align="center">
 
-**© 2025-2026 AoT-PNASF · Powered by Claude AI & Gemini AI**
+**© 2025-2026 Mustafa UYGUR · AoT-PNASF**
 
 Geliştirici: [@CehennemGibiyim](https://github.com/CehennemGibiyim)
 

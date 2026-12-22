@@ -782,12 +782,12 @@ function initCraftingModule() {
         btnFetch.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Çekiliyor...';
         btnFetch.disabled = true;
         
-        const server = window.getAppServer ? window.getAppServer() : 'europe';
+        const domain = window.getAlbionApiDomain ? window.getAlbionApiDomain() : 'europe.albion-online-data.com';
         let idsToFetch = currentMats.map(m => m.id);
         idsToFetch.push(currentItemId);
         if (currentArtId) idsToFetch.push(currentArtId);
 
-        const url = `https://${server}.albion-online-data.com/api/v2/stats/prices/${idsToFetch.join(',')}`;
+        const url = `https://${domain}/api/v2/stats/prices/${idsToFetch.join(',')}`;
         const res = await fetch(url);
         const data = await res.json();
 
@@ -999,9 +999,9 @@ function initCraftingModule() {
       document.getElementById('jResBreak').innerText = Math.round(breakEven).toLocaleString();
     }
 
-    async function fetchHistoryPrice(id: string, city: string, server: string): Promise<number> {
+    async function fetchHistoryPrice(id: string, city: string, domain: string): Promise<number> {
       try {
-        const r = await fetch(`https://${server}.albion-online-data.com/api/v2/stats/history/${id}?locations=${encodeURIComponent(city)}&time-scale=24`);
+        const r = await fetch(`https://${domain}/api/v2/stats/history/${id}?locations=${encodeURIComponent(city)}&time-scale=24`);
         if (!r.ok) return 0;
         const rows = await r.json();
         if (!Array.isArray(rows)) return 0;
@@ -1018,7 +1018,7 @@ function initCraftingModule() {
       btnJFetch.disabled = true;
       btnJFetch.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> ${window.t('crafting-journalFetching', 'Çekiliyor...')}`;
       try {
-        const server = window.getAppServer ? window.getAppServer() : 'europe';
+        const domain = window.getAlbionApiDomain ? window.getAlbionApiDomain() : 'europe.albion-online-data.com';
         const city = selJCity.value;
         const ids = journalIds();
         let fullPrice = 0;
@@ -1026,7 +1026,7 @@ function initCraftingModule() {
 
         // 1) Güncel ilanlar (prices endpoint — journal'larda genelde boş döner)
         try {
-          const r = await fetch(`https://${server}.albion-online-data.com/api/v2/stats/prices/${ids.full},${ids.empty}?locations=${encodeURIComponent(city)}`);
+          const r = await fetch(`https://${domain}/api/v2/stats/prices/${ids.full},${ids.empty}?locations=${encodeURIComponent(city)}`);
           const items = await r.json();
           const cutoff = Date.now() - 4 * 3600 * 1000;
           if (Array.isArray(items)) {
@@ -1042,8 +1042,8 @@ function initCraftingModule() {
         } catch { /* history'a düş */ }
 
         // 2) Fallback: son 24 saat ortalaması (history endpoint)
-        if (!fullPrice) fullPrice = await fetchHistoryPrice(ids.full, city, server);
-        if (!emptyPrice) emptyPrice = await fetchHistoryPrice(ids.empty, city, server);
+        if (!fullPrice) fullPrice = await fetchHistoryPrice(ids.full, city, domain);
+        if (!emptyPrice) emptyPrice = await fetchHistoryPrice(ids.empty, city, domain);
 
         if (fullPrice) inFull.value = String(fullPrice);
         if (emptyPrice) inEmpty.value = String(emptyPrice);

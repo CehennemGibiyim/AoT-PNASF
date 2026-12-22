@@ -3,6 +3,8 @@
  * Gerçek Albion Online Data API verileri ile çalışır
  */
 
+import { escapeHtml } from './dom-utils';
+
 (function () {
   'use strict';
 
@@ -49,7 +51,7 @@
   const QUALITY_NAMES = { 1: "Normal", 2: "İyi", 3: "Mükemmel", 4: "Şaheser", 5: "Efsanevi" };
 
   let priceCache = new Map();
-  let goldPriceVal = 5200;
+  let goldPriceVal: number | null = null;
   let fallingItemsCount = 0;
   let auctionCount = 0;
   let tickerItems = [];
@@ -87,9 +89,12 @@
   }
 
   function getApiDomain() {
+    if (typeof window.getAlbionApiDomain === 'function') {
+      return window.getAlbionApiDomain();
+    }
     const s = window.AppConfig?.server || 'europe';
     if (s === 'asia') return 'east.albion-online-data.com';
-    if (s === 'americas') return 'www.albion-online-data.com';
+    if (s === 'americas') return 'west.albion-online-data.com';
     return 'europe.albion-online-data.com';
   }
 
@@ -210,7 +215,7 @@
     if (el3) el3.textContent = String(fallingItemsCount);
 
     const el4 = document.getElementById('lsb-gold');
-    if (el4) el4.textContent = goldPriceVal.toLocaleString('tr-TR');
+    if (el4) el4.textContent = goldPriceVal !== null ? goldPriceVal.toLocaleString('tr-TR') : '—';
   }
 
   function updateTicker() {
@@ -220,22 +225,26 @@
     ticker.style.animationDuration = '150s';
 
     const html = tickerItems.map(item => {
-      const name = formatItemNameTr(item.id);
-      const qName = QUALITY_NAMES[item.quality] || item.quality;
-      const imgUrl = `https://render.albiononline.com/v1/item/${item.id}.png?quality=${item.quality}&size=32`;
-      const fallbackUrl = `https://render.albiononline.com/v1/item/${item.id}.png?size=32`;
+      const idEsc = escapeHtml(item.id);
+      const nameEsc = escapeHtml(formatItemNameTr(item.id));
+      const qNameEsc = escapeHtml(QUALITY_NAMES[item.quality] || item.quality);
+      const cityEsc = escapeHtml(item.city);
+      const qEnc = encodeURIComponent(String(item.quality));
+      const idEnc = encodeURIComponent(String(item.id));
+      const imgUrl = `https://render.albiononline.com/v1/item/${idEnc}.png?quality=${qEnc}&size=32`;
+      const fallbackUrl = `https://render.albiononline.com/v1/item/${idEnc}.png?size=32`;
 
       let changeHtml = '';
       if (item.change !== null && item.change !== undefined) {
         const arrow = item.up ? '<i class="fa-solid fa-arrow-trend-up"></i>' : '<i class="fa-solid fa-arrow-trend-down"></i>';
-        changeHtml = `<span style="color:${item.up ? '#4ade80' : '#f87171'};font-weight:700;margin:0 4px">${arrow} ${item.change}%</span>`;
+        changeHtml = `<span style="color:${item.up ? '#4ade80' : '#f87171'};font-weight:700;margin:0 4px">${arrow} ${escapeHtml(item.change)}%</span>`;
       }
 
-      return `<span style="display:inline-flex;align-items:center;margin:0 12px;padding:2px 8px;border-radius:6px;background:rgba(255,255,255,0.03);">
+      return `<span style="display:inline-flex;align-items:center;margin:0 12px;padding:2px 8px;border-radius:6px;background:rgba(255,255,255,0.03);" data-item-id="${idEsc}">
         <img src="${imgUrl}" style="width:20px;height:20px;margin-right:6px;" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='${fallbackUrl}';}else{this.style.display='none';}">
-        <span style="color:#d1d5db;font-weight:600;margin-right:4px;">${name}</span>
-        <span style="color:#6b7280;font-size:9px;text-transform:uppercase;margin-right:6px;">(${qName})</span>
-        <span style="color:#9ca3af;font-size:10px;">${item.city}</span>
+        <span style="color:#d1d5db;font-weight:600;margin-right:4px;">${nameEsc}</span>
+        <span style="color:#6b7280;font-size:9px;text-transform:uppercase;margin-right:6px;">(${qNameEsc})</span>
+        <span style="color:#9ca3af;font-size:10px;">${cityEsc}</span>
         ${changeHtml}
         <span style="color:#e5e7eb;margin-left:4px;font-weight:bold;">${formatPrice(item.price)}</span>
       </span>`;

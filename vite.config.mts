@@ -128,9 +128,16 @@ export default defineConfig({
         manualChunks(id: string) {
           const yol = id.replace(/\\/g, '/');
           if (yol.includes('/node_modules/')) return 'vendor';
-          const ozellik =
-            /\/js\/(arbitrage|ai-build|build-maker|build-library|crafting|meta-craft|pvp|loot|loot-split|session|mists|gathering|farming|production|spells|spec|fame|fame-history|mobs|player-profile|battles|events|atolye|avalon|watchlist|silver-calculator|smart-scanner|kill-toast|quick-search|live-stats-bar|image-cache|item-locales)\.ts$/.test(yol);
-          return ozellik ? 'ozellikler' : undefined;
+          if (/\/js\/(arbitrage|crafting|meta-craft|silver-calculator|watchlist|smart-scanner|market-network|quick-search)\.ts$/.test(yol)) {
+            return 'ekonomi';
+          }
+          if (/\/js\/(ai-build|ai-service|build-maker|build-library|pvp|battles|player-profile|fame-history|kill-toast|mists|avalon|events)\.ts$/.test(yol)) {
+            return 'pvp-meta';
+          }
+          if (/\/js\/(atolye|production|farming|gathering|fame|mobs|spells|spec|loot|loot-split|session|live-stats-bar|image-cache|item-locales|command-palette)\.ts$/.test(yol)) {
+            return 'atolye';
+          }
+          return undefined;
         },
       },
     },

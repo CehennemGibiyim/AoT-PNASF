@@ -1,3 +1,5 @@
+import { PREMIUM_PACKAGES, getAlbionApiDomain as coreAlbionApiDomain } from './albion-config';
+
 // Global Data Pipeline Store
 window.AOT_DATA = {
   weights: {},
@@ -82,37 +84,6 @@ try {
   console.warn('ns_setupCallback tanimlama hatasi:', e);
 }
 
-async function updateCacheStats() {
-  if (window.albionImageCache) {
-    try {
-      const stats = await window.albionImageCache.getCacheStats();
-      const cacheStatsEl = document.getElementById('cacheStats');
-      if (cacheStatsEl) {
-        cacheStatsEl.innerHTML = `${stats.size}/${stats.maxSize} resim (${stats.usage}%)`;
-      }
-    } catch (e) {}
-  }
-}
-
-async function clearImageCache() {
-  if (window.albionImageCache) {
-    try {
-      await window.albionImageCache.clearCache();
-      await updateCacheStats();
-      const btn = document.getElementById('clearCacheBtn');
-      if (btn) {
-        const originalText = btn.innerHTML;
-        btn.innerHTML = '<i class="fa-solid fa-check mr-1"></i>Temizlendi!';
-        btn.classList.add('bg-green-600');
-        setTimeout(() => {
-          btn.innerHTML = originalText;
-          btn.classList.remove('bg-green-600');
-        }, 2000);
-      }
-    } catch (e) {}
-  }
-}
-
 // window.t / window._ artık yerel i18n motoru (js/i18n.ts) tarafından sağlanır.
 // Motor bir nedenden yüklenemezse Türkçe fallback dönen güvenlik ağı.
 if (!(window as any).AOTi18n) {
@@ -154,22 +125,8 @@ function applyGlobalTheme(themeName, customColors) {
   }
 }
 
-const ALBION_API_ALANLARI: Record<string, string> = {
-  europe: 'europe.albion-online-data.com',
-  americas: 'west.albion-online-data.com',
-  asia: 'east.albion-online-data.com'
-};
-
 function getAlbionApiDomain() {
-  const srv = String(window.AppConfig?.server || '');
-  if (ALBION_API_ALANLARI[srv]) return ALBION_API_ALANLARI[srv];
-
-  // Ayarlar paneli alan adını doğrudan da yazabiliyor; geçerliyse onu kullan.
-  const isaretli = (window as any)._albionApiDomain;
-  if (typeof isaretli === 'string' && /^(europe|west|east)\.albion-online-data\.com$/.test(isaretli)) {
-    return isaretli;
-  }
-  return ALBION_API_ALANLARI.europe;
+  return coreAlbionApiDomain();
 }
 
 function parseApiTimestamp(value) {
@@ -376,20 +333,23 @@ async function initMainApp() {
   }
 
   // #haritalar / #maps gibi bağlantılarla doğrudan sekmeye git
-  try {
-    const hash = (location.hash || '').replace('#', '').toLowerCase();
-    if (hash) {
-      const map: Record<string, string> = { maps: 'tab-maps', haritalar: 'tab-maps', guides: 'tab-guides', rehberler: 'tab-guides', tools: 'tab-tools', araclar: 'tab-tools' };
+  const applyTabFromHash = () => {
+    try {
+      const hash = (location.hash || '').replace('#', '').toLowerCase();
+      if (!hash) return;
+      const map: Record<string, string> = {
+        maps: 'tab-maps', haritalar: 'tab-maps',
+        guides: 'tab-guides', rehberler: 'tab-guides',
+        tools: 'tab-tools', araclar: 'tab-tools',
+        atolye: 'tab-atolye', workshop: 'tab-atolye',
+      };
       const target = map[hash] || (`tab-${hash}`);
       const btn = document.querySelector(`.tab-btn[data-tab="${target}"]`) as HTMLElement | null;
       if (btn) btn.click();
-    }
-  } catch (_) {}
-
-  const clearCacheBtn = document.getElementById('clearCacheBtn');
-  if (clearCacheBtn) clearCacheBtn.addEventListener('click', clearImageCache);
-  updateCacheStats();
-  setInterval(() => { if (!document.hidden) updateCacheStats(); }, 30000);
+    } catch (_) {}
+  };
+  applyTabFromHash();
+  window.addEventListener('hashchange', applyTabFromHash);
 
 }
 
@@ -439,6 +399,7 @@ async function initHomeDashboardAndTicker() {
   const staticGoldSell = document.getElementById('staticGoldSell');
   const staticGoldChange = document.getElementById('staticGoldChange');
   const premiumCost = document.getElementById('premiumCost30d');
+  const premiumRow = document.getElementById('premiumPackagesRow');
 
   // Veri alınamadıysa sabit bir fiyat uydurmak yerine boş göster.
   if (!canliVeri) {
@@ -446,20 +407,33 @@ async function initHomeDashboardAndTicker() {
       staticGoldPrice.textContent = '—';
       staticGoldPrice.title = 'Altın fiyatı verisi şu anda alınamıyor.';
     }
-    if (staticGoldBuy) staticGoldBuy.textContent = 'Alış: —';
-    if (staticGoldSell) staticGoldSell.textContent = 'Satış: —';
+    if (staticGoldBuy) staticGoldBuy.style.display = 'none';
+    if (staticGoldSell) staticGoldSell.style.display = 'none';
     if (staticGoldChange) staticGoldChange.textContent = '—';
     if (premiumCost) premiumCost.textContent = '—';
+    if (premiumRow) premiumRow.innerHTML = '';
     if (document.getElementById('goldStatsChart')) renderChart('daily');
     return;
   }
 
-  if (staticGoldPrice) staticGoldPrice.innerHTML = `<i class="fa-solid fa-coins mr-1 text-yellow-500"></i>${currentPrice.toLocaleString()} 🥈`;
-  if (staticGoldBuy) staticGoldBuy.innerText = `Alış: ${(currentPrice - 2).toLocaleString()}`;
-  if (staticGoldSell) staticGoldSell.innerText = `Satış: ${(currentPrice + 3).toLocaleString()}`;
+  if (staticGoldPrice) staticGoldPrice.innerHTML = `<i class="fa-solid fa-coins mr-1 text-yellow-500"></i>${currentPrice.toLocaleString('tr-TR')} 🥈`;
+  // AODP yalnızca tekil altın kuru döndürür; uydurma alış/satış makası gösterilmez.
+  if (staticGoldBuy) staticGoldBuy.style.display = 'none';
+  if (staticGoldSell) staticGoldSell.style.display = 'none';
 
-  // Premium maliyeti: 30 günlük premium 2.500 altından alınır
-  if (premiumCost) premiumCost.innerHTML = `${Math.round(currentPrice * 2500).toLocaleString()} 🥈`;
+  // Premium maliyeti: 30 günlük premium 3.750 altından alınır
+  if (premiumCost) premiumCost.innerHTML = `${Math.round(currentPrice * 3750).toLocaleString('tr-TR')} 🥈`;
+
+  if (premiumRow) {
+    premiumRow.innerHTML = PREMIUM_PACKAGES.map((pkg) => {
+      const total = Math.round(currentPrice * pkg.gold);
+      const perDay = Math.round(total / pkg.days);
+      const fmtM = (n: number) => `${(n / 1_000_000).toFixed(1)}M`;
+      return `<span class="text-[10px] px-2 py-0.5 rounded bg-black/40 border border-gray-700/80 text-gray-300 font-mono" title="${pkg.days} gün · ${pkg.gold.toLocaleString('tr-TR')} altın · günlük ${perDay.toLocaleString('tr-TR')} gümüş">
+        <strong class="text-albion-accent">${pkg.label}</strong> ${fmtM(total)} <span class="text-gray-500">(${fmtM(perDay)}/g)</span>
+      </span>`;
+    }).join('');
+  }
 
   if (staticGoldChange) {
      if (p24 > 0) {

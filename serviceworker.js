@@ -21,7 +21,7 @@ const STATIC_CACHE = [
   './styles/tools.css',
   './data/items-data.js',
   './data/world-data.js',
-  './locales/tr-official.json',
+  './locales/tr-official-manifest.json',
   './locales/tr.json',
   './locales/ui-i18n.json'
 ];
@@ -70,8 +70,13 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
+// Dinamik bot verileri: her zaman ağ öncelikli (eski önbellek bayat feed göstermesin).
+const DYNAMIC_DATA_RE = /\/data\/(feed|pvp-feed|opportunities|search-index|sync-info|builds-library|meta-craft)\.json$|\/data\/archive\/.*\.json$/;
+
 // Fetch isteklerini yönet
 self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
+
   const url = new URL(event.request.url);
   
   // API istekleri için Network-First stratejisi
@@ -81,7 +86,7 @@ self.addEventListener('fetch', (event) => {
       fetch(event.request)
         .then((response) => {
           // Yalnızca başarılı GET yanıtları önbelleğe alınır
-          if (response.ok && event.request.method === 'GET') {
+          if (response.ok) {
             const responseClone = response.clone();
             caches.open(CACHE_NAME).then((cache) => {
               cache.put(event.request, responseClone);
@@ -90,10 +95,15 @@ self.addEventListener('fetch', (event) => {
           return response;
         })
         .catch(() => {
-          // Network hatası ise önbellekten döndür
-          return caches.match(event.request);
+          // Network hatası ise önbellekten döndür; yoksa düzgün hata yanıtı ver
+          return caches.match(event.request).then((cached) => cached || Response.error());
         })
     );
+    return;
+  }
+
+  // Sadece aynı kök (same-origin) isteklerini önbellek kurallarına sok
+  if (url.origin !== self.location.origin) {
     return;
   }
   
@@ -102,6 +112,24 @@ self.addEventListener('fetch', (event) => {
   if (url.pathname.endsWith('/version.json')) {
     event.respondWith(
       fetch(event.request, { cache: 'no-store' })
+        .catch(() => caches.match(event.request).then((cached) => cached || Response.error()))
+    );
+    return;
+  }
+
+  // Bot tarafından güncellenen dinamik JSON verileri için Network-First
+  if (DYNAMIC_DATA_RE.test(url.pathname)) {
+    event.respondWith(
+      fetch(event.request, { cache: 'no-cache' })
+        .then((response) => {
+          if (response.ok) {
+            const responseClone = response.clone();
+            caches.open(CACHE_NAME).then((cache) => {
+              cache.put(event.request, responseClone);
+            });
+          }
+          return response;
+        })
         .catch(() => caches.match(event.request).then((cached) => cached || Response.error()))
     );
     return;
@@ -138,8 +166,8 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       caches.match(event.request).then((cachedResponse) => {
         if (cachedResponse) {
-          // Önbellekte varsa döndür ve arka planda güncelle
-          fetchAndCache(event.request);
+          // Önbellekte varsa döndür ve arka planda sessizce güncelle
+          event.waitUntil(fetchAndCache(event.request).catch(() => {}));
           return cachedResponse;
         }
         

@@ -3,6 +3,8 @@
  * Gerçek Albion Online Data API + Yapay Zeka Destekli Hesaplama
  */
 
+import { escapeHtml } from './dom-utils';
+
 (function () {
   'use strict';
 
@@ -129,11 +131,13 @@
     if (goldPriceCache && now - lastFetchTime < 300000) return goldPriceCache;
 
     try {
-      const domain = (window.AppConfig?.server === 'asia')
-        ? 'east.albion-online-data.com'
-        : (window.AppConfig?.server === 'americas')
-          ? 'www.albion-online-data.com'
-          : 'europe.albion-online-data.com';
+      const domain = typeof window.getAlbionApiDomain === 'function'
+        ? window.getAlbionApiDomain()
+        : (window.AppConfig?.server === 'asia')
+          ? 'east.albion-online-data.com'
+          : (window.AppConfig?.server === 'americas')
+            ? 'west.albion-online-data.com'
+            : 'europe.albion-online-data.com';
 
       const urls = [
         `https://${domain}/api/v2/stats/gold?count=12`,
@@ -156,7 +160,7 @@
       }
     } catch (e) { }
 
-    return goldPriceCache || 5200; 
+    return goldPriceCache;
   }
 
   async function calculateBaseEarnings(styleKey, dailyHours, tierKey, premium) {
@@ -324,7 +328,7 @@ Format: {"weeklySilver": ${Math.round(baseRes.weeklySilver)}, "weeklyLoot": 0, "
              if (data.weeklySilver) aiWeeklySilver = Number(data.weeklySilver);
              if (data.weeklyLoot) aiWeeklyLoot = Number(data.weeklyLoot);
              if (data.weeklyFame) aiWeeklyFame = Number(data.weeklyFame);
-             if (data.aiRecommendation) aiAnalysisNote = `<div class="mt-3 p-3 bg-yellow-500/10 border border-yellow-500/30 rounded text-yellow-400"><div class="font-black text-xs mb-1"><i class="fa-solid fa-lightbulb mr-1"></i> TAVSİYE (NE ALIP NE SATMALIYIM?):</div><span class="font-medium text-sm">${data.aiRecommendation}</span></div>`;
+             if (data.aiRecommendation) aiAnalysisNote = `<div class="mt-3 p-3 bg-yellow-500/10 border border-yellow-500/30 rounded text-yellow-400"><div class="font-black text-xs mb-1"><i class="fa-solid fa-lightbulb mr-1"></i> TAVSİYE (NE ALIP NE SATMALIYIM?):</div><span class="font-medium text-sm">${escapeHtml(data.aiRecommendation)}</span></div>`;
           }
         } catch(e) {
           console.warn("AI parsing fallback gracefully", e);
@@ -338,7 +342,7 @@ Format: {"weeklySilver": ${Math.round(baseRes.weeklySilver)}, "weeklyLoot": 0, "
       aiWeeklyFame = isNaN(aiWeeklyFame) ? baseRes.weeklyFame : aiWeeklyFame;
 
       const totalWeekly = aiWeeklySilver + aiWeeklyLoot;
-      const goldEquiv = Math.floor(totalWeekly / baseRes.goldPrice);
+      const goldEquiv = baseRes.goldPrice ? Math.floor(totalWeekly / baseRes.goldPrice) : null;
 
       if (loadingEl) loadingEl.classList.add('hidden');
       if (btnCalculate) {
@@ -360,7 +364,7 @@ Format: {"weeklySilver": ${Math.round(baseRes.weeklySilver)}, "weeklyLoot": 0, "
                   ${baseRes.isPeakHour ? '⚡ Peak' : ''}
                 </span>
                 <span class="text-[10px] px-2 py-0.5 rounded-full border text-yellow-400 border-yellow-500/30 bg-yellow-500/10">
-                  <i class="fa-solid fa-coins mr-1"></i>Gold: ${baseRes.goldPrice.toLocaleString('tr-TR')} 🥈
+                  <i class="fa-solid fa-coins mr-1"></i>Gold: ${baseRes.goldPrice ? `${baseRes.goldPrice.toLocaleString('tr-TR')} 🥈` : '—'}
                 </span>
               </div>
             </div>
@@ -368,7 +372,7 @@ Format: {"weeklySilver": ${Math.round(baseRes.weeklySilver)}, "weeklyLoot": 0, "
               <div class="text-3xl md:text-4xl font-black tracking-wider" style="color:${style.color}">
                 ~${fmtSilver(totalWeekly)}
               </div>
-              <div class="text-[11px] text-gray-400 mt-1">≈ ${goldEquiv.toLocaleString('tr-TR')} Gold</div>
+              <div class="text-[11px] text-gray-400 mt-1">${goldEquiv !== null ? `≈ ${goldEquiv.toLocaleString('tr-TR')} Gold` : '—'}</div>
             </div>
           </div>
           
