@@ -56,43 +56,49 @@
     if (el.hasAttribute && el.hasAttribute('data-i18n')) {
       const key = el.getAttribute('data-i18n');
       const value = translate(key, null);
-      if (value !== null) el.textContent = value;
+      if (value !== null && el.textContent !== value) el.textContent = value;
     }
     // 2) data-i18n-ph → placeholder
     if (el.hasAttribute && el.hasAttribute('data-i18n-ph')) {
       const value = translate(el.getAttribute('data-i18n-ph'), null);
-      if (value !== null && 'placeholder' in el) el.placeholder = value;
+      if (value !== null && 'placeholder' in el && el.placeholder !== value) el.placeholder = value;
     }
     // 3) data-i18n-title → title
     if (el.hasAttribute && el.hasAttribute('data-i18n-title')) {
       const value = translate(el.getAttribute('data-i18n-title'), null);
-      if (value !== null) el.setAttribute('title', value);
+      if (value !== null && el.getAttribute('title') !== value) el.setAttribute('title', value);
     }
     // 4) Eski çok-dilli öznitelikler: data-tr / data-en / data-ru ... (sayfalar için)
     const legacy = el.attributes;
     if (legacy) {
+      let matched = null;
+      let fallbackEn = null;
+      let fallbackTr = null;
       for (let i = 0; i < legacy.length; i++) {
         const attr = legacy[i];
         if (!/^data-(tr|en|ru|de|fr|pl|pt|es|kr|it|ja|zh|id|ar)$/.test(attr.name)) continue;
         const wanted = attr.name.slice(5);
-        if (wanted === currentLang && attr.value) { el.textContent = attr.value; break; }
+        if (wanted === currentLang && attr.value) { matched = attr.value; break; }
+        if (wanted === 'en' && attr.value) fallbackEn = attr.value;
+        if (wanted === 'tr' && attr.value) fallbackTr = attr.value;
       }
-      // fallback: seçili dil yoksa en → tr
-      if (!el.textContentMatches) {
-        /* no-op: sadece okunabilirlik */
-      }
+      const next = matched || fallbackEn || fallbackTr;
+      if (next && el.textContent !== next) el.textContent = next;
+    }
+  }
+
+  function applySubtree(scope) {
+    if (!scope) return;
+    if (scope.matches && scope.matches('[data-i18n],[data-i18n-ph],[data-i18n-title],[data-tr]')) {
+      applyToElement(scope);
+    }
+    if (scope.querySelectorAll) {
+      scope.querySelectorAll('[data-i18n],[data-i18n-ph],[data-i18n-title],[data-tr]').forEach(applyToElement);
     }
   }
 
   function apply(root) {
-    const scope = root || document;
-    if (!scope) return;
-    if (scope.querySelectorAll) {
-      scope.querySelectorAll('[data-i18n],[data-i18n-ph],[data-i18n-title],[data-tr]').forEach(applyToElement);
-    }
-    if (scope.matches && scope.matches('[data-i18n],[data-i18n-ph],[data-i18n-title],[data-tr]')) {
-      applyToElement(scope);
-    }
+    applySubtree(root || document);
     // html lang
     document.documentElement.lang = HTML_LANG[currentLang] || currentLang;
     // RTL diller (Arapça) için yön
@@ -104,14 +110,11 @@
   function startObserver() {
     if (observer || typeof MutationObserver === 'undefined') return;
     observer = new MutationObserver((mutations) => {
-      let needsPass = false;
       for (const mutation of mutations) {
         for (const node of mutation.addedNodes) {
-          if (node.nodeType === 1) { needsPass = true; break; }
+          if (node.nodeType === 1) applySubtree(node);
         }
-        if (needsPass) break;
       }
-      if (needsPass) apply(document);
     });
     observer.observe(document.documentElement, { childList: true, subtree: true });
   }

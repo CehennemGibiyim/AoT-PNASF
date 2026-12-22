@@ -6,9 +6,8 @@
   <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://unpkg.com https://render.albiononline.com https://www.gstatic.com https://www.googleapis.com https://firebaseinstallations.googleapis.com; style-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com https://fonts.googleapis.com https://unpkg.com; font-src 'self' https: data:; connect-src 'self' https: wss:; img-src 'self' https: http: data:;">
   <title data-i18n="app-title">AoT-PNASF | Albion Online Platformu</title>
   
-  <!-- AI Dönen Sarý Favicon -->
+  <!-- AI Dönen Sarı Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230a0d14'/%3E%3Ccircle cx='32' cy='32' r='24' fill='none' stroke='%23d4af37' stroke-width='3'/%3E%3Cpath d='M32 16 L38 28 L32 28 L38 44 L26 32 L32 32 L26 16 Z' fill='%23d4af37'/%3E%3C/svg%3E">
-  <link rel="shortcut icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230a0d14'/%3E%3Ccircle cx='32' cy='32' r='24' fill='none' stroke='%23d4af37' stroke-width='3'/%3E%3Cpath d='M32 16 L38 28 L32 28 L38 44 L26 32 L32 32 L26 16 Z' fill='%23d4af37'/%3E%3C/svg%3E">
   <script>
     // Service Worker Kaydı
     // Masaüstü kabuğunda (Electron/Tauri) SW kapalı: uygulama zaten yerel
@@ -280,7 +279,7 @@
                         <span class="text-xs font-bold px-2 py-0.5 rounded bg-albion-900 text-albion-accent border border-albion-accent/40">
                           <i class="fa-solid fa-crown mr-1"></i><span data-i18n="home-premiumTitle">Premium Maliyeti</span>: <span id="premiumCost30d">--</span>
                         </span>
-                        <span class="text-[10px] text-gray-500" data-i18n="home-premiumNote">30 günlük premium, güncel altın fiyatından hesaplanır (2.500 altın).</span>
+                        <span class="text-[10px] text-gray-500" data-i18n="home-premiumNote">30 günlük premium, güncel altın fiyatından hesaplanır (3.750 altın).</span>
                       </div>
                    </div>
                  </div>
@@ -343,6 +342,7 @@
               </div>
             </div>
           </div>
+        </div>
         </div>
 
       </div>
@@ -609,10 +609,6 @@
     </div>
   </div>
 </div>
-  </div>
-</section>
-
-
 <!-- GÖRÜNÜM 4: GERÇEK DÜNYA ATLASI -->
 <div id="view-atlas" class="view-container" style="display:none">
   <div class="atlas-wrap">
@@ -635,6 +631,19 @@
     </aside>
   </div>
 </div>
+
+<!-- ZONE SEÇİCİ PENCERESİ (Rota Hesaplayıcı) -->
+<div id="zonePickerOverlay" class="zpm-overlay" onclick="closeZonePicker()"></div>
+<div id="zonePickerModal" class="zpm-modal" role="dialog" aria-modal="true" aria-labelledby="zpmTitle">
+  <div class="zpm-header">
+    <div class="zpm-title" id="zpmTitle">Zone Seç</div>
+    <button type="button" class="zpm-close" onclick="closeZonePicker()" aria-label="Kapat">✕</button>
+  </div>
+  <input type="search" id="zpmSearch" class="zpm-search" placeholder="Zone ara..." oninput="filterZonePicker(this.value)" autocomplete="off">
+  <div id="zpmList" class="zpm-list"></div>
+</div>
+  </div>
+</section>
 
 <!-- ZONE HARİTA DETAY PENCERESİ -->
 <div id="zoneModal" class="zm-overlay">

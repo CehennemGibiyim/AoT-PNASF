@@ -52,7 +52,7 @@
       "GitHub Actions Node20 bayrağı tamamen kapatıldı: checkout/setup-node/artifact aksiyonları güncel sürümlere yükseltildi (deploy0 uyarı).",
       "Veri botları eşzamanlı koştuğunda sync-info.json çakışması yaşanıyordu; git pull --rebase -X theirs ile kökten çözüldü.",
       "Bot commit adımları çok satırlı git hatalarını %0A kodlamasıyla annotation'a taşıyor; tüm job'larda timeout-minutes var, workflow'larda asgari permissions tanımlı.",
-      "builds-fetcher, zone-maps ve ao-data geçici ağ hatalarına karşı3 denemeli; boş/kısmımlı veri asla dosyaya yazılmıyor.",
+      "builds-fetcher, zone-maps ve ao-data geçici ağ hatalarına karşı 3 denemeli; boş/kısmi veri asla dosyaya yazılmıyor.",
       "Masaüstü sürüm yayını softprops yerine yerleşik gh CLI ile üretiliyor; E2E duman testi yeşil."
     ]
   }

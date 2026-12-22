@@ -7,6 +7,8 @@
 //
 // Veri: albion-online-data.com (window.AOTMarketNetwork üzerinden, önbellekli).
 
+import { escapeHtml } from './dom-utils';
+
 interface TakipKaydi {
   id: string;        // taban kimlik: MAIN_SWORD
   ad: string;        // görünen ad
@@ -212,33 +214,39 @@ function satirOlustur(kayit: TakipKaydi): HTMLElement {
     kayit.hedef ? (hedefeUlasildi ? 'background:rgba(0,212,170,0.12)' : '') : '',
   ].filter(Boolean).join(';');
 
-  const ikon = (window as any).aoItemImg?.(kayit.id, kayit.tier, kayit.ench, 40) || '';
+  const ikon = escapeHtml((window as any).aoItemImg?.(kayit.id, kayit.tier, kayit.ench, 40) || '');
+  const adEsc = escapeHtml(adGoster(kayit));
+  const idEsc = escapeHtml(kayit.id);
+  const tamIdEsc = escapeHtml(tamKimlik(kayit));
+  const adPlainEsc = escapeHtml(kayit.ad);
+  const satisCityEsc = satis ? escapeHtml(satis.city) : '';
+  const alisCityEsc = alis ? escapeHtml(alis.city) : '';
   satir.innerHTML = `
     <img src="${ikon}" alt="" loading="lazy" width="34" height="34" style="border-radius:6px;background:rgba(255,255,255,0.04)">
     <div style="min-width:0">
-      <div style="font-weight:700;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${adGoster(kayit)}</div>
-      <div style="font-size:10px;color:var(--text-muted);font-family:ui-monospace,monospace">${tamKimlik(kayit)}</div>
+      <div style="font-weight:700;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${adEsc}</div>
+      <div style="font-size:10px;color:var(--text-muted);font-family:ui-monospace,monospace">${tamIdEsc}</div>
     </div>
     <div style="font-size:12px">
       <div style="color:var(--text-muted);font-size:10px">En iyi satış</div>
       ${satis
-        ? `<strong style="color:${hedefeUlasildi ? '#00d4aa' : 'var(--accent)'}">${sayi(satis.sell_price_min)}</strong> <span style="color:var(--text-muted);font-size:10px">${satis.city}</span>`
+        ? `<strong style="color:${hedefeUlasildi ? '#00d4aa' : 'var(--accent)'}">${sayi(satis.sell_price_min)}</strong> <span style="color:var(--text-muted);font-size:10px">${satisCityEsc}</span>`
         : '<span style="color:var(--text-muted)">veri yok</span>'}
     </div>
     <div style="font-size:12px">
       <div style="color:var(--text-muted);font-size:10px">En iyi alış</div>
       ${alis
-        ? `<strong>${sayi(alis.buy_price_max)}</strong> <span style="color:var(--text-muted);font-size:10px">${alis.city}</span>`
+        ? `<strong>${sayi(alis.buy_price_max)}</strong> <span style="color:var(--text-muted);font-size:10px">${alisCityEsc}</span>`
         : '<span style="color:var(--text-muted)">veri yok</span>'}
     </div>
     <label style="font-size:10px;color:var(--text-muted);display:block">
       Hedef
       <input type="number" min="0" step="1000" value="${kayit.hedef ?? ''}" placeholder="—"
-        data-hedef="${kayit.id}"
+        data-hedef="${idEsc}"
         style="width:100%;margin-top:2px;background:#141414;border:1px solid #333;border-radius:5px;padding:3px 6px;color:#fff;font-size:11px">
       ${hedefeUlasildi ? '<span style="color:#00d4aa;font-weight:700">🎯 hedefte</span>' : ''}
     </label>
-    <button type="button" data-sil="${kayit.id}" aria-label="${kayit.ad} takipten çıkar"
+    <button type="button" data-sil="${idEsc}" aria-label="${adPlainEsc} takipten çıkar"
       style="background:transparent;border:0;color:#a3a3a3;cursor:pointer;font-size:15px">✕</button>
   `;
 

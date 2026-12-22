@@ -102,8 +102,9 @@ function buildOpportunities(rows) {
     const cheapest = values.sells.sort((a, b) => a.price - b.price)[0];
     const highest = values.buys.sort((a, b) => b.price - a.price)[0];
     if (!cheapest || !highest || cheapest.city === highest.city) continue;
-    const gross = highest.price - cheapest.price;
-    const profit = Math.floor(gross * 0.92);
+    // Albion Online'da piyasa vergisi brüt kârdan değil satış fiyatından düşülür
+    // (js/arbitrage.ts ile uyumlu muhafazakâr %6.5 = %4 vergi + %2.5 kurulum payı).
+    const profit = Math.floor(highest.price * 0.935) - cheapest.price;
     if (profit < 500) continue;
     results.push({
       id: `market_${item}_${cheapest.city}_${highest.city}`,

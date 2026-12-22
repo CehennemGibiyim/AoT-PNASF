@@ -661,7 +661,7 @@ Son Görülen Silah: ${currentPlayerStatsForAI.recentWeapon}
 
        const analysisText = window.miniappsAI.extractText(result);
        
-       aiAnalysisContent.innerHTML = escapeHtml(analysisText).replace(/\\n/g, '<br>');
+       aiAnalysisContent.innerHTML = escapeHtml(analysisText).replace(/\n/g, '<br>');
        aiAnalysisBox.classList.remove('hidden');
        
      } catch (err) {

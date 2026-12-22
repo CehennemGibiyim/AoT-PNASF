@@ -458,8 +458,8 @@ async function initHomeDashboardAndTicker() {
   if (staticGoldBuy) staticGoldBuy.innerText = `Alış: ${(currentPrice - 2).toLocaleString()}`;
   if (staticGoldSell) staticGoldSell.innerText = `Satış: ${(currentPrice + 3).toLocaleString()}`;
 
-  // Premium maliyeti: 30 günlük premium 2.500 altından alınır
-  if (premiumCost) premiumCost.innerHTML = `${Math.round(currentPrice * 2500).toLocaleString()} 🥈`;
+  // Premium maliyeti: 30 günlük premium 3.750 altından alınır
+  if (premiumCost) premiumCost.innerHTML = `${Math.round(currentPrice * 3750).toLocaleString()} 🥈`;
 
   if (staticGoldChange) {
      if (p24 > 0) {
