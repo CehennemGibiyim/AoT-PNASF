@@ -117,8 +117,8 @@
         if (response.ok) {
           const data = await response.json();
           if (data.items && Array.isArray(data.items)) {
-            // Haberleri AI haber bandında göster (opsiyonel)
-            this.renderNewsBanner(data.items);
+            // Haberleri AI haber bandında göster (tazelik rozetiyle)
+            this.renderNewsBanner(data.items, data.lastUpdate || data.fetchedAt || null);
           }
         }
       } catch (error) {
@@ -159,12 +159,18 @@
     },
 
     // Haber bandını render et
-    renderNewsBanner(items) {
+    renderNewsBanner(items, updatedAt = null) {
       const banner = document.getElementById('newsBanner');
       if (!banner || !items.length) return;
       
+      const relFn = (window as any).AOTConfig?.formatRelativeTimeTr;
+      const freshLabel = (typeof relFn === 'function' && updatedAt) ? relFn(updatedAt) : '';
+      const freshBadge = freshLabel
+        ? `<span class="inline-flex items-center mx-2 text-[10px] text-gray-400 border border-gray-700/70 rounded px-1.5 py-0.5"><i class="fa-regular fa-clock mr-1"></i>${this.escapeText(freshLabel)}</span>`
+        : '';
+
       const latestNews = items.slice(0, 3);
-      const html = latestNews.map(item => {
+      const html = freshBadge + latestNews.map(item => {
         // Dış kaynaklı başlık/URL güvenli hâle getirilir (XSS koruması)
         const url = (typeof item.url === 'string' && /^https?:\/\//i.test(item.url)) ? item.url : null;
         if (!url) return '';

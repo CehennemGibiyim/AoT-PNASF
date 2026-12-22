@@ -1,86 +1,4 @@
-let MODEL_ID = 'dc2db118-7888-466a-a8d1-bf9d96bab4b6'; // DeepSeek V4 Flash Instant
-
-// --- MOCK AI SERVICE (Local Testing İçin) ---
-// Gerçek Telegram Mini Apps ortamında bu obje otomatik olarak sağlanır
-if (!window.miniappsAI) {
-  console.log('⚠️ window.miniappsAI bulunamadı, mock AI servisi kullanılıyor');
-  
-  window.miniappsAI = {
-    callModel: async (params) => {
-      console.log('🤖 Mock AI çağrısı:', params);
-      
-      const isPersonalBuild = params.messages.some(m => m.content.includes('pve') && m.content.includes('pvp'));
-      
-      if (isPersonalBuild) {
-        const userMessage = params.messages.find(m => m.role === 'user');
-        const weaponMatch = userMessage.content.match(/"([^"]+)" \((T[^)]+)\)/);
-        const selectedWeaponName = weaponMatch ? weaponMatch[1] : "Broadsword";
-        const selectedWeaponId = weaponMatch ? weaponMatch[2] : "T8_MAIN_SWORD";
-        
-        return {
-          result: JSON.stringify({
-            pve: {
-              name: "PVX Farm Build",
-              description: `Efficient mob farming build using ${selectedWeaponName}`,
-              items: {
-                weapon: {name: selectedWeaponName, id: selectedWeaponId, skills: ["Q1: Active Skill 1", "W1: Active Skill 2", "E: Ultimate", "P2: Passive 2"]},
-                head: {name: "Scholar Cowl", id: "T8_HEAD_CLOTH_SET1", skills: ["D: Escape", "P1: Arcane Insight"]},
-                chest: {name: "Mercenary Jacket", id: "T8_ARMOR_LEATHER_SET1", skills: ["R: Taunt", "P1: Iron Will"]},
-                shoes: {name: "Scholar Sandals", id: "T8_SHOES_CLOTH_SET1", skills: ["F: Sprint", "P1: Quick Step"]},
-                cape: {name: "Thetford Cape", id: "T8_CAPEITEM_FW_THETFORD", skills: ["P1: Elemental Shield"]},
-                food: {name: "Omelette", id: "T8_MEAL_OMELETTE", skills: []},
-                potion: {name: "Poison Potion", id: "T6_POTION_POISON", skills: []}
-              }
-            },
-            pvp: {
-              name: "Small Scale PvP Build",
-              description: `Aggressive dueling build using ${selectedWeaponName}`,
-              items: {
-                weapon: {name: selectedWeaponName, id: selectedWeaponId, skills: ["Q1: Active Skill 1", "W1: Active Skill 2", "E: Ultimate", "P2: Passive 2"]},
-                head: {name: "Hellion Hood", id: "T8_HEAD_LEATHER_HELL", skills: ["D: Smoke Shield", "P1: Fiery Resolve"]},
-                chest: {name: "Stalker Jacket", id: "T8_ARMOR_LEATHER_MORGANA", skills: ["R: Ambush", "P1: Assassin"]},
-                shoes: {name: "Hellion Shoes", id: "T8_SHOES_LEATHER_HELL", skills: ["F: Dash", "P1: Burning Steps"]},
-                cape: {name: "Caerleon Cape", id: "T8_CAPEITEM_FW_CAERLEON", skills: ["P1: Energy Shield"]},
-                food: {name: "Roast Pork", id: "T8_MEAL_ROAST", skills: []},
-                potion: {name: "Invisibility Potion", id: "T8_POTION_CLEANSE", skills: []}
-              }
-            }
-          })
-        };
-      } else {
-        return {
-          result: JSON.stringify({
-            title: "Standard 5-man Group",
-            strategy: "Basic tank and spank.",
-            roles: [
-              {
-                roleName: "Main Tank",
-                items: {
-                  weapon: {name: "Incubus Mace", id: "T8_MAIN_MACE_HELL", skills: ["Q1: Shield Bash", "W1: Wall", "E: Undead Armor", "P2: Spectral Defense"]},
-                  head: {name: "Guardian Helmet", id: "T8_HEAD_PLATE_SET3", skills: ["D: Taunt", "P1: Iron Will"]},
-                  chest: {name: "Guardian Armor", id: "T8_ARMOR_PLATE_SET3", skills: ["R: Divine Protection", "P1: Fortitude"]},
-                  shoes: {name: "Guardian Boots", id: "T8_SHOES_PLATE_SET3", skills: ["F: Charge", "P1: Heavy Foot"]}
-                }
-              }
-            ]
-          })
-        };
-      }
-    },
-    extractText: (result) => {
-      return result.result || '';
-    },
-    storage: {
-      getItem: async (key, options) => {
-        const data = localStorage.getItem(key);
-        return data ? JSON.parse(data) : null;
-      },
-      setItem: async (key, value, options) => {
-        localStorage.setItem(key, JSON.stringify(value));
-      }
-    }
-  };
-}
+// AI servisi artık js/ai-service.ts üzerinden sağlanır (BYOK Gemini Free Tier + yerel veri motoru).
 
 // --- Görsel ID çözümleyici ---
 // Her eşyanın kademesini AO_ITEMS.tiers'tan çözerek render için doğru tier üretir.
@@ -647,7 +565,7 @@ function initAiBuildModule() {
           }
 
           const result = await window.miniappsAI.callModel({
-            modelId: MODEL_ID,
+            modelId: (window as any).AOT_AI?.getConfig?.().model || 'gemini-2.5-flash',
             messages: [
               { role: 'system', content: 'You are an Albion Online build generator. Output EXACTLY ONE valid JSON containing BOTH `pve` and `pvp` keys. DO NOT output two separate JSON blocks. NO TEXT OUTSIDE JSON. KEEP DESCRIPTIONS EXTREMELY SHORT. NEVER translate item names. NEVER invent fake IDs.' },
               { role: 'user', content: prompt }

@@ -264,6 +264,30 @@ function buildSettingsPanel() {
         </div>
       </div>
 
+      <!-- Yapay Zeka (Ücretsiz Gemini BYOK + Yerel Veri Motoru) -->
+      <div class="sp-section">
+        <div class="sp-label">🤖 <span class="sp-acc">Yapay Zeka (AI)</span></div>
+        <div style="font-size:11px;color:var(--text-muted);line-height:1.5;margin-bottom:8px;">
+          Varsayılan: <strong id="spAiMode" style="color:var(--text-main)">Yerel Veri Motoru (Ücretsiz)</strong> — anahtar gerekmeden topluluk build'leri, meta ve piyasa fırsatlarıyla çalışır.
+          İsterseniz <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:underline;">Google AI Studio</a>'dan aldığınız ücretsiz Gemini anahtarını girebilirsiniz (yalnızca tarayıcınızda saklanır).
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <input type="password" id="spGeminiKey" placeholder="Gemini API anahtarı (AIza...)" autocomplete="off"
+            style="width:100%;background:#111;border:1px solid #333;border-radius:6px;padding:7px 9px;color:#fff;font-size:11.5px;outline:none;box-sizing:border-box;">
+          <select id="spGeminiModel" aria-label="Gemini modeli"
+            style="width:100%;background:#111;border:1px solid #333;border-radius:6px;padding:6px 8px;color:#fff;font-size:11.5px;outline:none;">
+            <option value="gemini-2.5-flash">gemini-2.5-flash (Önerilen · Ücretsiz)</option>
+            <option value="gemini-2.0-flash">gemini-2.0-flash (Hızlı · Ücretsiz)</option>
+          </select>
+          <div style="display:flex;gap:6px;">
+            <button type="button" id="spAiSave" class="sp-btn-primary" style="flex:1;padding:6px;font-size:11px;">Kaydet</button>
+            <button type="button" id="spAiTest" class="sp-btn-secondary" style="flex:1;padding:6px;font-size:11px;">Test et</button>
+            <button type="button" id="spAiClear" class="sp-btn-secondary" style="padding:6px 10px;font-size:11px;" title="Anahtarı temizle">Sil</button>
+          </div>
+          <div id="spAiStatus" role="status" aria-live="polite" style="font-size:10px;color:var(--text-muted);line-height:1.5;"></div>
+        </div>
+      </div>
+
     </div>
   `;
   document.body.appendChild(panel);
@@ -288,6 +312,7 @@ function buildSettingsPanel() {
   // Sürüm bilgisi (derleme anında gömülü) — hata bildiriminde kullanılabilir
   doldurSurumBilgisi();
   guncellemeBolumuKur();
+  kurAiBolumu();
 
   // Önizlemeyi güncelle
   updateSpPreview(currentTheme);
@@ -334,6 +359,59 @@ function doldurSurumBilgisi() {
       setTimeout(() => { btn.textContent = 'Sürüm bilgisini kopyala'; }, 1600);
     } catch {
       btn.textContent = metin;
+    }
+  });
+}
+
+// ─── YAPAY ZEKA AYARLARI (BYOK GEMINI) ───────────────────
+function kurAiBolumu() {
+  const keyInput = document.getElementById('spGeminiKey') as HTMLInputElement | null;
+  const modelSel = document.getElementById('spGeminiModel') as HTMLSelectElement | null;
+  const modeEl = document.getElementById('spAiMode');
+  const statusEl = document.getElementById('spAiStatus');
+  const saveBtn = document.getElementById('spAiSave') as HTMLButtonElement | null;
+  const testBtn = document.getElementById('spAiTest') as HTMLButtonElement | null;
+  const clearBtn = document.getElementById('spAiClear') as HTMLButtonElement | null;
+  const ai = (window as any).AOT_AI;
+  if (!ai || !keyInput || !modelSel) return;
+
+  const refresh = () => {
+    const cfg = ai.getConfig();
+    keyInput.value = cfg.apiKey || '';
+    modelSel.value = cfg.model || ai.defaultModel;
+    if (modeEl) modeEl.textContent = ai.getModeLabel();
+  };
+  refresh();
+
+  saveBtn?.addEventListener('click', () => {
+    ai.saveConfig(keyInput.value, modelSel.value);
+    refresh();
+    if (statusEl) {
+      statusEl.style.color = '#00d4aa';
+      statusEl.textContent = keyInput.value.trim()
+        ? 'Kaydedildi. Artık canlı Gemini API kullanılacak.'
+        : 'Anahtar boş — ücretsiz yerel veri motoruna geçildi.';
+    }
+  });
+
+  clearBtn?.addEventListener('click', () => {
+    keyInput.value = '';
+    ai.saveConfig('', modelSel.value);
+    refresh();
+    if (statusEl) {
+      statusEl.style.color = '';
+      statusEl.textContent = 'Anahtar silindi. Yerel veri motoru aktif.';
+    }
+  });
+
+  testBtn?.addEventListener('click', async () => {
+    ai.saveConfig(keyInput.value, modelSel.value);
+    refresh();
+    if (statusEl) { statusEl.style.color = ''; statusEl.textContent = 'Bağlantı test ediliyor…'; }
+    const res = await ai.testConnection();
+    if (statusEl) {
+      statusEl.style.color = res.ok ? '#00d4aa' : '#ff6b6b';
+      statusEl.textContent = res.message;
     }
   });
 }

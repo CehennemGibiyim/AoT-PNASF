@@ -92,17 +92,18 @@ function ciz(o: OturumOzet): void {
     if (!o.olaylar.length) {
       olaylar.innerHTML = `<p style="font-size:11.5px;color:var(--text-muted);padding:10px">Henüz olay yok. Alıcıya gönderilen loot/kill/fame olayları burada listelenir.</p>`;
     } else {
+      const esc = (s: unknown) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
       const satir = (e: OturumOlay): string => {
         const etiket: Record<string, string> = { loot: '💰 Loot', kill: '⚔️ Kill', death: '💀 Ölüm', fame: '★ Fame', damage: '🎯 Hasar' };
         const detay = e.tur === 'loot'
-          ? `${e.ad || 'Eşya'} × ${e.adet || 1} · ${sayi(e.deger || 0)} gümüş`
+          ? `${esc(e.ad || 'Eşya')} × ${e.adet || 1} · ${sayi(e.deger || 0)} gümüş`
           : e.tur === 'kill' || e.tur === 'death'
-            ? `${e.ad || ''} ${e.fame ? `· ${sayi(e.fame)} fame` : ''}`
+            ? `${esc(e.ad || '')} ${e.fame ? `· ${sayi(e.fame)} fame` : ''}`
             : e.tur === 'fame'
-              ? `${sayi(e.miktar || 0)} ${e.alan || 'pve'}`
+              ? `${sayi(e.miktar || 0)} ${esc(e.alan || 'pve')}`
               : `${sayi(e.miktar || 0)} hasar`;
         return `<div style="display:grid;grid-template-columns:92px 1fr 64px;gap:8px;padding:6px 10px;font-size:11.5px;border-bottom:1px solid rgba(255,255,255,0.05)">
-          <span style="color:var(--text-muted)">${etiket[e.tur] || e.tur}</span>
+          <span style="color:var(--text-muted)">${esc(etiket[e.tur] || e.tur)}</span>
           <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${detay}</span>
           <span style="text-align:right;color:var(--text-muted);font-size:10px">${saat(e.zaman)}</span>
         </div>`;
@@ -148,6 +149,15 @@ async function baslat(): Promise<void> {
     if (durum) durum.textContent = 'Oturum dinleyicisi yalnızca masaüstü (Electron) uygulamasında çalışır.';
     const kpi = sec('#oturumKpi');
     if (kpi) kpi.innerHTML = '';
+    const alici = sec('#oturumAlici');
+    if (alici) {
+      alici.innerHTML = `<div style="border:1px solid rgba(255,255,255,0.08);border-radius:9px;padding:10px 12px;font-size:11px;color:var(--text-muted);line-height:1.6">
+        <strong style="color:var(--text)">Masaüstü Yerel Alıcı Şeması</strong>
+        <div style="margin-top:4px">Electron uygulaması <code>127.0.0.1</code> üzerinde rastgele portta token korumalı <code>POST /olay</code> ucu açar. Desteklenen türler:</div>
+        <div style="margin-top:4px"><code>{"tur":"loot","ad":"T6 Deri","adet":2,"birimDeger":500}</code></div>
+        <div><code>{"tur":"kill","ad":"Rakip","fame":15000}</code> · <code>{"tur":"fame","miktar":8500,"alan":"pve"}</code></div>
+      </div>`;
+    }
     return;
   }
 

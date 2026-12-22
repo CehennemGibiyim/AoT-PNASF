@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://unpkg.com https://render.albiononline.com https://www.gstatic.com https://www.googleapis.com https://firebaseinstallations.googleapis.com; style-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com https://fonts.googleapis.com https://unpkg.com; font-src 'self' https: data:; connect-src 'self' https: wss:; img-src 'self' https: http: data:;">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://unpkg.com https://render.albiononline.com; style-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com https://fonts.googleapis.com https://unpkg.com; font-src 'self' https: data:; connect-src 'self' https: wss:; img-src 'self' https: http: data:;">
   <title data-i18n="app-title">AoT-PNASF | Albion Online Platformu</title>
   
   <!-- AI Dönen Sarı Favicon -->
@@ -83,7 +83,7 @@
       }
     };
   </script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@jaames/iro@5"></script>
   <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -143,8 +143,12 @@
         </div>
       </div>
 
-      <!-- Right: Settings / Lang -->
-      <div class="flex justify-end items-center w-1/4 gap-3 z-10">
+      <!-- Right: Quick Search & Settings / Lang -->
+      <div class="flex justify-end items-center w-1/4 gap-2 z-10">
+        <button id="cmdPaletteBtn" type="button" onclick="window.openCommandPalette && window.openCommandPalette()" title="Hızlı arama (Ctrl+K)" class="hidden sm:flex items-center space-x-1.5 bg-albion-900 border border-albion-700 rounded-md px-2.5 py-1.5 hover:bg-albion-700 transition-colors text-gray-400 hover:text-white text-xs shadow-md">
+          <i class="fa-solid fa-magnifying-glass text-albion-accent text-xs"></i>
+          <kbd class="font-mono text-[10px]">Ctrl+K</kbd>
+        </button>
         <button id="settingsBtn" onclick="openSettingsPanel()" class="flex items-center space-x-2 bg-albion-900 border border-albion-700 rounded-md px-3 py-1.5 hover:bg-albion-700 transition-colors group shadow-md">
           <span id="currentLangDisplay" class="font-bold text-xs text-gray-300 group-hover:text-white uppercase">TR</span>
           <i class="fa-solid fa-gear text-albion-accent text-sm group-hover:rotate-45 transition-transform duration-300"></i>
@@ -195,7 +199,7 @@
         <i class="fa-solid fa-screwdriver-wrench mr-1.5"></i> <span data-i18n="nav-tools">Araçlar</span>
       </button>
       <button data-tab="tab-atolye" class="tab-btn px-4 py-3 text-sm font-semibold border-b-2 border-transparent text-gray-400 hover:text-white transition-colors flex-1 md:flex-none text-center hover:bg-albion-800/50">
-        <i class="fa-solid fa-industry mr-1.5"></i> <span>Atölye</span>
+        <i class="fa-solid fa-industry mr-1.5"></i> <span data-i18n="nav-atolye">Atölye</span>
       </button>
     </nav>
   </header>
@@ -281,6 +285,7 @@
                         </span>
                         <span class="text-[10px] text-gray-500" data-i18n="home-premiumNote">30 günlük premium, güncel altın fiyatından hesaplanır (3.750 altın).</span>
                       </div>
+                      <div id="premiumPackagesRow" class="flex items-center gap-1.5 mt-1.5 flex-wrap"></div>
                    </div>
                  </div>
 
@@ -1156,6 +1161,8 @@
   <script src="data/recipes-data.js"></script>
   <script src="data/group-comps.js"></script>
   <script type="module" src="js/i18n.ts"></script>
+  <script type="module" src="js/albion-config.ts"></script>
+  <script type="module" src="js/ai-service.ts"></script>
   <script type="module" src="js/image-cache.ts"></script>
   <script type="module" src="js/settings-panel.ts"></script>
   <script type="module" src="js/app-status.ts"></script>
@@ -1181,6 +1188,7 @@
   <script type="module" src="js/silver-calculator.ts"></script>
   <script type="module" src="js/live-stats-bar.ts"></script>
   <script type="module" src="js/quick-search.ts"></script>
+  <script type="module" src="js/command-palette.ts"></script>
 
   <!-- Haritalar / Rehberler / Araçlar: veri ve modüller (tek sayfa) -->
   <script src="data/world-zones.js"></script>

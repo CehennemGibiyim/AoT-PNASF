@@ -21,7 +21,7 @@ const STATIC_CACHE = [
   './styles/tools.css',
   './data/items-data.js',
   './data/world-data.js',
-  './locales/tr-official.json',
+  './locales/tr-official-manifest.json',
   './locales/tr.json',
   './locales/ui-i18n.json'
 ];

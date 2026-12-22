@@ -38,19 +38,40 @@ function loadItems() {
     if (!match) return [];
     const items = JSON.parse(match[1]);
     const preferred = [
-      'T6_2H_CLAYMORE', 'T7_2H_CLAYMORE', 'T8_2H_CLAYMORE',
-      'T6_BAG', 'T7_BAG', 'T8_BAG',
-      'T6_CAPE', 'T7_CAPE', 'T8_CAPE',
+      // Çanta & Pelerin
+      'T4_BAG', 'T5_BAG', 'T6_BAG', 'T7_BAG', 'T8_BAG',
+      'T4_CAPE', 'T5_CAPE', 'T6_CAPE', 'T7_CAPE', 'T8_CAPE',
+      'T6_CAPEITEM_FW_THETFORD', 'T6_CAPEITEM_FW_LYMHURST', 'T6_CAPEITEM_FW_MARTLOCK',
+      'T6_CAPEITEM_FW_BRIDGEWATCH', 'T6_CAPEITEM_FW_FORTSTERLING', 'T6_CAPEITEM_UNDEAD',
+      // Popüler silahlar
+      'T5_2H_CLAYMORE', 'T6_2H_CLAYMORE', 'T7_2H_CLAYMORE', 'T8_2H_CLAYMORE',
+      'T6_MAIN_SWORD', 'T7_MAIN_SWORD', 'T6_2H_AXE', 'T7_2H_AXE',
+      'T6_2H_BOW', 'T7_2H_BOW', 'T6_2H_CROSSBOW', 'T6_MAIN_1HCROSSBOW',
+      'T6_2H_FIRESTAFF', 'T6_MAIN_FIRESTAFF', 'T6_2H_FROSTSTAFF',
+      'T6_MAIN_HOLYSTAFF', 'T6_2H_NATURESTAFF', 'T6_MAIN_DAGGER',
+      // Popüler zırhlar
+      'T6_ARMOR_LEATHER_SET1', 'T6_ARMOR_LEATHER_MORGANA', 'T6_ARMOR_CLOTH_SET1',
+      'T6_ARMOR_PLATE_SET1', 'T6_ARMOR_PLATE_SET3',
+      'T6_HEAD_CLOTH_SET1', 'T6_HEAD_LEATHER_SET2', 'T6_HEAD_PLATE_SET3',
+      'T6_SHOES_CLOTH_SET1', 'T6_SHOES_LEATHER_SET1', 'T6_SHOES_PLATE_SET1',
+      // Sarf malzemeleri & binekler
       'T6_POTION_HEAL', 'T7_POTION_HEAL', 'T8_POTION_HEAL',
-      'T6_ARMOR_PLATE', 'T7_ARMOR_PLATE', 'T8_ARMOR_PLATE',
-      'T6_MOUNT_HORSE', 'T7_MOUNT_HORSE', 'T8_MOUNT_HORSE'
+      'T6_POTION_POISON', 'T8_POTION_STONESKIN',
+      'T6_MEAL_STEW', 'T8_MEAL_STEW', 'T7_MEAL_OMELETTE', 'T7_MEAL_PIE',
+      'T5_MOUNT_HORSE', 'T6_MOUNT_HORSE', 'T7_MOUNT_HORSE', 'T8_MOUNT_HORSE',
+      'T5_MOUNT_OX', 'T6_MOUNT_OX', 'T8_MOUNT_OX',
+      // İşlenmiş kaynaklar
+      'T5_PLANKS', 'T6_PLANKS', 'T7_PLANKS',
+      'T5_METALBAR', 'T6_METALBAR', 'T7_METALBAR',
+      'T5_LEATHER', 'T6_LEATHER', 'T7_LEATHER',
+      'T5_CLOTH', 'T6_CLOTH', 'T7_CLOTH',
     ];
     const ids = new Set(items.flatMap(item => (item.tiers || []).map(tier => `T${tier}_${item.id}`)));
     const selected = preferred.filter(id => ids.has(id));
     if (selected.length) return selected;
     return items
       .filter(item => item.tiers?.length && ['weapon', 'sword', 'armor', 'bag', 'cape', 'potion', 'food', 'mount'].includes(item.cat))
-      .slice(0, 40)
+      .slice(0, 60)
       .flatMap(item => [`T${item.tiers[Math.min(2, item.tiers.length - 1)]}_${item.id}`]);
   } catch (error) {
     console.warn('[Scanner] Eşya verisi okunamadı:', error.message);

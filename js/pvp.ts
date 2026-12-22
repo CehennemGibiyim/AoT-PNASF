@@ -1,24 +1,26 @@
 import { escapeHtml, sanitizeAssetId } from './dom-utils';
+import { ALBION_SERVERS, getActiveServerKey, formatRelativeTimeTr } from './albion-config';
 
 function initPvpModule() {
   const container = document.getElementById('pvpApp');
   if (!container) return;
 
   const serverAPIs = {
-    europe: "https://gameinfo-ams.albiononline.com/api/gameinfo",
-    americas: "https://gameinfo.albiononline.com/api/gameinfo",
-    asia: "https://gameinfo-sgp.albiononline.com/api/gameinfo"
+    europe: ALBION_SERVERS.europe.gameInfoBase,
+    americas: ALBION_SERVERS.americas.gameInfoBase,
+    asia: ALBION_SERVERS.asia.gameInfoBase,
   };
+  const activeSrv = ALBION_SERVERS[getActiveServerKey()];
 
   container.innerHTML = `
     <div class="bg-albion-800 border border-gray-700 p-4 md:p-6 rounded-xl shadow-lg transition-colors">
-      <form id="pvpSearchForm" class="flex flex-col md:flex-row gap-4 mb-6 bg-albion-900 p-4 rounded-xl border border-gray-600 transition-colors">
+      <form id="pvpSearchForm" class="flex flex-col md:flex-row gap-4 mb-2 bg-albion-900 p-4 rounded-xl border border-gray-600 transition-colors">
         
         <!-- Global Server Display Badge -->
         <div class="flex items-center space-x-2 bg-albion-800 p-2.5 rounded border border-gray-700 mb-4 md:mb-0 md:mr-4 shrink-0 text-sm shadow-inner transition-colors">
            <i class="fa-solid fa-server text-albion-accent"></i>
            <span class="text-gray-400 font-medium" >${window.t('events-server', 'Sunucu:')}</span>
-           <span id="globalServerBadge" class="font-bold text-white uppercase tracking-wider">Europe</span>
+           <span id="pvpServerBadge" class="font-bold text-white uppercase tracking-wider">${escapeHtml(activeSrv.badge)}</span>
         </div>
 
         <div class="flex-1 flex flex-col justify-end">
@@ -30,6 +32,7 @@ function initPvpModule() {
           </button>
         </div>
       </form>
+      <div id="pvpFeedFreshness" class="text-[11px] text-gray-500 mb-4 flex items-center gap-2"></div>
 
       <div id="pvpLoading" class="hidden flex-col items-center justify-center py-12">
         <div class="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-albion-accent mb-4"></div>
@@ -673,6 +676,28 @@ Son Görülen Silah: ${currentPlayerStatsForAI.recentWeapon}
        btnAiProfile.disabled = false;
      }
   });
+
+  // Sunucu rozetini ve PvP feed tazeliğini güncel tut
+  const syncBadge = () => {
+    const b = document.getElementById('pvpServerBadge');
+    if (b) b.textContent = ALBION_SERVERS[getActiveServerKey()].badge;
+  };
+  window.addEventListener('app_settings_updated', syncBadge);
+
+  const renderFreshness = (iso: string | null | undefined) => {
+    const el = document.getElementById('pvpFeedFreshness');
+    if (!el || !iso) return;
+    const rel = formatRelativeTimeTr(iso);
+    if (!rel) return;
+    el.innerHTML = `<i class="fa-regular fa-clock text-albion-accent"></i><span>Arşiv kill feed güncellemesi: <strong class="text-gray-300">${escapeHtml(rel)}</strong></span>`;
+  };
+  window.addEventListener('pvp-feed-updated', (ev: any) => {
+    renderFreshness(ev?.detail?.fetchedAt || ev?.detail?.lastUpdate || null);
+  });
+  fetch('data/pvp-feed.json', { cache: 'no-cache' })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((d) => renderFreshness(d?.fetchedAt || d?.lastUpdate || null))
+    .catch(() => {});
 
 }
 

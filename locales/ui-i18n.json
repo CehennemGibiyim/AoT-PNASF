@@ -5790,5 +5790,21 @@
     "zh": "Meta Craft",
     "id": "Meta Craft",
     "ar": "Meta Craft"
+  },
+  "nav-atolye": {
+    "tr": "Atölye",
+    "en": "Workshop",
+    "ru": "Мастерская",
+    "de": "Werkstatt",
+    "fr": "Atelier",
+    "pl": "Warsztat",
+    "pt": "Oficina",
+    "es": "Taller",
+    "kr": "공방",
+    "it": "Officina",
+    "ja": "工房",
+    "zh": "工坊",
+    "id": "Bengkel",
+    "ar": "الورشة"
   }
 }
