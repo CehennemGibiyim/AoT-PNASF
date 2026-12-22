@@ -1,20 +1,20 @@
 {
-  "lastUpdate": "2026-12-22T13:10:29.963Z",
+  "lastUpdate": "2026-12-22T22:37:18.969Z",
   "generatedBy": "market-api",
   "source": "https://europe.albion-online-data.com/api/v2/stats/prices",
   "opportunities": [
     {
-      "id": "market_T8_BAG_Lymhurst_Caerleon",
+      "id": "market_T6_CAPE_Fort Sterling_Martlock",
       "type": "flip",
-      "item": "T8_BAG",
-      "itemName": "T8_BAG",
-      "from": "Lymhurst",
-      "to": "Caerleon",
-      "buyPrice": 289999,
-      "sellPrice": 333432,
-      "profit": 39958,
-      "profitPercent": "13.8",
-      "timestamp": "2026-12-22T13:10:29.963Z",
+      "item": "T6_CAPE",
+      "itemName": "T6_CAPE",
+      "from": "Fort Sterling",
+      "to": "Martlock",
+      "buyPrice": 16999,
+      "sellPrice": 18499,
+      "profit": 1380,
+      "profitPercent": "8.1",
+      "timestamp": "2026-12-22T22:37:18.969Z",
       "source": "albion-online-data.com",
       "verified": true
     }
