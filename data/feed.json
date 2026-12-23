@@ -1,8 +1,17 @@
 {
-  "lastUpdate": "2026-12-23T03:58:57.011Z",
+  "lastUpdate": "2026-12-23T12:52:01.477Z",
   "source": "https://steamcommunity.com/games/761890/rss/",
   "status": "ok",
   "items": [
+    {
+      "title": "Creator Spotlight: OcultoGK",
+      "type": "official-news",
+      "summary": "Albion Online resmi haber kaynağı (Steam duyuruları)",
+      "date": "2026-12-23T10:00:24.000Z",
+      "url": "https://steamcommunity.com/games/761890/announcements/detail/392539724814747118",
+      "source": "https://steamcommunity.com/games/761890/rss/",
+      "verified": true
+    },
     {
       "title": "Season 35 Picks Up the Pace",
       "type": "official-news",
@@ -63,15 +72,6 @@
       "summary": "Albion Online resmi haber kaynağı (Steam duyuruları)",
       "date": "2026-12-10T10:03:16.000Z",
       "url": "https://steamcommunity.com/games/761890/announcements/detail/716798261583675515",
-      "source": "https://steamcommunity.com/games/761890/rss/",
-      "verified": true
-    },
-    {
-      "title": "Creator Spotlight: Fire",
-      "type": "official-news",
-      "summary": "Albion Online resmi haber kaynağı (Steam duyuruları)",
-      "date": "2026-12-09T10:23:20.000Z",
-      "url": "https://steamcommunity.com/games/761890/announcements/detail/692027738464192614",
       "source": "https://steamcommunity.com/games/761890/rss/",
       "verified": true
     }
