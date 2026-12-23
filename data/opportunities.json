@@ -1,8 +1,23 @@
 {
-  "lastUpdate": "2026-12-22T22:37:18.969Z",
+  "lastUpdate": "2026-12-23T03:58:56.469Z",
   "generatedBy": "market-api",
   "source": "https://europe.albion-online-data.com/api/v2/stats/prices",
   "opportunities": [
+    {
+      "id": "market_T8_BAG_Bridgewatch_Caerleon",
+      "type": "flip",
+      "item": "T8_BAG",
+      "itemName": "T8_BAG",
+      "from": "Bridgewatch",
+      "to": "Caerleon",
+      "buyPrice": 311000,
+      "sellPrice": 333432,
+      "profit": 20637,
+      "profitPercent": "6.6",
+      "timestamp": "2026-12-23T03:58:56.469Z",
+      "source": "albion-online-data.com",
+      "verified": true
+    },
     {
       "id": "market_T6_CAPE_Fort Sterling_Martlock",
       "type": "flip",
@@ -14,7 +29,7 @@
       "sellPrice": 18499,
       "profit": 1380,
       "profitPercent": "8.1",
-      "timestamp": "2026-12-22T22:37:18.969Z",
+      "timestamp": "2026-12-23T03:58:56.469Z",
       "source": "albion-online-data.com",
       "verified": true
     }
