@@ -1,18 +1,18 @@
 {
   "schema_version": 1,
-  "data_version": 86,
+  "data_version": 87,
   "source": "ao-data/ao-bin-dumps",
   "source_url": "https://raw.githubusercontent.com/ao-data/ao-bin-dumps/master/formatted/items.json",
-  "last_sync": "2026-12-22T09:50:53.221Z",
-  "previous_sync": "2026-12-21T10:05:45.309Z",
+  "last_sync": "2026-12-23T09:34:39.957Z",
+  "previous_sync": "2026-12-22T09:50:53.221Z",
   "items_count": 12255,
   "normalized_items_count": 3283,
   "weights_count": 45,
   "spells_count": 6,
   "zones_count": 1105,
   "zones_last_sync": "2026-04-16T14:02:19Z",
-  "backup_run_id": "51026706778",
+  "backup_run_id": "51299193406",
   "status": "validated",
-  "validated_at": "2026-12-23T05:52:49.608Z",
-  "validation_run_id": "51260199228"
+  "validated_at": "2026-12-23T09:34:40.452Z",
+  "validation_run_id": "51299193406"
 }
