@@ -1,33 +1,33 @@
 {
- "fetchedAt": "2026-12-23T22:51:40.657Z",
+ "fetchedAt": "2026-12-24T05:57:02.458Z",
  "source": "albiononlinegrind.com",
  "sourceUrl": "https://albiononlinegrind.com/builds",
  "note": "Veriler herkese açık build sayfalarındaki SSR JSONundan (__NEXT_DATA__) çekilir; eşya/yetenek ID'leri doğrulanmıştır.",
- "count": 562,
+ "count": 559,
  "pagesRead": 16,
  "categories": {
-  "FAME_FARM_SOLO": 33,
+  "FAME_FARM_SOLO": 34,
   "MISTS_SOLO": 45,
-  "OPEN_WORLD": 40,
-  "CORRUPTED_DUNGEON": 35,
+  "OPEN_WORLD": 39,
+  "CORRUPTED_DUNGEON": 34,
   "FAME_FARM_GROUP": 39,
   "GANK_SOLO": 12,
   "CRYSTAL_ARENA": 37,
-  "SMALL_SCALE": 67,
+  "SMALL_SCALE": 66,
   "FAME_FARM_GROUP_AVALON": 38,
   "GANK_GROUP": 20,
-  "ZVZ": 70,
+  "ZVZ": 72,
   "HELLGATE_2V2": 15,
   "TRACKING_SOLO": 4,
-  "MISTS_DUO": 5,
+  "MISTS_DUO": 4,
   "ABYSSAL_DEPTHS_2V2": 13,
   "TRACKING_GROUP": 10,
   "ABYSSAL_DEPTHS_3V3": 17,
-  "GATHERING": 5,
+  "GATHERING": 4,
   "GANK_DUO": 5,
   "WORLD_BOSS": 5,
-  "HCE": 10,
-  "HELLGATE_5V5": 15,
+  "HCE": 8,
+  "HELLGATE_5V5": 16,
   "BOMB_SQUAD": 9,
   "ANCIENT_LANDS": 3,
   "CRYSTAL_ARENA_1V1": 6,
@@ -1851,7 +1851,7 @@
     "Meta",
     "PVP"
    ],
-   "upvotes": 37,
+   "upvotes": 38,
    "createdAt": "2024-04-04T10:00:00+00:00",
    "updatedAt": "2024-12-12T13:10:24.568417+00:00",
    "url": "https://albiononlinegrind.com/build/prowling-mist-build",
@@ -29641,107 +29641,6 @@
    "description": ""
   },
   {
-   "id": "cd1fa22b-33ed-4b10-8870-3b549dce8a8f",
-   "slug": "holy-staff-hce-build",
-   "title": "Holy Staff HCE Build",
-   "weaponName": "Holy Staff",
-   "category": "HCE",
-   "author": "Forsaked",
-   "tags": [
-    "PvE"
-   ],
-   "upvotes": 4,
-   "createdAt": "2025-01-13T09:25:32.922586+00:00",
-   "updatedAt": "2025-01-13T22:12:26.888+00:00",
-   "url": "https://albiononlinegrind.com/build/holy-staff-hce-build",
-   "source": "albiononlinegrind.com",
-   "items": {
-    "weapon": {
-     "id": "T8_MAIN_HOLYSTAFF",
-     "base": "MAIN_HOLYSTAFF",
-     "tier": 8,
-     "ench": 0,
-     "skills": [
-      "GENEROUSHEAL",
-      "HEALINGBEAM",
-      "HOLYDESPERATEPRAYER2",
-      "PASSIVE_HEALPOWERCHANCE"
-     ]
-    },
-    "offhand": {
-     "id": "T8_OFF_CENSER_AVALON",
-     "base": "OFF_CENSER_AVALON",
-     "tier": 8,
-     "ench": 0,
-     "skills": []
-    },
-    "head": {
-     "id": "T8_HEAD_PLATE_UNDEAD",
-     "base": "HEAD_PLATE_UNDEAD",
-     "tier": 8,
-     "ench": 0,
-     "skills": [
-      "SACRIFICE_HEAL",
-      "PASSIVE_MR_AR"
-     ]
-    },
-    "chest": {
-     "id": "T8_ARMOR_LEATHER_ROYAL",
-     "base": "ARMOR_LEATHER_ROYAL",
-     "tier": 8,
-     "ench": 0,
-     "skills": [
-      "ROYAL_BANNER",
-      "PASSIVE_CD_REDUCTION"
-     ]
-    },
-    "boots": {
-     "id": "T8_SHOES_LEATHER_AVALON",
-     "base": "SHOES_LEATHER_AVALON",
-     "tier": 8,
-     "ench": 0,
-     "skills": [
-      "BLINDSPOT",
-      "PASSIVE_CD_REDUCTION"
-     ]
-    },
-    "cape": {
-     "id": "T8_CAPEITEM_FW_LYMHURST",
-     "base": "CAPEITEM_FW_LYMHURST",
-     "tier": 8,
-     "ench": 0,
-     "skills": []
-    },
-    "food": {
-     "id": "T7_MEAL_OMELETTE",
-     "base": "MEAL_OMELETTE",
-     "tier": 7,
-     "ench": 0,
-     "skills": []
-    },
-    "potion": {
-     "id": "T8_POTION_CLEANSE",
-     "base": "POTION_CLEANSE",
-     "tier": 8,
-     "ench": 0,
-     "skills": []
-    }
-   },
-   "alt": {},
-   "alts": {
-    "potion": [
-     {
-      "id": "T6_POTION_ENERGY",
-      "base": "POTION_ENERGY",
-      "tier": 6,
-      "ench": 0,
-      "skills": []
-     }
-    ]
-   },
-   "description": ""
-  },
-  {
    "id": "8b074b5b-ae37-4dd8-86f7-fe708fd3f2b6",
    "slug": "incubus-mace-duo-gank-build",
    "title": "Incubus Mace Duo Gank Build",
@@ -30014,111 +29913,6 @@
    "alt": {},
    "alts": {},
    "description": "."
-  },
-  {
-   "id": "ee98d231-8cb8-4097-823e-4d62f6d5a6a7",
-   "slug": "ironroot-staff-duo-pve-pvp",
-   "title": "Ironroot Staff Duo PvE PvP",
-   "weaponName": "Ironroot Staff",
-   "category": "MISTS_DUO",
-   "author": "Kiko",
-   "tags": [
-    "Beginner",
-    "Fame Farm",
-    "PvP",
-    "PvE",
-    "Group"
-   ],
-   "upvotes": 4,
-   "createdAt": "2025-06-24T09:17:29.435832+00:00",
-   "updatedAt": "2025-06-24T09:17:29.343+00:00",
-   "url": "https://albiononlinegrind.com/build/ironroot-staff-duo-pve-pvp",
-   "source": "albiononlinegrind.com",
-   "items": {
-    "weapon": {
-     "id": "T8_MAIN_NATURESTAFF_AVALON",
-     "base": "MAIN_NATURESTAFF_AVALON",
-     "tier": 8,
-     "ench": 0,
-     "skills": [
-      "REJUVENATION",
-      "CLEANSEHEAL",
-      "SOUL_LINK",
-      "PASSIVE_HEALPOWERCHANCE"
-     ]
-    },
-    "offhand": {
-     "id": "T8_OFF_HORN_KEEPER",
-     "base": "OFF_HORN_KEEPER",
-     "tier": 8,
-     "ench": 0,
-     "skills": []
-    },
-    "head": {
-     "id": "T8_HEAD_PLATE_UNDEAD",
-     "base": "HEAD_PLATE_UNDEAD",
-     "tier": 8,
-     "ench": 0,
-     "skills": [
-      "SACRIFICE_HEAL",
-      "PASSIVE_MR_AR"
-     ]
-    },
-    "chest": {
-     "id": "T8_ARMOR_CLOTH_AVALON",
-     "base": "ARMOR_CLOTH_AVALON",
-     "tier": 8,
-     "ench": 0,
-     "skills": [
-      "CASTBUBBLE",
-      "PASSIVE_INCREASED_DAMAGE"
-     ]
-    },
-    "boots": {
-     "id": "T8_SHOES_LEATHER_MORGANA",
-     "base": "SHOES_LEATHER_MORGANA",
-     "tier": 8,
-     "ench": 0,
-     "skills": [
-      "DMG_BLINK",
-      "PASSIVE_ARMOR_BALANCE"
-     ]
-    },
-    "cape": {
-     "id": "T8_CAPEITEM_FW_LYMHURST",
-     "base": "CAPEITEM_FW_LYMHURST",
-     "tier": 8,
-     "ench": 0,
-     "skills": []
-    },
-    "food": {
-     "id": "T7_MEAL_OMELETTE_AVALON",
-     "base": "MEAL_OMELETTE_AVALON",
-     "tier": 7,
-     "ench": 0,
-     "skills": []
-    },
-    "potion": {
-     "id": "T8_POTION_CLEANSE",
-     "base": "POTION_CLEANSE",
-     "tier": 8,
-     "ench": 0,
-     "skills": []
-    }
-   },
-   "alt": {},
-   "alts": {
-    "potion": [
-     {
-      "id": "T7_POTION_STONESKIN",
-      "base": "POTION_STONESKIN",
-      "tier": 7,
-      "ench": 0,
-      "skills": []
-     }
-    ]
-   },
-   "description": "Heal, protect, buff and love your duo :)"
   },
   {
    "id": "2994482f-3455-4d70-b313-1ce413a30ffa",
@@ -33762,6 +33556,102 @@
    "description": ""
   },
   {
+   "id": "22c711a5-7df6-4361-9971-33295f930364",
+   "slug": "blazing-staff-rdps-zvz-build",
+   "title": "Blazing Staff RDPS ZvZ Build",
+   "weaponName": "Blazing Staff",
+   "category": "ZVZ",
+   "author": "XilefX",
+   "tags": [
+    "PvP"
+   ],
+   "upvotes": 3,
+   "createdAt": "2025-03-26T19:23:39.183636+00:00",
+   "updatedAt": "2025-04-07T13:41:28.64+00:00",
+   "url": "https://albiononlinegrind.com/build/blazing-staff-rdps-zvz-build",
+   "source": "albiononlinegrind.com",
+   "items": {
+    "weapon": {
+     "id": "T8_2H_INFERNOSTAFF_MORGANA",
+     "base": "2H_INFERNOSTAFF_MORGANA",
+     "tier": 8,
+     "ench": 0,
+     "skills": [
+      "FIRESTAFFBOLT_AOE",
+      "FIREARTILLERY",
+      "FLAMETORNADO",
+      "PASSIVE_SPELLPOWER_CASTER_CURSEDSTAFF"
+     ]
+    },
+    "offhand": null,
+    "head": {
+     "id": "T8_HEAD_LEATHER_SET3",
+     "base": "HEAD_LEATHER_SET3",
+     "tier": 8,
+     "ench": 0,
+     "skills": [
+      "SUMMONER_CD_REDUCTION",
+      "PASSIVE_CD_REDUCTION"
+     ]
+    },
+    "chest": {
+     "id": "T8_ARMOR_CLOTH_SET2",
+     "base": "ARMOR_CLOTH_SET2",
+     "tier": 8,
+     "ench": 0,
+     "skills": [
+      "LIFESAVIOR",
+      "PASSIVE_INCREASED_DAMAGE"
+     ]
+    },
+    "boots": {
+     "id": "T8_SHOES_CLOTH_ROYAL",
+     "base": "SHOES_CLOTH_ROYAL",
+     "tier": 8,
+     "ench": 0,
+     "skills": [
+      "GLASS_MOVESPEED",
+      "PASSIVE_INCREASED_DAMAGE"
+     ]
+    },
+    "cape": {
+     "id": "T8_CAPEITEM_FW_FORTSTERLING",
+     "base": "CAPEITEM_FW_FORTSTERLING",
+     "tier": 8,
+     "ench": 0,
+     "skills": []
+    },
+    "food": {
+     "id": "T7_MEAL_OMELETTE",
+     "base": "MEAL_OMELETTE",
+     "tier": 7,
+     "ench": 0,
+     "skills": []
+    },
+    "potion": {
+     "id": "T7_POTION_REVIVE",
+     "base": "POTION_REVIVE",
+     "tier": 7,
+     "ench": 0,
+     "skills": []
+    }
+   },
+   "alt": {
+    "head": {
+     "id": "T8_HEAD_PLATE_SET2",
+     "base": "HEAD_PLATE_SET2",
+     "tier": 8,
+     "ench": 0,
+     "skills": [
+      "DISRUPTIONIMMUNITY",
+      "PASSIVE_MR_AR"
+     ]
+    }
+   },
+   "alts": {},
+   "description": ""
+  },
+  {
    "id": "7215c73a-9457-4a86-9340-8a802798c571",
    "slug": "blight-staff-healer-crystal-arena-build",
    "title": "Blight Staff Healer Crystal Arena Build",
@@ -33985,136 +33875,6 @@
     ]
    },
    "description": ""
-  },
-  {
-   "id": "add464e0-e512-4189-8068-27dc90a92162",
-   "slug": "bloodletter-gathering-build",
-   "title": "Bloodletter Gathering Build",
-   "weaponName": "Bloodletter",
-   "category": "GATHERING",
-   "author": "Free2Play",
-   "tags": [
-    "Solo",
-    "S.A.F.E. Portal",
-    "Beginner"
-   ],
-   "upvotes": 3,
-   "createdAt": "2025-12-04T14:08:13.636034+00:00",
-   "updatedAt": "2025-12-04T14:07:56.48+00:00",
-   "url": "https://albiononlinegrind.com/build/bloodletter-gathering-build",
-   "source": "albiononlinegrind.com",
-   "items": {
-    "weapon": {
-     "id": "T8_MAIN_RAPIER_MORGANA",
-     "base": "MAIN_RAPIER_MORGANA",
-     "tier": 8,
-     "ench": 0,
-     "skills": [
-      "QDASH",
-      "GROUNDDASH",
-      "RAPIERSTAB",
-      "PASSIVE_HEALTHCHANCE_AXE"
-     ]
-    },
-    "offhand": {
-     "id": "T8_OFF_HORN_KEEPER",
-     "base": "OFF_HORN_KEEPER",
-     "tier": 8,
-     "ench": 0,
-     "skills": []
-    },
-    "head": {
-     "id": "T8_HEAD_LEATHER_UNDEAD",
-     "base": "HEAD_LEATHER_UNDEAD",
-     "tier": 8,
-     "ench": 0,
-     "skills": [
-      "ARMOR_CD_RESET",
-      "PASSIVE_ARMOR_CD_REDUCTION"
-     ]
-    },
-    "chest": {
-     "id": "T8_ARMOR_LEATHER_SET3",
-     "base": "ARMOR_LEATHER_SET3",
-     "tier": 8,
-     "ench": 0,
-     "skills": [
-      "AMBUSH",
-      "PASSIVE_ARMOR_CD_REDUCTION"
-     ]
-    },
-    "boots": {
-     "id": "T8_SHOES_PLATE_SET1",
-     "base": "SHOES_PLATE_SET1",
-     "tier": 8,
-     "ench": 0,
-     "skills": [
-      "WANDERLUST",
-      "PASSIVE_MR_AR"
-     ]
-    },
-    "cape": {
-     "id": "T8_CAPEITEM_FW_FORTSTERLING",
-     "base": "CAPEITEM_FW_FORTSTERLING",
-     "tier": 8,
-     "ench": 0,
-     "skills": []
-    },
-    "food": {
-     "id": "T7_MEAL_PIE",
-     "base": "MEAL_PIE",
-     "tier": 7,
-     "ench": 0,
-     "skills": []
-    },
-    "potion": {
-     "id": "T8_POTION_CLEANSE",
-     "base": "POTION_CLEANSE",
-     "tier": 8,
-     "ench": 0,
-     "skills": []
-    }
-   },
-   "alt": {
-    "head": {
-     "id": "T8_HEAD_PLATE_SET3",
-     "base": "HEAD_PLATE_SET3",
-     "tier": 8,
-     "ench": 0,
-     "skills": [
-      "EMERGENCY_SHIELD",
-      "PASSIVE_MR_AR"
-     ]
-    },
-    "offhand": {
-     "id": "T8_OFF_TORCH",
-     "base": "OFF_TORCH",
-     "tier": 8,
-     "ench": 0,
-     "skills": []
-    }
-   },
-   "alts": {
-    "food": [
-     {
-      "id": "T7_MEAL_PIE_FISH",
-      "base": "MEAL_PIE_FISH",
-      "tier": 7,
-      "ench": 0,
-      "skills": []
-     }
-    ],
-    "potion": [
-     {
-      "id": "T8_POTION_GATHER",
-      "base": "POTION_GATHER",
-      "tier": 8,
-      "ench": 0,
-      "skills": []
-     }
-    ]
-   },
-   "description": "Mount depends on your economy:\n\n1. Frost Ram\n2. Spectral Direboar\n3. Moose\n4. Saddled Direboar\n5. Saddled Swamp Dragon\n6. Pest Lizard\n7. Saddled Wild Boar\n8. Giant Stag"
   },
   {
    "id": "ceef532a-96e3-4e60-bc12-3d84b1d02c7e",
@@ -37818,138 +37578,6 @@
    "description": ""
   },
   {
-   "id": "9ca42872-36a7-426b-98d2-f72e483a717d",
-   "slug": "hallowfall-heal-ava-gold-chest",
-   "title": "HALLOWFALL HEAL AVA GOLD CHEST",
-   "weaponName": "Hallowfall",
-   "category": "FAME_FARM_GROUP_AVALON",
-   "author": "V4LT3R4",
-   "tags": [
-    "PvE",
-    "Group"
-   ],
-   "upvotes": 3,
-   "createdAt": "2026-12-23T14:32:05.23894+00:00",
-   "updatedAt": "2026-12-23T14:36:04.289629+00:00",
-   "url": "https://albiononlinegrind.com/build/hallowfall-heal-ava-gold-chest",
-   "source": "albiononlinegrind.com",
-   "items": {
-    "weapon": {
-     "id": "T8_MAIN_HOLYSTAFF_AVALON",
-     "base": "MAIN_HOLYSTAFF_AVALON",
-     "tier": 8,
-     "ench": 0,
-     "skills": [
-      "HOLYFLASH",
-      "HEALINGBEAM",
-      "DIVINE_JUMP",
-      "PASSIVE_HOLY_ASCENDED"
-     ]
-    },
-    "offhand": {
-     "id": "T8_OFF_HORN_KEEPER",
-     "base": "OFF_HORN_KEEPER",
-     "tier": 8,
-     "ench": 0,
-     "skills": []
-    },
-    "head": {
-     "id": "T8_HEAD_CLOTH_KEEPER",
-     "base": "HEAD_CLOTH_KEEPER",
-     "tier": 8,
-     "ench": 0,
-     "skills": [
-      "ENERGYFIELD",
-      "PASSIVE_INCREASED_DAMAGE"
-     ]
-    },
-    "chest": {
-     "id": "T8_ARMOR_CLOTH_ROYAL",
-     "base": "ARMOR_CLOTH_ROYAL",
-     "tier": 8,
-     "ench": 0,
-     "skills": [
-      "MAGICCIRCLE",
-      "PASSIVE_ARMOR_INCREASED_DAMAGE"
-     ]
-    },
-    "boots": {
-     "id": "T8_SHOES_LEATHER_ROYAL",
-     "base": "SHOES_LEATHER_ROYAL",
-     "tier": 8,
-     "ench": 0,
-     "skills": [
-      "JUMP",
-      "PASSIVE_CD_REDUCTION"
-     ]
-    },
-    "cape": {
-     "id": "T8_CAPEITEM_FW_LYMHURST",
-     "base": "CAPEITEM_FW_LYMHURST",
-     "tier": 8,
-     "ench": 0,
-     "skills": []
-    },
-    "food": {
-     "id": "T7_MEAL_OMELETTE",
-     "base": "MEAL_OMELETTE",
-     "tier": 7,
-     "ench": 0,
-     "skills": []
-    },
-    "potion": {
-     "id": "T7_POTION_MOB_RESET",
-     "base": "POTION_MOB_RESET",
-     "tier": 7,
-     "ench": 0,
-     "skills": []
-    }
-   },
-   "alt": {
-    "head": {
-     "id": "T8_HEAD_PLATE_UNDEAD",
-     "base": "HEAD_PLATE_UNDEAD",
-     "tier": 8,
-     "ench": 0,
-     "skills": [
-      "SACRIFICE_HEAL",
-      "PASSIVE_MR_AR"
-     ]
-    },
-    "boots": {
-     "id": "T8_SHOES_LEATHER_SET1",
-     "base": "SHOES_LEATHER_SET1",
-     "tier": 8,
-     "ench": 0,
-     "skills": [
-      "CLEANSE_DASH",
-      "PASSIVE_CD_REDUCTION"
-     ]
-    }
-   },
-   "alts": {
-    "food": [
-     {
-      "id": "T7_MEAL_OMELETTE_DRAGONAREA",
-      "base": "MEAL_OMELETTE_DRAGONAREA",
-      "tier": 7,
-      "ench": 0,
-      "skills": []
-     }
-    ],
-    "potion": [
-     {
-      "id": "T7_POTION_STONESKIN",
-      "base": "POTION_STONESKIN",
-      "tier": 7,
-      "ench": 0,
-      "skills": []
-     }
-    ]
-   },
-   "description": ""
-  },
-  {
    "id": "97d81d83-28a5-40d1-ae4f-74cfa963b2f3",
    "slug": "healer-hallowfall-zvz-build",
    "title": "Hallowfall Healer ZvZ Build",
@@ -38171,134 +37799,6 @@
     }
    },
    "alts": {},
-   "description": ""
-  },
-  {
-   "id": "4953e1fa-c213-4cb2-99ab-12422471e2b2",
-   "slug": "heavy-crossbow-valonada",
-   "title": "Heavy Crossbow | Valonada",
-   "weaponName": "Heavy Crossbow",
-   "category": "OPEN_WORLD",
-   "author": "valonada",
-   "tags": [
-    "PvP",
-    "PvE",
-    "S.A.F.E. Portal",
-    "Solo"
-   ],
-   "upvotes": 3,
-   "createdAt": "2026-06-10T14:12:15.767853+00:00",
-   "updatedAt": "2026-06-16T12:24:22.981+00:00",
-   "url": "https://albiononlinegrind.com/build/heavy-crossbow-valonada",
-   "source": "albiononlinegrind.com",
-   "items": {
-    "weapon": {
-     "id": "T8_2H_CROSSBOWLARGE",
-     "base": "2H_CROSSBOWLARGE",
-     "tier": 8,
-     "ench": 0,
-     "skills": [
-      "BOLTSHOT",
-      "CALTROPS",
-      "CROSSBOW_ARMORPIERCER",
-      "PASSIVE_CD_RESET_Q"
-     ]
-    },
-    "offhand": null,
-    "head": {
-     "id": "T8_HEAD_PLATE_SET3",
-     "base": "HEAD_PLATE_SET3",
-     "tier": 8,
-     "ench": 0,
-     "skills": [
-      "EMERGENCY_SHIELD",
-      "PASSIVE_MR_AR"
-     ]
-    },
-    "chest": {
-     "id": "T8_ARMOR_CLOTH_SET3",
-     "base": "ARMOR_CLOTH_SET3",
-     "tier": 8,
-     "ench": 0,
-     "skills": [
-      "FROSTSHIELD",
-      "PASSIVE_ARMOR_INCREASED_DAMAGE"
-     ]
-    },
-    "boots": {
-     "id": "T8_SHOES_PLATE_SET1",
-     "base": "SHOES_PLATE_SET1",
-     "tier": 8,
-     "ench": 0,
-     "skills": [
-      "SPRINTHOT",
-      "PASSIVE_MR_AR"
-     ]
-    },
-    "cape": {
-     "id": "T8_CAPEITEM_SMUGGLER",
-     "base": "CAPEITEM_SMUGGLER",
-     "tier": 8,
-     "ench": 0,
-     "skills": []
-    },
-    "food": {
-     "id": "T8_MEAL_STEW_AVALON",
-     "base": "MEAL_STEW_AVALON",
-     "tier": 8,
-     "ench": 0,
-     "skills": []
-    },
-    "potion": {
-     "id": "T6_POTION_HEAL",
-     "base": "POTION_HEAL",
-     "tier": 6,
-     "ench": 0,
-     "skills": []
-    }
-   },
-   "alt": {
-    "head": {
-     "id": "T8_HEAD_LEATHER_SET2",
-     "base": "HEAD_LEATHER_SET2",
-     "tier": 8,
-     "ench": 0,
-     "skills": [
-      "RETALIATE2",
-      "PASSIVE_ARMOR_BALANCE"
-     ]
-    },
-    "chest": {
-     "id": "T8_ARMOR_CLOTH_SET2",
-     "base": "ARMOR_CLOTH_SET2",
-     "tier": 8,
-     "ench": 0,
-     "skills": [
-      "LIFESAVIOR",
-      "PASSIVE_ARMOR_INCREASED_DAMAGE"
-     ]
-    }
-   },
-   "alts": {
-    "food": [
-     {
-      "id": "T8_MEAL_STEW",
-      "base": "MEAL_STEW",
-      "tier": 8,
-      "ench": 0,
-      "skills": []
-     }
-    ],
-    "potion": [
-     {
-      "id": "T7_POTION_REVIVE",
-      "base": "POTION_REVIVE",
-      "tier": 7,
-      "ench": 0,
-      "skills": []
-     }
-    ]
-   },
    "description": ""
   },
   {
@@ -38687,6 +38187,138 @@
       "id": "T8_POTION_BERSERK",
       "base": "POTION_BERSERK",
       "tier": 8,
+      "ench": 0,
+      "skills": []
+     }
+    ]
+   },
+   "description": ""
+  },
+  {
+   "id": "9ca42872-36a7-426b-98d2-f72e483a717d",
+   "slug": "holy-heal-ava-gold-chest",
+   "title": "HOLY HEAL AVA GOLD CHEST",
+   "weaponName": "Holy Staff",
+   "category": "FAME_FARM_GROUP_AVALON",
+   "author": "V4LT3R4",
+   "tags": [
+    "PvE",
+    "Group"
+   ],
+   "upvotes": 3,
+   "createdAt": "2026-12-23T14:32:05.23894+00:00",
+   "updatedAt": "2026-12-24T05:12:13.517588+00:00",
+   "url": "https://albiononlinegrind.com/build/holy-heal-ava-gold-chest",
+   "source": "albiononlinegrind.com",
+   "items": {
+    "weapon": {
+     "id": "T8_MAIN_HOLYSTAFF",
+     "base": "MAIN_HOLYSTAFF",
+     "tier": 8,
+     "ench": 0,
+     "skills": [
+      "HOLYFLASH",
+      "HEALINGBEAM",
+      "HOLYDESPERATEPRAYER2",
+      "PASSIVE_HOLY_ASCENDED"
+     ]
+    },
+    "offhand": {
+     "id": "T8_OFF_HORN_KEEPER",
+     "base": "OFF_HORN_KEEPER",
+     "tier": 8,
+     "ench": 0,
+     "skills": []
+    },
+    "head": {
+     "id": "T8_HEAD_CLOTH_KEEPER",
+     "base": "HEAD_CLOTH_KEEPER",
+     "tier": 8,
+     "ench": 0,
+     "skills": [
+      "ENERGYFIELD",
+      "PASSIVE_INCREASED_DAMAGE"
+     ]
+    },
+    "chest": {
+     "id": "T8_ARMOR_CLOTH_ROYAL",
+     "base": "ARMOR_CLOTH_ROYAL",
+     "tier": 8,
+     "ench": 0,
+     "skills": [
+      "MAGICCIRCLE",
+      "PASSIVE_ARMOR_INCREASED_DAMAGE"
+     ]
+    },
+    "boots": {
+     "id": "T8_SHOES_LEATHER_ROYAL",
+     "base": "SHOES_LEATHER_ROYAL",
+     "tier": 8,
+     "ench": 0,
+     "skills": [
+      "JUMP",
+      "PASSIVE_CD_REDUCTION"
+     ]
+    },
+    "cape": {
+     "id": "T8_CAPEITEM_FW_LYMHURST",
+     "base": "CAPEITEM_FW_LYMHURST",
+     "tier": 8,
+     "ench": 0,
+     "skills": []
+    },
+    "food": {
+     "id": "T7_MEAL_OMELETTE",
+     "base": "MEAL_OMELETTE",
+     "tier": 7,
+     "ench": 0,
+     "skills": []
+    },
+    "potion": {
+     "id": "T7_POTION_MOB_RESET",
+     "base": "POTION_MOB_RESET",
+     "tier": 7,
+     "ench": 0,
+     "skills": []
+    }
+   },
+   "alt": {
+    "head": {
+     "id": "T8_HEAD_PLATE_UNDEAD",
+     "base": "HEAD_PLATE_UNDEAD",
+     "tier": 8,
+     "ench": 0,
+     "skills": [
+      "SACRIFICE_HEAL",
+      "PASSIVE_MR_AR"
+     ]
+    },
+    "boots": {
+     "id": "T8_SHOES_LEATHER_SET1",
+     "base": "SHOES_LEATHER_SET1",
+     "tier": 8,
+     "ench": 0,
+     "skills": [
+      "CLEANSE_DASH",
+      "PASSIVE_CD_REDUCTION"
+     ]
+    }
+   },
+   "alts": {
+    "food": [
+     {
+      "id": "T7_MEAL_OMELETTE_DRAGONAREA",
+      "base": "MEAL_OMELETTE_DRAGONAREA",
+      "tier": 7,
+      "ench": 0,
+      "skills": []
+     }
+    ],
+    "potion": [
+     {
+      "id": "T7_POTION_STONESKIN",
+      "base": "POTION_STONESKIN",
+      "tier": 7,
       "ench": 0,
       "skills": []
      }
@@ -39107,6 +38739,129 @@
    "description": ""
   },
   {
+   "id": "71c4a5c0-ca5e-4be0-b46f-8c343dcdadf8",
+   "slug": "ironroot-support-ava-gold-chest",
+   "title": "IRONROOT SUPPORT AVA GOLD CHEST",
+   "weaponName": "Ironroot Staff",
+   "category": "FAME_FARM_GROUP_AVALON",
+   "author": "V4LT3R4",
+   "tags": [
+    "PvE",
+    "Group"
+   ],
+   "upvotes": 3,
+   "createdAt": "2026-12-24T05:18:53.294037+00:00",
+   "updatedAt": "2026-12-24T05:18:53.294037+00:00",
+   "url": "https://albiononlinegrind.com/build/ironroot-support-ava-gold-chest",
+   "source": "albiononlinegrind.com",
+   "items": {
+    "weapon": {
+     "id": "T8_MAIN_NATURESTAFF_AVALON",
+     "base": "MAIN_NATURESTAFF_AVALON",
+     "tier": 8,
+     "ench": 0,
+     "skills": [
+      "THORNSAREA",
+      "BRAMBLESEED",
+      "SOUL_LINK",
+      "PASSIVE_ARMOR_CASTER_NATURESTAFF"
+     ]
+    },
+    "offhand": {
+     "id": "T8_OFF_HORN_KEEPER",
+     "base": "OFF_HORN_KEEPER",
+     "tier": 8,
+     "ench": 0,
+     "skills": []
+    },
+    "head": {
+     "id": "T8_HEAD_CLOTH_KEEPER",
+     "base": "HEAD_CLOTH_KEEPER",
+     "tier": 8,
+     "ench": 0,
+     "skills": [
+      "ENERGYFIELD",
+      "PASSIVE_INCREASED_DAMAGE"
+     ]
+    },
+    "chest": {
+     "id": "T8_ARMOR_LEATHER_ROYAL",
+     "base": "ARMOR_LEATHER_ROYAL",
+     "tier": 8,
+     "ench": 0,
+     "skills": [
+      "ROYAL_BANNER",
+      "PASSIVE_ARMOR_BALANCE"
+     ]
+    },
+    "boots": {
+     "id": "T8_SHOES_LEATHER_ROYAL",
+     "base": "SHOES_LEATHER_ROYAL",
+     "tier": 8,
+     "ench": 0,
+     "skills": [
+      "JUMP",
+      "PASSIVE_CD_REDUCTION"
+     ]
+    },
+    "cape": {
+     "id": "T8_CAPEITEM_FW_LYMHURST",
+     "base": "CAPEITEM_FW_LYMHURST",
+     "tier": 8,
+     "ench": 0,
+     "skills": []
+    },
+    "food": {
+     "id": "T7_MEAL_OMELETTE",
+     "base": "MEAL_OMELETTE",
+     "tier": 7,
+     "ench": 0,
+     "skills": []
+    },
+    "potion": {
+     "id": "T7_POTION_MOB_RESET",
+     "base": "POTION_MOB_RESET",
+     "tier": 7,
+     "ench": 0,
+     "skills": []
+    }
+   },
+   "alt": {
+    "head": {
+     "id": "T8_HEAD_LEATHER_SET3",
+     "base": "HEAD_LEATHER_SET3",
+     "tier": 8,
+     "ench": 0,
+     "skills": [
+      "SUMMONER_CD_REDUCTION",
+      "PASSIVE_CD_REDUCTION"
+     ]
+    },
+    "boots": {
+     "id": "T8_SHOES_LEATHER_SET1",
+     "base": "SHOES_LEATHER_SET1",
+     "tier": 8,
+     "ench": 0,
+     "skills": [
+      "CLEANSE_DASH",
+      "PASSIVE_CD_REDUCTION"
+     ]
+    }
+   },
+   "alts": {
+    "potion": [
+     {
+      "id": "T7_POTION_STONESKIN",
+      "base": "POTION_STONESKIN",
+      "tier": 7,
+      "ench": 0,
+      "skills": []
+     }
+    ]
+   },
+   "description": ""
+  },
+  {
    "id": "10f6ef74-8a9c-4913-9741-b0e21c9feaee",
    "slug": "king-maker-solo-mist-pvp",
    "title": "King maker solo mist PvP",
@@ -39191,109 +38946,6 @@
    "alt": {},
    "alts": {},
    "description": "A solo PvP king maker build and let you Majestically SMASH your enemies."
-  },
-  {
-   "id": "9fcb0379-3f56-4a45-853b-839d64c25a02",
-   "slug": "light-crossbow-corrupted-dungeon-build",
-   "title": "Light Crossbow Corrupted Dungeon Build",
-   "weaponName": "Light Crossbow",
-   "category": "CORRUPTED_DUNGEON",
-   "author": "SphinxQualle",
-   "tags": [
-    "PvP",
-    "Off-Meta",
-    "Advanced"
-   ],
-   "upvotes": 3,
-   "createdAt": "2025-02-15T10:01:58.749913+00:00",
-   "updatedAt": "2025-02-15T10:01:59.967+00:00",
-   "url": "https://albiononlinegrind.com/build/light-crossbow-corrupted-dungeon-build",
-   "source": "albiononlinegrind.com",
-   "items": {
-    "weapon": {
-     "id": "T8_MAIN_1HCROSSBOW",
-     "base": "MAIN_1HCROSSBOW",
-     "tier": 8,
-     "ench": 0,
-     "skills": [
-      "AUTOFIRE2",
-      "CALTROPS",
-      "EXPLODING_SHOT",
-      "PASSIVE_ENERGYCHANCE_MACE"
-     ]
-    },
-    "offhand": {
-     "id": "T8_OFF_SPIKEDSHIELD_MORGANA",
-     "base": "OFF_SPIKEDSHIELD_MORGANA",
-     "tier": 8,
-     "ench": 0,
-     "skills": []
-    },
-    "head": {
-     "id": "T8_HEAD_PLATE_AVALON",
-     "base": "HEAD_PLATE_AVALON",
-     "tier": 8,
-     "ench": 0,
-     "skills": [
-      "PURIFYING_SMOKE",
-      "PASSIVE_MR_AR"
-     ]
-    },
-    "chest": {
-     "id": "T8_ARMOR_LEATHER_SET1",
-     "base": "ARMOR_LEATHER_SET1",
-     "tier": 8,
-     "ench": 0,
-     "skills": [
-      "BLOODLUST",
-      "PASSIVE_ARMOR_BALANCE"
-     ]
-    },
-    "boots": {
-     "id": "T8_SHOES_PLATE_SET1",
-     "base": "SHOES_PLATE_SET1",
-     "tier": 8,
-     "ench": 0,
-     "skills": [
-      "SPRINTHOT",
-      "PASSIVE_MR_AR"
-     ]
-    },
-    "cape": {
-     "id": "T8_CAPEITEM_FW_MARTLOCK",
-     "base": "CAPEITEM_FW_MARTLOCK",
-     "tier": 8,
-     "ench": 0,
-     "skills": []
-    },
-    "food": {
-     "id": "T7_MEAL_ROAST",
-     "base": "MEAL_ROAST",
-     "tier": 7,
-     "ench": 0,
-     "skills": []
-    },
-    "potion": {
-     "id": "T6_POTION_HEAL",
-     "base": "POTION_HEAL",
-     "tier": 6,
-     "ench": 0,
-     "skills": []
-    }
-   },
-   "alt": {},
-   "alts": {
-    "food": [
-     {
-      "id": "T8_MEAL_STEW",
-      "base": "MEAL_STEW",
-      "tier": 8,
-      "ench": 0,
-      "skills": []
-     }
-    ]
-   },
-   "description": "Use the q to get all mercenary procs in one go"
   },
   {
    "id": "f17d961c-2098-4d45-b4a4-4ce4126aaea0",
@@ -40133,40 +39785,34 @@
    "description": "To be able to call with this build, you must ensure that your players have a quick reaction time, since it doesn't run defensively. All with Royal Hood and Brecilien Cape.\n\nW = Cleanse or Mimic\n"
   },
   {
-   "id": "4c1bec61-669c-432c-85a5-5ae571b4bc7d",
-   "slug": "off-tank-ava",
-   "title": "OFF TANK AVA",
-   "weaponName": "Incubus Mace",
-   "category": "FAME_FARM_GROUP_AVALON",
-   "author": "SI",
+   "id": "ac57e6a1-0a6c-4a26-9944-9fecda724bac",
+   "slug": "occult-support-faction-zvz",
+   "title": "OCCULT SUPPORT FACTION/ZVZ",
+   "weaponName": "Occult Staff",
+   "category": "ZVZ",
+   "author": "V4LT3R4",
    "tags": [
-    "PvE"
+    "Group"
    ],
    "upvotes": 3,
-   "createdAt": "2025-11-16T11:11:22.70515+00:00",
-   "updatedAt": "2025-11-16T11:11:22.371+00:00",
-   "url": "https://albiononlinegrind.com/build/off-tank-ava",
+   "createdAt": "2026-12-21T12:18:08.740415+00:00",
+   "updatedAt": "2026-12-21T12:18:08.676+00:00",
+   "url": "https://albiononlinegrind.com/build/occult-support-faction-zvz",
    "source": "albiononlinegrind.com",
    "items": {
     "weapon": {
-     "id": "T8_MAIN_MACE_HELL",
-     "base": "MAIN_MACE_HELL",
+     "id": "T8_2H_ARCANESTAFF_HELL",
+     "base": "2H_ARCANESTAFF_HELL",
      "tier": 8,
      "ench": 0,
      "skills": [
-      "SACRED_GROUND",
-      "PBAOE_PULL",
-      "SHRINKINGSMASH",
-      "PASSIVE_ENERGYCHANCE_HOLYSTAFF"
+      "SHIELDFRIENDLY",
+      "CLEANSESPEED2",
+      "ARCANECORRIDOR",
+      "PASSIVE_ENERGYCHANCE_ARCANESTAFF"
      ]
     },
-    "offhand": {
-     "id": "T8_OFF_HORN_KEEPER",
-     "base": "OFF_HORN_KEEPER",
-     "tier": 8,
-     "ench": 0,
-     "skills": []
-    },
+    "offhand": null,
     "head": {
      "id": "T8_HEAD_LEATHER_SET3",
      "base": "HEAD_LEATHER_SET3",
@@ -40174,32 +39820,32 @@
      "ench": 0,
      "skills": [
       "SUMMONER_CD_REDUCTION",
-      "PASSIVE_ARMOR_CD_REDUCTION"
+      "PASSIVE_CD_REDUCTION"
      ]
     },
     "chest": {
-     "id": "T8_ARMOR_PLATE_SET3",
-     "base": "ARMOR_PLATE_SET3",
+     "id": "T8_ARMOR_LEATHER_ROYAL",
+     "base": "ARMOR_LEATHER_ROYAL",
      "tier": 8,
      "ench": 0,
      "skills": [
-      "ENFEEBLEAURA",
-      "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+      "ROYAL_BANNER",
+      "PASSIVE_ARMOR_BALANCE"
      ]
     },
     "boots": {
-     "id": "T8_SHOES_LEATHER_SET2",
-     "base": "SHOES_LEATHER_SET2",
+     "id": "T8_SHOES_LEATHER_ROYAL",
+     "base": "SHOES_LEATHER_ROYAL",
      "tier": 8,
      "ench": 0,
      "skills": [
-      "SPRINT_CD_REDUCTION",
-      "PASSIVE_ARMOR_CD_REDUCTION"
+      "JUMP",
+      "PASSIVE_CD_REDUCTION"
      ]
     },
     "cape": {
-     "id": "T8_CAPEITEM_AVALON",
-     "base": "CAPEITEM_AVALON",
+     "id": "T8_CAPEITEM_SMUGGLER",
+     "base": "CAPEITEM_SMUGGLER",
      "tier": 8,
      "ench": 0,
      "skills": []
@@ -40212,16 +39858,57 @@
      "skills": []
     },
     "potion": {
-     "id": "T7_POTION_SLOWFIELD",
-     "base": "POTION_SLOWFIELD",
+     "id": "T7_POTION_REVIVE",
+     "base": "POTION_REVIVE",
      "tier": 7,
      "ench": 0,
      "skills": []
     }
    },
-   "alt": {},
-   "alts": {},
-   "description": "OFF TANK AVA"
+   "alt": {
+    "head": {
+     "id": "T8_HEAD_LEATHER_UNDEAD",
+     "base": "HEAD_LEATHER_UNDEAD",
+     "tier": 8,
+     "ench": 0,
+     "skills": [
+      "ARMOR_CD_RESET",
+      "PASSIVE_CD_REDUCTION"
+     ]
+    },
+    "chest": {
+     "id": "T8_ARMOR_PLATE_KEEPER",
+     "base": "ARMOR_PLATE_KEEPER",
+     "tier": 8,
+     "ench": 0,
+     "skills": [
+      "FORCESHIELD",
+      "PASSIVE_MR_AR"
+     ]
+    },
+    "boots": {
+     "id": "T8_SHOES_LEATHER_SET1",
+     "base": "SHOES_LEATHER_SET1",
+     "tier": 8,
+     "ench": 0,
+     "skills": [
+      "CLEANSE_DASH",
+      "PASSIVE_CD_REDUCTION"
+     ]
+    }
+   },
+   "alts": {
+    "food": [
+     {
+      "id": "T7_MEAL_OMELETTE",
+      "base": "MEAL_OMELETTE",
+      "tier": 7,
+      "ench": 0,
+      "skills": []
+     }
+    ]
+   },
+   "description": ""
   },
   {
    "id": "59903b88-2a90-45a4-9070-d697df4b3240",
@@ -40997,6 +40684,112 @@
    "description": ""
   },
   {
+   "id": "a5887c5d-c06f-4df6-967a-f64e2dcac2c4",
+   "slug": "riftglaive-oneshot-hellgate-build",
+   "title": "Riftglaive  (Oneshot) Hellgate Build",
+   "weaponName": "Rift Glaive",
+   "category": "HELLGATE_5V5",
+   "author": "Marhexx",
+   "tags": [
+    "PvP"
+   ],
+   "upvotes": 3,
+   "createdAt": "2025-03-22T17:23:56.235374+00:00",
+   "updatedAt": "2025-03-23T07:58:03.809+00:00",
+   "url": "https://albiononlinegrind.com/build/riftglaive-oneshot-hellgate-build",
+   "source": "albiononlinegrind.com",
+   "items": {
+    "weapon": {
+     "id": "T8_2H_GLAIVE_CRYSTAL",
+     "base": "2H_GLAIVE_CRYSTAL",
+     "tier": 8,
+     "ench": 0,
+     "skills": [
+      "SPIRITSPEAR",
+      "GROUNDSPEAR",
+      "SPEAR_AOE_FINISHER",
+      "PASSIVE_AASPEEDCHANCE_SPEAR"
+     ]
+    },
+    "offhand": null,
+    "head": {
+     "id": "T8_HEAD_LEATHER_SET3",
+     "base": "HEAD_LEATHER_SET3",
+     "tier": 8,
+     "ench": 0,
+     "skills": [
+      "SELF_CLEANSE",
+      "PASSIVE_INCREASED_DAMAGE"
+     ]
+    },
+    "chest": {
+     "id": "T8_ARMOR_CLOTH_FEY",
+     "base": "ARMOR_CLOTH_FEY",
+     "tier": 8,
+     "ench": 0,
+     "skills": [
+      "WILD_MAGIC",
+      "PASSIVE_INCREASED_DAMAGE"
+     ]
+    },
+    "boots": {
+     "id": "T8_SHOES_LEATHER_MORGANA",
+     "base": "SHOES_LEATHER_MORGANA",
+     "tier": 8,
+     "ench": 0,
+     "skills": [
+      "DMG_BLINK",
+      "PASSIVE_ARMOR_BALANCE"
+     ]
+    },
+    "cape": {
+     "id": "T8_CAPEITEM_FW_MARTLOCK",
+     "base": "CAPEITEM_FW_MARTLOCK",
+     "tier": 8,
+     "ench": 0,
+     "skills": []
+    },
+    "food": {
+     "id": "T8_MEAL_STEW",
+     "base": "MEAL_STEW",
+     "tier": 8,
+     "ench": 0,
+     "skills": []
+    },
+    "potion": {
+     "id": "T7_POTION_STONESKIN",
+     "base": "POTION_STONESKIN",
+     "tier": 7,
+     "ench": 0,
+     "skills": []
+    }
+   },
+   "alt": {
+    "head": {
+     "id": "T8_HEAD_CLOTH_KEEPER",
+     "base": "HEAD_CLOTH_KEEPER",
+     "tier": 8,
+     "ench": 0,
+     "skills": [
+      "ENERGYFIELD",
+      "PASSIVE_INCREASED_DAMAGE"
+     ]
+    }
+   },
+   "alts": {
+    "potion": [
+     {
+      "id": "T8_POTION_TORNADO",
+      "base": "POTION_TORNADO",
+      "tier": 8,
+      "ench": 0,
+      "skills": []
+     }
+    ]
+   },
+   "description": "This Comp needs 2 Rift Glaives, one uses the swaps"
+  },
+  {
    "id": "7ecddaad-3123-4cda-8848-42328233266b",
    "slug": "rootbound-staff-5v5-hellgate-build",
    "title": "Rootbound Staff (FTB) Hellgate Build",
@@ -41313,6 +41106,147 @@
     ]
    },
    "description": ""
+  },
+  {
+   "id": "c2d2c249-8c9f-4662-8667-57dff61903d0",
+   "slug": "solo-healer-avalon",
+   "title": "Solo Healer Avalon",
+   "weaponName": "Holy Staff",
+   "category": "FAME_FARM_SOLO",
+   "author": "Farmers de Joda",
+   "tags": [
+    "Fame Farm",
+    "PvE",
+    "Solo",
+    "PvP"
+   ],
+   "upvotes": 3,
+   "createdAt": "2025-08-24T22:03:37.725727+00:00",
+   "updatedAt": "2025-08-24T22:06:54.525+00:00",
+   "url": "https://albiononlinegrind.com/build/solo-healer-avalon",
+   "source": "albiononlinegrind.com",
+   "items": {
+    "weapon": {
+     "id": "T8_MAIN_HOLYSTAFF",
+     "base": "MAIN_HOLYSTAFF",
+     "tier": 8,
+     "ench": 0,
+     "skills": [
+      "SMITE_AOE",
+      "PULSINGHEAL",
+      "HOLYDESPERATEPRAYER2",
+      "PASSIVE_ENERGYCHANCE_MACE"
+     ]
+    },
+    "offhand": {
+     "id": "T8_OFF_ORB_MORGANA",
+     "base": "OFF_ORB_MORGANA",
+     "tier": 8,
+     "ench": 0,
+     "skills": []
+    },
+    "head": {
+     "id": "T8_HEAD_PLATE_SET3",
+     "base": "HEAD_PLATE_SET3",
+     "tier": 8,
+     "ench": 0,
+     "skills": [
+      "EMERGENCY_SHIELD",
+      "PASSIVE_KNUCKLE_COMBOBREAKER"
+     ]
+    },
+    "chest": {
+     "id": "T8_ARMOR_CLOTH_HELL",
+     "base": "ARMOR_CLOTH_HELL",
+     "tier": 8,
+     "ench": 0,
+     "skills": [
+      "FEAR_AURA",
+      "PASSIVE_INCREASED_DAMAGE"
+     ]
+    },
+    "boots": {
+     "id": "T8_SHOES_LEATHER_SET1",
+     "base": "SHOES_LEATHER_SET1",
+     "tier": 8,
+     "ench": 0,
+     "skills": [
+      "SPRINT_CD_REDUCTION",
+      "PASSIVE_ARMOR_BALANCE"
+     ]
+    },
+    "cape": {
+     "id": "T8_CAPE",
+     "base": "CAPE",
+     "tier": 8,
+     "ench": 0,
+     "skills": []
+    },
+    "food": {
+     "id": "T7_MEAL_OMELETTE",
+     "base": "MEAL_OMELETTE",
+     "tier": 7,
+     "ench": 0,
+     "skills": []
+    },
+    "potion": {
+     "id": "T8_POTION_CLEANSE",
+     "base": "POTION_CLEANSE",
+     "tier": 8,
+     "ench": 0,
+     "skills": []
+    }
+   },
+   "alt": {
+    "chest": {
+     "id": "T8_ARMOR_CLOTH_SET2",
+     "base": "ARMOR_CLOTH_SET2",
+     "tier": 8,
+     "ench": 0,
+     "skills": [
+      "LIFESAVIOR",
+      "PASSIVE_INCREASED_DAMAGE"
+     ]
+    },
+    "boots": {
+     "id": "T8_SHOES_LEATHER_MORGANA",
+     "base": "SHOES_LEATHER_MORGANA",
+     "tier": 8,
+     "ench": 0,
+     "skills": [
+      "DMG_BLINK",
+      "PASSIVE_ARMOR_BALANCE"
+     ]
+    },
+    "offhand": {
+     "id": "T8_OFF_BOOK",
+     "base": "OFF_BOOK",
+     "tier": 8,
+     "ench": 0,
+     "skills": []
+    }
+   },
+   "alts": {
+    "food": [
+     {
+      "id": "T7_MEAL_ROAST",
+      "base": "MEAL_ROAST",
+      "tier": 7,
+      "ench": 0,
+      "skills": []
+     }
+    ],
+    "potion": [
+     {
+      "id": "T7_POTION_MOB_RESET",
+      "base": "POTION_MOB_RESET",
+      "tier": 7,
+      "ench": 0,
+      "skills": []
+     }
+    ]
+   },
+   "description": "A build to gain fame as a solo player in the roads of Avalon, and level up as a healer alone."
   },
   {
    "id": "b4e346c5-f959-466c-85b3-f72627bf3330",
@@ -42257,97 +42191,6 @@
      ]
     }
    },
-   "alts": {},
-   "description": ""
-  },
-  {
-   "id": "c1334c87-2861-4eba-98b8-4f6351f2894e",
-   "slug": "1h-hammer-small-scale-build",
-   "title": "1H Hammer Small Scale Build",
-   "weaponName": "Hammer",
-   "category": "SMALL_SCALE",
-   "author": "S4msito",
-   "tags": [
-    "Roaming"
-   ],
-   "upvotes": 2,
-   "createdAt": "2025-07-08T01:56:43.903013+00:00",
-   "updatedAt": "2025-07-23T13:49:06.994+00:00",
-   "url": "https://albiononlinegrind.com/build/1h-hammer-small-scale-build",
-   "source": "albiononlinegrind.com",
-   "items": {
-    "weapon": {
-     "id": "T8_MAIN_HAMMER",
-     "base": "MAIN_HAMMER",
-     "tier": 8,
-     "ench": 0,
-     "skills": [
-      "IRONBREAKER",
-      "CHARGESLOWAE",
-      "HAMMERWHIRLWIND2",
-      "PASSIVE_ENERGYCHANCE_MACE"
-     ]
-    },
-    "offhand": {
-     "id": "T8_OFF_JESTERCANE_HELL",
-     "base": "OFF_JESTERCANE_HELL",
-     "tier": 8,
-     "ench": 0,
-     "skills": []
-    },
-    "head": {
-     "id": "T8_HEAD_LEATHER_HELL",
-     "base": "HEAD_LEATHER_HELL",
-     "tier": 8,
-     "ench": 0,
-     "skills": [
-      "SMOKEBOMB",
-      "PASSIVE_CD_REDUCTION"
-     ]
-    },
-    "chest": {
-     "id": "T8_ARMOR_PLATE_KEEPER",
-     "base": "ARMOR_PLATE_KEEPER",
-     "tier": 8,
-     "ench": 0,
-     "skills": [
-      "FORCESHIELD",
-      "PASSIVE_MR_AR"
-     ]
-    },
-    "boots": {
-     "id": "T8_SHOES_PLATE_AVALON",
-     "base": "SHOES_PLATE_AVALON",
-     "tier": 8,
-     "ench": 0,
-     "skills": [
-      "CC_BLOCK",
-      "PASSIVE_MR_AR"
-     ]
-    },
-    "cape": {
-     "id": "T8_CAPEITEM_SMUGGLER",
-     "base": "CAPEITEM_SMUGGLER",
-     "tier": 8,
-     "ench": 0,
-     "skills": []
-    },
-    "food": {
-     "id": "T7_MEAL_OMELETTE",
-     "base": "MEAL_OMELETTE",
-     "tier": 7,
-     "ench": 0,
-     "skills": []
-    },
-    "potion": {
-     "id": "T7_POTION_REVIVE",
-     "base": "POTION_REVIVE",
-     "tier": 7,
-     "ench": 0,
-     "skills": []
-    }
-   },
-   "alt": {},
    "alts": {},
    "description": ""
   },
@@ -52400,7 +52243,7 @@
    ],
    "upvotes": 2,
    "createdAt": "2026-12-22T16:52:19.302051+00:00",
-   "updatedAt": "2026-12-23T22:49:55.430731+00:00",
+   "updatedAt": "2026-12-23T22:52:00.276946+00:00",
    "url": "https://albiononlinegrind.com/build/incubo-bau-dourado-pve",
    "source": "albiononlinegrind.com",
    "items": {
@@ -52481,7 +52324,10 @@
      "base": "HEAD_LEATHER_DRAGON",
      "tier": 8,
      "ench": 0,
-     "skills": []
+     "skills": [
+      "FLARE",
+      "PASSIVE_ARMOR_BALANCE"
+     ]
     },
     "chest": {
      "id": "T8_ARMOR_PLATE_ROYAL",
@@ -53606,116 +53452,6 @@
     ]
    },
    "description": "this is for our guild use so take it with your own risk"
-  },
-  {
-   "id": "927892ca-0661-44a9-bc96-b5e390b988c9",
-   "slug": "mace-hce-build",
-   "title": "Mace HCE Build",
-   "weaponName": "Mace",
-   "category": "HCE",
-   "author": "Forsaked",
-   "tags": [
-    "PvE"
-   ],
-   "upvotes": 2,
-   "createdAt": "2025-01-13T09:21:19.528136+00:00",
-   "updatedAt": "2025-01-13T22:12:43.116+00:00",
-   "url": "https://albiononlinegrind.com/build/mace-hce-build",
-   "source": "albiononlinegrind.com",
-   "items": {
-    "weapon": {
-     "id": "T8_MAIN_MACE",
-     "base": "MAIN_MACE",
-     "tier": 8,
-     "ench": 0,
-     "skills": [
-      "THREATENINGSMASH",
-      "CHARGE_ROOT",
-      "MACELEAP",
-      "PASSIVE_CCDURATION_CHANCE_MACE"
-     ]
-    },
-    "offhand": {
-     "id": "T8_OFF_JESTERCANE_HELL",
-     "base": "OFF_JESTERCANE_HELL",
-     "tier": 8,
-     "ench": 0,
-     "skills": []
-    },
-    "head": {
-     "id": "T8_HEAD_PLATE_SET1",
-     "base": "HEAD_PLATE_SET1",
-     "tier": 8,
-     "ench": 0,
-     "skills": [
-      "BLOCK",
-      "PASSIVE_CCDURATION"
-     ]
-    },
-    "chest": {
-     "id": "T8_ARMOR_PLATE_SET3",
-     "base": "ARMOR_PLATE_SET3",
-     "tier": 8,
-     "ench": 0,
-     "skills": [
-      "ENFEEBLEAURA",
-      "PASSIVE_CCDURATION"
-     ]
-    },
-    "boots": {
-     "id": "T8_SHOES_LEATHER_ROYAL",
-     "base": "SHOES_LEATHER_ROYAL",
-     "tier": 8,
-     "ench": 0,
-     "skills": [
-      "JUMP",
-      "PASSIVE_CD_REDUCTION"
-     ]
-    },
-    "cape": {
-     "id": "T8_CAPEITEM_FW_CAERLEON",
-     "base": "CAPEITEM_FW_CAERLEON",
-     "tier": 8,
-     "ench": 0,
-     "skills": []
-    },
-    "food": {
-     "id": "T7_MEAL_OMELETTE",
-     "base": "MEAL_OMELETTE",
-     "tier": 7,
-     "ench": 0,
-     "skills": []
-    },
-    "potion": {
-     "id": "T8_POTION_COOLDOWN",
-     "base": "POTION_COOLDOWN",
-     "tier": 8,
-     "ench": 0,
-     "skills": []
-    }
-   },
-   "alt": {},
-   "alts": {
-    "food": [
-     {
-      "id": "T8_MEAL_SANDWICH_AVALON",
-      "base": "MEAL_SANDWICH_AVALON",
-      "tier": 8,
-      "ench": 0,
-      "skills": []
-     }
-    ],
-    "potion": [
-     {
-      "id": "T7_POTION_SLOWFIELD",
-      "base": "POTION_SLOWFIELD",
-      "tier": 7,
-      "ench": 0,
-      "skills": []
-     }
-    ]
-   },
-   "description": ""
   },
   {
    "id": "c2f2f7c4-50d5-496e-acf7-59ea399eaf58",
