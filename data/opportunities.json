@@ -1,5 +1,5 @@
 {
-  "lastUpdate": "2026-12-25T22:17:24.411Z",
+  "lastUpdate": "2026-12-26T03:47:49.545Z",
   "generatedBy": "market-api",
   "source": "https://europe.albion-online-data.com/api/v2/stats/prices",
   "opportunities": [
@@ -11,10 +11,10 @@
       "from": "Caerleon",
       "to": "Lymhurst",
       "buyPrice": 200400,
-      "sellPrice": 209102,
-      "profit": 8005,
+      "sellPrice": 209083,
+      "profit": 7988,
       "profitPercent": "4.0",
-      "timestamp": "2026-12-25T22:17:24.411Z",
+      "timestamp": "2026-12-26T03:47:49.545Z",
       "source": "albion-online-data.com",
       "verified": true
     }
