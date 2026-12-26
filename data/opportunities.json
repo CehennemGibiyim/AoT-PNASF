@@ -1,5 +1,5 @@
 {
-  "lastUpdate": "2026-12-26T03:47:49.545Z",
+  "lastUpdate": "2026-12-26T12:05:56.942Z",
   "generatedBy": "market-api",
   "source": "https://europe.albion-online-data.com/api/v2/stats/prices",
   "opportunities": [
@@ -14,7 +14,22 @@
       "sellPrice": 209083,
       "profit": 7988,
       "profitPercent": "4.0",
-      "timestamp": "2026-12-26T03:47:49.545Z",
+      "timestamp": "2026-12-26T12:05:56.942Z",
+      "source": "albion-online-data.com",
+      "verified": true
+    },
+    {
+      "id": "market_T6_CAPE_Thetford_Lymhurst",
+      "type": "flip",
+      "item": "T6_CAPE",
+      "itemName": "T6_CAPE",
+      "from": "Thetford",
+      "to": "Lymhurst",
+      "buyPrice": 11999,
+      "sellPrice": 15065,
+      "profit": 2820,
+      "profitPercent": "23.5",
+      "timestamp": "2026-12-26T12:05:56.942Z",
       "source": "albion-online-data.com",
       "verified": true
     }
