@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-28T06:11:30.531Z",
+ "fetchedAt": "2026-12-28T16:27:07.428Z",
  "source": "albiononlinegrind.com",
  "sourceUrl": "https://albiononlinegrind.com/builds",
  "note": "Veriler herkese açık build sayfalarındaki SSR JSONundan (__NEXT_DATA__) çekilir; eşya/yetenek ID'leri doğrulanmıştır.",
@@ -634,7 +634,7 @@
     "Meta",
     "PVP"
    ],
-   "upvotes": 89,
+   "upvotes": 90,
    "createdAt": "2024-04-04T10:00:00+00:00",
    "updatedAt": "2024-12-12T13:10:24.568417+00:00",
    "url": "https://albiononlinegrind.com/build/arcane-staff-cd-build",
@@ -744,7 +744,7 @@
     "Meta",
     "PVP"
    ],
-   "upvotes": 69,
+   "upvotes": 70,
    "createdAt": "2024-04-04T10:00:00+00:00",
    "updatedAt": "2024-12-12T13:10:24.568417+00:00",
    "url": "https://albiononlinegrind.com/build/deathgivers-mist-build",
@@ -861,7 +861,7 @@
     "Group",
     "PVE"
    ],
-   "upvotes": 67,
+   "upvotes": 68,
    "createdAt": "2024-07-08T10:00:00+00:00",
    "updatedAt": "2024-12-12T13:10:24.568417+00:00",
    "url": "https://albiononlinegrind.com/build/blazing-staff-dps-group-fame-farm-build",
