@@ -52,8 +52,8 @@
   "devDependencies": {
     "@types/node": "^26.6.12",
     "playwright": "^1.66.1",
-    "typescript": "^7.0.2",
-    "vite": "^8.4.4"
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
   },
   "engines": {
     "node": ">=22"
