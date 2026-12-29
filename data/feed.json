@@ -1,8 +1,17 @@
 {
-  "lastUpdate": "2026-12-28T03:52:03.700Z",
+  "lastUpdate": "2026-12-29T14:11:53.752Z",
   "source": "https://steamcommunity.com/games/761890/rss/",
   "status": "ok",
   "items": [
+    {
+      "title": "Last Call for Yuletide Rewards",
+      "type": "official-news",
+      "summary": "Albion Online resmi haber kaynağı (Steam duyuruları)",
+      "date": "2026-12-29T10:00:26.000Z",
+      "url": "https://steamcommunity.com/games/761890/announcements/detail/392539724814747459",
+      "source": "https://steamcommunity.com/games/761890/rss/",
+      "verified": true
+    },
     {
       "title": "33% Off the Titan, Gold, and Learning Points",
       "type": "official-news",
@@ -63,15 +72,6 @@
       "summary": "Albion Online resmi haber kaynağı (Steam duyuruları)",
       "date": "2026-12-15T10:00:42.000Z",
       "url": "https://steamcommunity.com/games/761890/announcements/detail/716798261583677327",
-      "source": "https://steamcommunity.com/games/761890/rss/",
-      "verified": true
-    },
-    {
-      "title": "33% Off the Barbarian, Gold, and Learning Points",
-      "type": "official-news",
-      "summary": "Albion Online resmi haber kaynağı (Steam duyuruları)",
-      "date": "2026-12-11T11:45:34.000Z",
-      "url": "https://steamcommunity.com/games/761890/announcements/detail/692027738464193696",
       "source": "https://steamcommunity.com/games/761890/rss/",
       "verified": true
     }
