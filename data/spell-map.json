@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-29T01:48:21.505Z",
+ "fetchedAt": "2026-12-29T14:55:39.652Z",
  "source": "albiononlinegrind.com",
  "weapons": [
   {
@@ -823,53 +823,6 @@
    ]
   },
   {
-   "id": "2H_FIRE_RINGPAIR_AVALON",
-   "name": "Dawnsong",
-   "builds": 9,
-   "skills": [
-    {
-     "slot": "E",
-     "id": "FIREPHOENIX",
-     "count": 9
-    },
-    {
-     "slot": "Q",
-     "id": "FIRESTAFFBOLT_AOE",
-     "count": 8
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_SPELLPOWER_CASTER_FIRESTAFF",
-     "count": 5
-    },
-    {
-     "slot": "W",
-     "id": "FIREARTILLERY",
-     "count": 4
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_SPELLPOWER_CASTER_CURSEDSTAFF",
-     "count": 4
-    },
-    {
-     "slot": "W",
-     "id": "FIREWALL",
-     "count": 4
-    },
-    {
-     "slot": "Q",
-     "id": "FIRESTAFFBOLT2",
-     "count": 1
-    },
-    {
-     "slot": "W",
-     "id": "SKILLSHOT_FIREBALL",
-     "count": 1
-    }
-   ]
-  },
-  {
    "id": "MAIN_CURSEDSTAFF",
    "name": "Cursed Staff ",
    "builds": 8,
@@ -1073,6 +1026,53 @@
     {
      "slot": "W",
      "id": "SHAPE_W_DAMAGE_AOE",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "2H_FIRE_RINGPAIR_AVALON",
+   "name": "Dawnsong",
+   "builds": 8,
+   "skills": [
+    {
+     "slot": "E",
+     "id": "FIREPHOENIX",
+     "count": 8
+    },
+    {
+     "slot": "Q",
+     "id": "FIRESTAFFBOLT_AOE",
+     "count": 7
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_SPELLPOWER_CASTER_CURSEDSTAFF",
+     "count": 4
+    },
+    {
+     "slot": "W",
+     "id": "FIREWALL",
+     "count": 4
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_SPELLPOWER_CASTER_FIRESTAFF",
+     "count": 4
+    },
+    {
+     "slot": "W",
+     "id": "FIREARTILLERY",
+     "count": 3
+    },
+    {
+     "slot": "Q",
+     "id": "FIRESTAFFBOLT2",
+     "count": 1
+    },
+    {
+     "slot": "W",
+     "id": "SKILLSHOT_FIREBALL",
      "count": 1
     }
    ]
@@ -2496,53 +2496,6 @@
    ]
   },
   {
-   "id": "MAIN_HAMMER",
-   "name": "Hammer",
-   "builds": 5,
-   "skills": [
-    {
-     "slot": "Q",
-     "id": "IRONBREAKER",
-     "count": 5
-    },
-    {
-     "slot": "E",
-     "id": "HAMMERWHIRLWIND2",
-     "count": 5
-    },
-    {
-     "slot": "W",
-     "id": "TAR_RING",
-     "count": 3
-    },
-    {
-     "slot": "W",
-     "id": "CHARGESLOWAE",
-     "count": 2
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_CCDURATION_CHANCE_HAMMER",
-     "count": 2
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_ENERGYCHANCE_HAMMER",
-     "count": 1
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_ENERGYCHANCE_MACE",
-     "count": 1
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_STUNCHANCE_QUARTERSTAFF",
-     "count": 1
-    }
-   ]
-  },
-  {
    "id": "2H_CURSEDSTAFF_MORGANA",
    "name": "Damnation Staff",
    "builds": 5,
@@ -3124,6 +3077,48 @@
     {
      "slot": "W",
      "id": "PULSINGHEAL",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "MAIN_HAMMER",
+   "name": "Hammer",
+   "builds": 4,
+   "skills": [
+    {
+     "slot": "Q",
+     "id": "IRONBREAKER",
+     "count": 4
+    },
+    {
+     "slot": "E",
+     "id": "HAMMERWHIRLWIND2",
+     "count": 4
+    },
+    {
+     "slot": "W",
+     "id": "TAR_RING",
+     "count": 2
+    },
+    {
+     "slot": "W",
+     "id": "CHARGESLOWAE",
+     "count": 2
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_CCDURATION_CHANCE_HAMMER",
+     "count": 2
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_ENERGYCHANCE_HAMMER",
+     "count": 1
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_ENERGYCHANCE_MACE",
      "count": 1
     }
    ]
@@ -4605,38 +4600,6 @@
    ]
   },
   {
-   "id": "2H_CURSEDSTAFF",
-   "name": "Great Cursed Staff",
-   "builds": 2,
-   "skills": [
-    {
-     "slot": "Q",
-     "id": "CURSED_SPLAT",
-     "count": 2
-    },
-    {
-     "slot": "E",
-     "id": "AREAOFDECAY",
-     "count": 2
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_SPELLPOWER_CASTER_CURSEDSTAFF",
-     "count": 2
-    },
-    {
-     "slot": "W",
-     "id": "DARKMATTER",
-     "count": 1
-    },
-    {
-     "slot": "W",
-     "id": "CURSEDBEAM",
-     "count": 1
-    }
-   ]
-  },
-  {
    "id": "2H_HOLYSTAFF",
    "name": "Great Holy Staff",
    "builds": 2,
@@ -4942,6 +4905,33 @@
     {
      "slot": "P",
      "id": "PASSIVE_ENERGYCHANCE_MACE",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "2H_CURSEDSTAFF",
+   "name": "Great Cursed Staff",
+   "builds": 1,
+   "skills": [
+    {
+     "slot": "Q",
+     "id": "CURSED_SPLAT",
+     "count": 1
+    },
+    {
+     "slot": "W",
+     "id": "DARKMATTER",
+     "count": 1
+    },
+    {
+     "slot": "E",
+     "id": "AREAOFDECAY",
+     "count": 1
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_SPELLPOWER_CASTER_CURSEDSTAFF",
      "count": 1
     }
    ]
