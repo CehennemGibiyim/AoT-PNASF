@@ -1,8 +1,17 @@
 {
-  "lastUpdate": "2026-12-30T13:23:01.133Z",
+  "lastUpdate": "2026-12-30T23:04:27.142Z",
   "source": "https://steamcommunity.com/games/761890/rss/",
   "status": "ok",
   "items": [
+    {
+      "title": "Albion Online Named Best Indie MMO of 2026",
+      "type": "official-news",
+      "summary": "Albion Online resmi haber kaynağı (Steam duyuruları)",
+      "date": "2026-12-30T16:00:57.000Z",
+      "url": "https://steamcommunity.com/games/761890/announcements/detail/392539724814748801",
+      "source": "https://steamcommunity.com/games/761890/rss/",
+      "verified": true
+    },
     {
       "title": "10% Off Learning Points",
       "type": "official-news",
@@ -63,15 +72,6 @@
       "summary": "Albion Online resmi haber kaynağı (Steam duyuruları)",
       "date": "2026-12-17T10:00:07.000Z",
       "url": "https://steamcommunity.com/games/761890/announcements/detail/716798261583677529",
-      "source": "https://steamcommunity.com/games/761890/rss/",
-      "verified": true
-    },
-    {
-      "title": "Dev Talk: 2026 in Review",
-      "type": "official-news",
-      "summary": "Albion Online resmi haber kaynağı (Steam duyuruları)",
-      "date": "2026-12-15T12:02:57.000Z",
-      "url": "https://steamcommunity.com/games/761890/announcements/detail/716798261583677462",
       "source": "https://steamcommunity.com/games/761890/rss/",
       "verified": true
     }
