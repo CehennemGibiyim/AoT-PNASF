@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-30T23:32:44.768Z",
+ "fetchedAt": "2026-12-31T06:07:51.553Z",
  "source": "albiononlinegrind.com",
  "weapons": [
   {
@@ -1224,6 +1224,68 @@
    ]
   },
   {
+   "id": "MAIN_CURSEDSTAFF",
+   "name": "Cursed Staff ",
+   "builds": 7,
+   "skills": [
+    {
+     "slot": "E",
+     "id": "DEATHCURSE2",
+     "count": 7
+    },
+    {
+     "slot": "W",
+     "id": "ARMORPIERCER",
+     "count": 5
+    },
+    {
+     "slot": "Q",
+     "id": "CURSEDOT",
+     "count": 4
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_SPELLPOWER_CASTER_CURSEDSTAFF",
+     "count": 3
+    },
+    {
+     "slot": "Q",
+     "id": "CURSED_SPLAT",
+     "count": 2
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_CURSE",
+     "count": 2
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_MOVESPEED_CHANCE_CURSEDSTAFF",
+     "count": 1
+    },
+    {
+     "slot": "Q",
+     "id": "CURSEBLADE",
+     "count": 1
+    },
+    {
+     "slot": "W",
+     "id": "CURSEDHANDS_STACKUP",
+     "count": 1
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_ENERGYCHANCE_HOLYSTAFF",
+     "count": 1
+    },
+    {
+     "slot": "W",
+     "id": "CURSEDBEAM",
+     "count": 1
+    }
+   ]
+  },
+  {
    "id": "2H_SHAPESHIFTER_AVALON",
    "name": "Lightcaller",
    "builds": 7,
@@ -1256,63 +1318,6 @@
     {
      "slot": "W",
      "id": "SHAPE_W_AREA_PULL",
-     "count": 1
-    }
-   ]
-  },
-  {
-   "id": "2H_KNUCKLES_HELL",
-   "name": "Hellfire Hands",
-   "builds": 7,
-   "skills": [
-    {
-     "slot": "E",
-     "id": "BOULDER_TOSS",
-     "count": 7
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_KNUCKLE_COMBOBREAKER",
-     "count": 5
-    },
-    {
-     "slot": "Q",
-     "id": "SHOCKWAVE_PUNCH",
-     "count": 4
-    },
-    {
-     "slot": "W",
-     "id": "TRIPLE_KICK",
-     "count": 4
-    },
-    {
-     "slot": "Q",
-     "id": "DASHKICK",
-     "count": 2
-    },
-    {
-     "slot": "W",
-     "id": "BACKHAND_KNOCKBACK",
-     "count": 2
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_ARMORCHANCE_SWORD",
-     "count": 1
-    },
-    {
-     "slot": "W",
-     "id": "KNUCKLECOMBO",
-     "count": 1
-    },
-    {
-     "slot": "Q",
-     "id": "CREATE_OPENING",
-     "count": 1
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_KNUCKLE_RUSHDOWN",
      "count": 1
     }
    ]
@@ -1365,63 +1370,6 @@
     {
      "slot": "P",
      "id": "PASSIVE_ENERGYCHANCE_HOLYSTAFF",
-     "count": 1
-    }
-   ]
-  },
-  {
-   "id": "MAIN_CURSEDSTAFF",
-   "name": "Cursed Staff ",
-   "builds": 6,
-   "skills": [
-    {
-     "slot": "E",
-     "id": "DEATHCURSE2",
-     "count": 6
-    },
-    {
-     "slot": "W",
-     "id": "ARMORPIERCER",
-     "count": 4
-    },
-    {
-     "slot": "Q",
-     "id": "CURSEDOT",
-     "count": 3
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_SPELLPOWER_CASTER_CURSEDSTAFF",
-     "count": 3
-    },
-    {
-     "slot": "Q",
-     "id": "CURSED_SPLAT",
-     "count": 2
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_CURSE",
-     "count": 2
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_MOVESPEED_CHANCE_CURSEDSTAFF",
-     "count": 1
-    },
-    {
-     "slot": "Q",
-     "id": "CURSEBLADE",
-     "count": 1
-    },
-    {
-     "slot": "W",
-     "id": "CURSEDHANDS_STACKUP",
-     "count": 1
-    },
-    {
-     "slot": "W",
-     "id": "CURSEDBEAM",
      "count": 1
     }
    ]
@@ -1657,6 +1605,58 @@
     {
      "slot": "P",
      "id": "PASSIVE_ARMOR_CASTER_ARCANESTAFF",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "2H_KNUCKLES_HELL",
+   "name": "Hellfire Hands",
+   "builds": 6,
+   "skills": [
+    {
+     "slot": "E",
+     "id": "BOULDER_TOSS",
+     "count": 6
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_KNUCKLE_COMBOBREAKER",
+     "count": 5
+    },
+    {
+     "slot": "Q",
+     "id": "SHOCKWAVE_PUNCH",
+     "count": 4
+    },
+    {
+     "slot": "W",
+     "id": "TRIPLE_KICK",
+     "count": 3
+    },
+    {
+     "slot": "W",
+     "id": "BACKHAND_KNOCKBACK",
+     "count": 2
+    },
+    {
+     "slot": "Q",
+     "id": "DASHKICK",
+     "count": 1
+    },
+    {
+     "slot": "W",
+     "id": "KNUCKLECOMBO",
+     "count": 1
+    },
+    {
+     "slot": "Q",
+     "id": "CREATE_OPENING",
+     "count": 1
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_KNUCKLE_RUSHDOWN",
      "count": 1
     }
    ]
@@ -2130,6 +2130,48 @@
     {
      "slot": "P",
      "id": "PASSIVE_HEALTHCHANCE_MACE",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "2H_ARCANESTAFF",
+   "name": "Great Arcane Staff",
+   "builds": 5,
+   "skills": [
+    {
+     "slot": "Q",
+     "id": "SHIELDFRIENDLY",
+     "count": 5
+    },
+    {
+     "slot": "W",
+     "id": "CLEANSESPEED2",
+     "count": 5
+    },
+    {
+     "slot": "E",
+     "id": "TIME_FREEZE",
+     "count": 5
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_ARMOR_CASTER_NATURESTAFF",
+     "count": 2
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_ENERGYCHANCE_ARCANESTAFF",
+     "count": 1
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_ENERGYCHANCE_HOLYSTAFF",
+     "count": 1
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_SILENCECHANCE",
      "count": 1
     }
    ]
@@ -2706,43 +2748,6 @@
     {
      "slot": "Q",
      "id": "CLEAVE",
-     "count": 1
-    }
-   ]
-  },
-  {
-   "id": "2H_ARCANESTAFF",
-   "name": "Great Arcane Staff",
-   "builds": 4,
-   "skills": [
-    {
-     "slot": "Q",
-     "id": "SHIELDFRIENDLY",
-     "count": 4
-    },
-    {
-     "slot": "W",
-     "id": "CLEANSESPEED2",
-     "count": 4
-    },
-    {
-     "slot": "E",
-     "id": "TIME_FREEZE",
-     "count": 4
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_ARMOR_CASTER_NATURESTAFF",
-     "count": 2
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_ENERGYCHANCE_HOLYSTAFF",
-     "count": 1
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_SILENCECHANCE",
      "count": 1
     }
    ]
@@ -4890,6 +4895,33 @@
    ]
   },
   {
+   "id": "MAIN_NATURESTAFF_CRYSTAL",
+   "name": "Forgebark Staff",
+   "builds": 1,
+   "skills": [
+    {
+     "slot": "Q",
+     "id": "REJUVMUSHROOM_GRENADE",
+     "count": 1
+    },
+    {
+     "slot": "W",
+     "id": "CLEANSEHEAL",
+     "count": 1
+    },
+    {
+     "slot": "E",
+     "id": "DUAL_NATURE",
+     "count": 1
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_HEALPOWERCHANCE",
+     "count": 1
+    }
+   ]
+  },
+  {
    "id": "2H_COMBATSTAFF_MORGANA",
    "name": "Black Monk Stave",
    "builds": 1,
@@ -4939,33 +4971,6 @@
     {
      "slot": "P",
      "id": "PASSIVE_HOLY_ASCENDED",
-     "count": 1
-    }
-   ]
-  },
-  {
-   "id": "MAIN_NATURESTAFF_CRYSTAL",
-   "name": "Forgebark Staff",
-   "builds": 1,
-   "skills": [
-    {
-     "slot": "Q",
-     "id": "REJUVMUSHROOM_GRENADE",
-     "count": 1
-    },
-    {
-     "slot": "W",
-     "id": "CLEANSEHEAL",
-     "count": 1
-    },
-    {
-     "slot": "E",
-     "id": "DUAL_NATURE",
-     "count": 1
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_HEALPOWERCHANCE",
      "count": 1
     }
    ]
