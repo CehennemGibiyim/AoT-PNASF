@@ -1,8 +1,26 @@
 {
-  "lastUpdate": "2026-12-30T23:04:27.142Z",
+  "lastUpdate": "2027-01-01T04:36:00.384Z",
   "source": "https://steamcommunity.com/games/761890/rss/",
   "status": "ok",
   "items": [
+    {
+      "title": "Refer a Friend and Earn the Lynx's Favor",
+      "type": "official-news",
+      "summary": "Albion Online resmi haber kaynağı (Steam duyuruları)",
+      "date": "2027-01-01T00:01:34.000Z",
+      "url": "https://steamcommunity.com/games/761890/announcements/detail/392539724814747462",
+      "source": "https://steamcommunity.com/games/761890/rss/",
+      "verified": true
+    },
+    {
+      "title": "Warm Up for the Frost Challenge",
+      "type": "official-news",
+      "summary": "Albion Online resmi haber kaynağı (Steam duyuruları)",
+      "date": "2027-01-01T00:00:34.000Z",
+      "url": "https://steamcommunity.com/games/761890/announcements/detail/392539724814747464",
+      "source": "https://steamcommunity.com/games/761890/rss/",
+      "verified": true
+    },
     {
       "title": "Albion Online Named Best Indie MMO of 2026",
       "type": "official-news",
@@ -54,24 +72,6 @@
       "summary": "Albion Online resmi haber kaynağı (Steam duyuruları)",
       "date": "2026-12-17T10:36:10.000Z",
       "url": "https://steamcommunity.com/games/761890/announcements/detail/704413905342955998",
-      "source": "https://steamcommunity.com/games/761890/rss/",
-      "verified": true
-    },
-    {
-      "title": "33% Off the Frost Knight, Gold, and Learning Points",
-      "type": "official-news",
-      "summary": "Albion Online resmi haber kaynağı (Steam duyuruları)",
-      "date": "2026-12-18T10:12:06.000Z",
-      "url": "https://steamcommunity.com/games/761890/announcements/detail/704413905342956004",
-      "source": "https://steamcommunity.com/games/761890/rss/",
-      "verified": true
-    },
-    {
-      "title": "Uncle Frost Returns to Crash the Festivities",
-      "type": "official-news",
-      "summary": "Albion Online resmi haber kaynağı (Steam duyuruları)",
-      "date": "2026-12-17T10:00:07.000Z",
-      "url": "https://steamcommunity.com/games/761890/announcements/detail/716798261583677529",
       "source": "https://steamcommunity.com/games/761890/rss/",
       "verified": true
     }
