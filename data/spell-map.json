@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2027-01-01T06:42:28.039Z",
+ "fetchedAt": "2027-01-01T19:46:17.515Z",
  "source": "albiononlinegrind.com",
  "weapons": [
   {
@@ -67,12 +67,12 @@
   {
    "id": "MAIN_HOLYSTAFF_AVALON",
    "name": "Hallowfall",
-   "builds": 18,
+   "builds": 17,
    "skills": [
     {
      "slot": "E",
      "id": "DIVINE_JUMP",
-     "count": 17
+     "count": 16
     },
     {
      "slot": "Q",
@@ -82,12 +82,12 @@
     {
      "slot": "P",
      "id": "PASSIVE_HEALPOWERCHANCE",
-     "count": 12
+     "count": 11
     },
     {
      "slot": "W",
      "id": "HEALINGBEAM",
-     "count": 11
+     "count": 10
     },
     {
      "slot": "W",
@@ -102,7 +102,7 @@
     {
      "slot": "Q",
      "id": "GENEROUSHEAL",
-     "count": 4
+     "count": 3
     },
     {
      "slot": "Q",
@@ -129,27 +129,27 @@
   {
    "id": "2H_ICECRYSTAL_UNDEAD",
    "name": "Permafrost Prism",
-   "builds": 15,
+   "builds": 16,
    "skills": [
     {
      "slot": "Q",
      "id": "ICESHARD",
-     "count": 15
+     "count": 16
     },
     {
      "slot": "E",
      "id": "FROST_ULTIMATE",
-     "count": 15
+     "count": 16
     },
     {
      "slot": "P",
      "id": "PASSIVE_CASTINGSPEED_CHANCE_FROSTSTAFF",
-     "count": 11
+     "count": 12
     },
     {
      "slot": "W",
      "id": "FROSTNOVA",
-     "count": 6
+     "count": 7
     },
     {
      "slot": "W",
@@ -184,68 +184,6 @@
     {
      "slot": "P",
      "id": "PASSIVE_SPELLPOWER_CASTER_CURSEDSTAFF",
-     "count": 1
-    }
-   ]
-  },
-  {
-   "id": "2H_LONGBOW",
-   "name": "Longbow",
-   "builds": 14,
-   "skills": [
-    {
-     "slot": "E",
-     "id": "ARROWRAIN",
-     "count": 13
-    },
-    {
-     "slot": "Q",
-     "id": "DEADLYSHOT",
-     "count": 10
-    },
-    {
-     "slot": "W",
-     "id": "GROUNDARROW",
-     "count": 8
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_ARMOR_PIERCE_STACK",
-     "count": 8
-    },
-    {
-     "slot": "W",
-     "id": "BURNINGARROWS",
-     "count": 6
-    },
-    {
-     "slot": "Q",
-     "id": "MULTISHOT2",
-     "count": 4
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_ENERGYCHANCE_BOW",
-     "count": 2
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_SLOWPOISON",
-     "count": 2
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_INCREASED_DAMAGE",
-     "count": 1
-    },
-    {
-     "slot": "E",
-     "id": "CROSSBOW_CONE_ULTIMATE",
-     "count": 1
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_ENERGYCHANCE_MACE",
      "count": 1
     }
    ]
@@ -298,6 +236,68 @@
    ]
   },
   {
+   "id": "2H_LONGBOW",
+   "name": "Longbow",
+   "builds": 13,
+   "skills": [
+    {
+     "slot": "E",
+     "id": "ARROWRAIN",
+     "count": 12
+    },
+    {
+     "slot": "Q",
+     "id": "DEADLYSHOT",
+     "count": 9
+    },
+    {
+     "slot": "W",
+     "id": "GROUNDARROW",
+     "count": 8
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_ARMOR_PIERCE_STACK",
+     "count": 8
+    },
+    {
+     "slot": "W",
+     "id": "BURNINGARROWS",
+     "count": 5
+    },
+    {
+     "slot": "Q",
+     "id": "MULTISHOT2",
+     "count": 4
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_ENERGYCHANCE_BOW",
+     "count": 2
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_INCREASED_DAMAGE",
+     "count": 1
+    },
+    {
+     "slot": "E",
+     "id": "CROSSBOW_CONE_ULTIMATE",
+     "count": 1
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_ENERGYCHANCE_MACE",
+     "count": 1
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_SLOWPOISON",
+     "count": 1
+    }
+   ]
+  },
+  {
    "id": "MAIN_CURSEDSTAFF_AVALON",
    "name": "Shadowcaller",
    "builds": 12,
@@ -345,6 +345,58 @@
     {
      "slot": "P",
      "id": "PASSIVE_SPELLPOWER_CASTER_FROSTSTAFF",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "MAIN_AXE",
+   "name": "Battleaxe",
+   "builds": 11,
+   "skills": [
+    {
+     "slot": "E",
+     "id": "AXETHROW",
+     "count": 11
+    },
+    {
+     "slot": "Q",
+     "id": "RENDINGCOMBO",
+     "count": 10
+    },
+    {
+     "slot": "W",
+     "id": "AXEBOOST",
+     "count": 9
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_BLEEDCHANCE",
+     "count": 7
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_HEALTHCHANCE_MACE",
+     "count": 2
+    },
+    {
+     "slot": "W",
+     "id": "AXESMASH",
+     "count": 2
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_INCREASED_DAMAGE",
+     "count": 1
+    },
+    {
+     "slot": "Q",
+     "id": "RENDINGSPIN",
+     "count": 1
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_HEALTHCHANCE_AXE",
      "count": 1
     }
    ]
@@ -583,48 +635,6 @@
    ]
   },
   {
-   "id": "MAIN_AXE",
-   "name": "Battleaxe",
-   "builds": 10,
-   "skills": [
-    {
-     "slot": "Q",
-     "id": "RENDINGCOMBO",
-     "count": 10
-    },
-    {
-     "slot": "E",
-     "id": "AXETHROW",
-     "count": 10
-    },
-    {
-     "slot": "W",
-     "id": "AXEBOOST",
-     "count": 8
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_BLEEDCHANCE",
-     "count": 7
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_HEALTHCHANCE_MACE",
-     "count": 2
-    },
-    {
-     "slot": "W",
-     "id": "AXESMASH",
-     "count": 2
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_INCREASED_DAMAGE",
-     "count": 1
-    }
-   ]
-  },
-  {
    "id": "MAIN_1HCROSSBOW",
    "name": "Light Crossbow",
    "builds": 10,
@@ -716,16 +726,16 @@
   {
    "id": "2H_NATURESTAFF_HELL",
    "name": "Blight Staff",
-   "builds": 10,
+   "builds": 9,
    "skills": [
-    {
-     "slot": "P",
-     "id": "PASSIVE_HEALPOWERCHANCE",
-     "count": 10
-    },
     {
      "slot": "E",
      "id": "ROTTENVINES",
+     "count": 9
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_HEALPOWERCHANCE",
      "count": 9
     },
     {
@@ -736,7 +746,7 @@
     {
      "slot": "Q",
      "id": "REJUVMUSHROOM_GRENADE",
-     "count": 5
+     "count": 4
     },
     {
      "slot": "W",
@@ -751,69 +761,7 @@
     {
      "slot": "W",
      "id": "CLEANSEHEAL",
-     "count": 3
-    },
-    {
-     "slot": "E",
-     "id": "CIRCLEOFLIFE",
-     "count": 1
-    }
-   ]
-  },
-  {
-   "id": "2H_CLEAVER_HELL",
-   "name": "Carving Sword",
-   "builds": 9,
-   "skills": [
-    {
-     "slot": "E",
-     "id": "CLAYMORESLASH",
-     "count": 9
-    },
-    {
-     "slot": "Q",
-     "id": "HEROICSTRIKE2",
-     "count": 6
-    },
-    {
-     "slot": "W",
-     "id": "SPLITTINGSLASH",
-     "count": 5
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_BLEEDCHANCE",
-     "count": 5
-    },
-    {
-     "slot": "Q",
-     "id": "CLEAVE",
-     "count": 3
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_HEROICSTACK",
      "count": 2
-    },
-    {
-     "slot": "W",
-     "id": "SWORD_SPIN",
-     "count": 2
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_ARMORCHANCE_SWORD",
-     "count": 2
-    },
-    {
-     "slot": "W",
-     "id": "PARRY",
-     "count": 1
-    },
-    {
-     "slot": "W",
-     "id": "DEFENSERUN",
-     "count": 1
     }
    ]
   },
@@ -865,48 +813,182 @@
    ]
   },
   {
-   "id": "MAIN_RAPIER_MORGANA",
-   "name": "Bloodletter",
+   "id": "2H_DUALSWORD",
+   "name": "Dual Swords",
    "builds": 8,
    "skills": [
     {
-     "slot": "Q",
-     "id": "QDASH",
-     "count": 8
-    },
-    {
      "slot": "E",
-     "id": "RAPIERSTAB",
+     "id": "SPINATTACK",
      "count": 8
     },
     {
-     "slot": "P",
-     "id": "PASSIVE_BLEEDCHANCE",
+     "slot": "Q",
+     "id": "HEROICSTRIKE2",
      "count": 7
     },
     {
      "slot": "W",
-     "id": "GROUNDDASH",
-     "count": 4
+     "id": "SWORD_SPIN",
+     "count": 6
     },
     {
-     "slot": "W",
-     "id": "THROWINGBLADES",
+     "slot": "P",
+     "id": "PASSIVE_BLEEDCHANCE",
+     "count": 5
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_HEROICSTACK",
      "count": 2
     },
     {
      "slot": "W",
-     "id": "SKILLSHOT_TELEPORT",
+     "id": "SPLITTINGSLASH",
+     "count": 1
+    },
+    {
+     "slot": "Q",
+     "id": "CLEAVE",
      "count": 1
     },
     {
      "slot": "W",
-     "id": "CHAINDASH",
+     "id": "DEFENSERUN",
      "count": 1
     },
     {
      "slot": "P",
-     "id": "PASSIVE_INCREASED_DAMAGE",
+     "id": "PASSIVE_ARMORCHANCE_AXE",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "MAIN_CURSEDSTAFF",
+   "name": "Cursed Staff ",
+   "builds": 8,
+   "skills": [
+    {
+     "slot": "E",
+     "id": "DEATHCURSE2",
+     "count": 8
+    },
+    {
+     "slot": "Q",
+     "id": "CURSEDOT",
+     "count": 5
+    },
+    {
+     "slot": "W",
+     "id": "ARMORPIERCER",
+     "count": 5
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_SPELLPOWER_CASTER_CURSEDSTAFF",
+     "count": 3
+    },
+    {
+     "slot": "Q",
+     "id": "CURSED_SPLAT",
+     "count": 2
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_CURSE",
+     "count": 2
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_MOVESPEED_CHANCE_CURSEDSTAFF",
+     "count": 1
+    },
+    {
+     "slot": "Q",
+     "id": "CURSEBLADE",
+     "count": 1
+    },
+    {
+     "slot": "W",
+     "id": "CURSEDHANDS_STACKUP",
+     "count": 1
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_ENERGYCHANCE_HOLYSTAFF",
+     "count": 1
+    },
+    {
+     "slot": "W",
+     "id": "CURSEDBEAM",
+     "count": 1
+    },
+    {
+     "slot": "W",
+     "id": "CURSENOVA",
+     "count": 1
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_MOVESPEED_CHANCE_NATURESTAFF",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "2H_CLEAVER_HELL",
+   "name": "Carving Sword",
+   "builds": 8,
+   "skills": [
+    {
+     "slot": "E",
+     "id": "CLAYMORESLASH",
+     "count": 8
+    },
+    {
+     "slot": "Q",
+     "id": "HEROICSTRIKE2",
+     "count": 5
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_BLEEDCHANCE",
+     "count": 5
+    },
+    {
+     "slot": "W",
+     "id": "SPLITTINGSLASH",
+     "count": 4
+    },
+    {
+     "slot": "Q",
+     "id": "CLEAVE",
+     "count": 3
+    },
+    {
+     "slot": "W",
+     "id": "SWORD_SPIN",
+     "count": 2
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_ARMORCHANCE_SWORD",
+     "count": 2
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_HEROICSTACK",
+     "count": 1
+    },
+    {
+     "slot": "W",
+     "id": "PARRY",
+     "count": 1
+    },
+    {
+     "slot": "W",
+     "id": "DEFENSERUN",
      "count": 1
     }
    ]
@@ -974,43 +1056,58 @@
    ]
   },
   {
-   "id": "2H_DUALSWORD",
-   "name": "Dual Swords",
-   "builds": 7,
+   "id": "MAIN_MACE",
+   "name": "Mace",
+   "builds": 8,
    "skills": [
     {
      "slot": "E",
-     "id": "SPINATTACK",
-     "count": 7
+     "id": "MACELEAP",
+     "count": 8
     },
     {
      "slot": "Q",
-     "id": "HEROICSTRIKE2",
-     "count": 6
-    },
-    {
-     "slot": "W",
-     "id": "SWORD_SPIN",
-     "count": 6
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_BLEEDCHANCE",
+     "id": "SACRED_GROUND",
      "count": 5
     },
     {
-     "slot": "P",
-     "id": "PASSIVE_HEROICSTACK",
-     "count": 2
+     "slot": "W",
+     "id": "PBAOE_PULL",
+     "count": 3
     },
     {
      "slot": "W",
-     "id": "SPLITTINGSLASH",
-     "count": 1
+     "id": "CHARGE_ROOT",
+     "count": 3
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_ENERGYCHANCE_MACE",
+     "count": 3
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_STUNCHANCE",
+     "count": 3
     },
     {
      "slot": "Q",
-     "id": "CLEAVE",
+     "id": "THREATENINGSMASH",
+     "count": 3
+    },
+    {
+     "slot": "W",
+     "id": "GROUNDSHAKER",
+     "count": 2
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_ENERGYCHANCE_HOLYSTAFF",
+     "count": 1
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_STUNCHANCE_QUARTERSTAFF",
      "count": 1
     }
    ]
@@ -1182,39 +1279,44 @@
    ]
   },
   {
-   "id": "2H_KNUCKLES_AVALON",
-   "name": "Fists of Avalon",
+   "id": "MAIN_RAPIER_MORGANA",
+   "name": "Bloodletter",
    "builds": 7,
    "skills": [
     {
+     "slot": "Q",
+     "id": "QDASH",
+     "count": 7
+    },
+    {
      "slot": "E",
-     "id": "TRIPLECOMBO_DIVEKICK",
+     "id": "RAPIERSTAB",
      "count": 7
     },
     {
      "slot": "P",
-     "id": "PASSIVE_KNUCKLE_COMBOBREAKER",
+     "id": "PASSIVE_BLEEDCHANCE",
      "count": 6
     },
     {
      "slot": "W",
-     "id": "KNUCKLECOMBO",
-     "count": 5
-    },
-    {
-     "slot": "Q",
-     "id": "DASHKICK",
-     "count": 4
-    },
-    {
-     "slot": "Q",
-     "id": "SHOCKWAVE_PUNCH",
+     "id": "GROUNDDASH",
      "count": 3
     },
     {
      "slot": "W",
-     "id": "BACKHAND_KNOCKBACK",
+     "id": "THROWINGBLADES",
      "count": 2
+    },
+    {
+     "slot": "W",
+     "id": "SKILLSHOT_TELEPORT",
+     "count": 1
+    },
+    {
+     "slot": "W",
+     "id": "CHAINDASH",
+     "count": 1
     },
     {
      "slot": "P",
@@ -1224,63 +1326,43 @@
    ]
   },
   {
-   "id": "MAIN_CURSEDSTAFF",
-   "name": "Cursed Staff ",
+   "id": "2H_SHAPESHIFTER_KEEPER",
+   "name": "Earthrune Staff",
    "builds": 7,
    "skills": [
     {
-     "slot": "E",
-     "id": "DEATHCURSE2",
+     "slot": "W",
+     "id": "SHAPE_W_AREA_PULL",
      "count": 7
     },
     {
-     "slot": "W",
-     "id": "ARMORPIERCER",
-     "count": 5
+     "slot": "E",
+     "id": "SHAPESHIFT_ROCK_ELEMENTAL",
+     "count": 7
     },
     {
      "slot": "Q",
-     "id": "CURSEDOT",
+     "id": "SHAPE_Q_CONE_MELEE",
+     "count": 5
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_SHAPESHIFT_W_CAST_SPEED_BUFF",
      "count": 4
     },
     {
      "slot": "P",
-     "id": "PASSIVE_SPELLPOWER_CASTER_CURSEDSTAFF",
+     "id": "PASSIVE_SHAPESHIFT_ATTACK_BUFF",
      "count": 3
     },
     {
      "slot": "Q",
-     "id": "CURSED_SPLAT",
-     "count": 2
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_CURSE",
-     "count": 2
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_MOVESPEED_CHANCE_CURSEDSTAFF",
+     "id": "SHAPE_Q_SKILLSHOT",
      "count": 1
     },
     {
      "slot": "Q",
-     "id": "CURSEBLADE",
-     "count": 1
-    },
-    {
-     "slot": "W",
-     "id": "CURSEDHANDS_STACKUP",
-     "count": 1
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_ENERGYCHANCE_HOLYSTAFF",
-     "count": 1
-    },
-    {
-     "slot": "W",
-     "id": "CURSEDBEAM",
+     "id": "SHAPE_Q_DAMAGE_AND_SHIELD",
      "count": 1
     }
    ]
@@ -1323,95 +1405,167 @@
    ]
   },
   {
-   "id": "MAIN_MACE",
-   "name": "Mace",
+   "id": "2H_ARCANESTAFF_CRYSTAL",
+   "name": "Astral Staff",
    "builds": 7,
    "skills": [
     {
      "slot": "E",
-     "id": "MACELEAP",
+     "id": "STARFALL_DOT",
      "count": 7
     },
     {
      "slot": "Q",
-     "id": "SACRED_GROUND",
+     "id": "ARCANE_CHAIN_MISSILE",
      "count": 5
     },
     {
      "slot": "W",
-     "id": "PBAOE_PULL",
-     "count": 3
+     "id": "ENIGMA_BLADE",
+     "count": 5
     },
     {
      "slot": "P",
-     "id": "PASSIVE_ENERGYCHANCE_MACE",
-     "count": 3
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_STUNCHANCE",
-     "count": 3
-    },
-    {
-     "slot": "W",
-     "id": "CHARGE_ROOT",
-     "count": 2
-    },
-    {
-     "slot": "W",
-     "id": "GROUNDSHAKER",
-     "count": 2
+     "id": "PASSIVE_ATTACKBUFF_ARCANESTAFF",
+     "count": 5
     },
     {
      "slot": "Q",
-     "id": "THREATENINGSMASH",
+     "id": "SHIELDFRIENDLY",
+     "count": 2
+    },
+    {
+     "slot": "W",
+     "id": "CLEANSESPEED2",
      "count": 2
     },
     {
      "slot": "P",
-     "id": "PASSIVE_ENERGYCHANCE_HOLYSTAFF",
+     "id": "PASSIVE_ARMOR_CASTER_NATURESTAFF",
+     "count": 1
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_ARMOR_CASTER_ARCANESTAFF",
      "count": 1
     }
    ]
   },
   {
-   "id": "2H_SHAPESHIFTER_KEEPER",
-   "name": "Earthrune Staff",
+   "id": "MAIN_NATURESTAFF",
+   "name": "Nature Staff",
    "builds": 6,
    "skills": [
     {
-     "slot": "W",
-     "id": "SHAPE_W_AREA_PULL",
-     "count": 6
-    },
-    {
      "slot": "E",
-     "id": "SHAPESHIFT_ROCK_ELEMENTAL",
+     "id": "CIRCLEOFLIFE",
      "count": 6
     },
     {
      "slot": "Q",
-     "id": "SHAPE_Q_CONE_MELEE",
-     "count": 4
+     "id": "THORNSAREA",
+     "count": 3
     },
     {
-     "slot": "P",
-     "id": "PASSIVE_SHAPESHIFT_W_CAST_SPEED_BUFF",
-     "count": 4
+     "slot": "W",
+     "id": "BRAMBLESEED",
+     "count": 3
     },
     {
-     "slot": "P",
-     "id": "PASSIVE_SHAPESHIFT_ATTACK_BUFF",
+     "slot": "Q",
+     "id": "REJUVMUSHROOM_GRENADE",
      "count": 2
     },
     {
-     "slot": "Q",
-     "id": "SHAPE_Q_SKILLSHOT",
+     "slot": "P",
+     "id": "PASSIVE_HEALPOWERCHANCE",
+     "count": 2
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_ENERGYCHANCE_NATURESTAFF",
+     "count": 1
+    },
+    {
+     "slot": "W",
+     "id": "CLEANSEHEAL",
+     "count": 1
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_ARMOR_CASTER_NATURESTAFF",
      "count": 1
     },
     {
      "slot": "Q",
-     "id": "SHAPE_Q_DAMAGE_AND_SHIELD",
+     "id": "REJUVENATION",
+     "count": 1
+    },
+    {
+     "slot": "W",
+     "id": "REJUVENATING_BREEZE",
+     "count": 1
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_ENERGYCHANCE_HOLYSTAFF",
+     "count": 1
+    },
+    {
+     "slot": "W",
+     "id": "NATURERESILIENCE",
+     "count": 1
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_ENERGYCHANCE_MACE",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "2H_KNUCKLES_AVALON",
+   "name": "Fists of Avalon",
+   "builds": 6,
+   "skills": [
+    {
+     "slot": "E",
+     "id": "TRIPLECOMBO_DIVEKICK",
+     "count": 6
+    },
+    {
+     "slot": "Q",
+     "id": "DASHKICK",
+     "count": 5
+    },
+    {
+     "slot": "W",
+     "id": "KNUCKLECOMBO",
+     "count": 5
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_KNUCKLE_COMBOBREAKER",
+     "count": 4
+    },
+    {
+     "slot": "W",
+     "id": "BACKHAND_KNOCKBACK",
+     "count": 1
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_KNUCKLE_RAGE",
+     "count": 1
+    },
+    {
+     "slot": "Q",
+     "id": "SHOCKWAVE_PUNCH",
+     "count": 1
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_INCREASED_DAMAGE",
      "count": 1
     }
    ]
@@ -1563,53 +1717,6 @@
    ]
   },
   {
-   "id": "2H_ARCANESTAFF_CRYSTAL",
-   "name": "Astral Staff",
-   "builds": 6,
-   "skills": [
-    {
-     "slot": "E",
-     "id": "STARFALL_DOT",
-     "count": 6
-    },
-    {
-     "slot": "Q",
-     "id": "ARCANE_CHAIN_MISSILE",
-     "count": 4
-    },
-    {
-     "slot": "W",
-     "id": "ENIGMA_BLADE",
-     "count": 4
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_ATTACKBUFF_ARCANESTAFF",
-     "count": 4
-    },
-    {
-     "slot": "Q",
-     "id": "SHIELDFRIENDLY",
-     "count": 2
-    },
-    {
-     "slot": "W",
-     "id": "CLEANSESPEED2",
-     "count": 2
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_ARMOR_CASTER_NATURESTAFF",
-     "count": 1
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_ARMOR_CASTER_ARCANESTAFF",
-     "count": 1
-    }
-   ]
-  },
-  {
    "id": "2H_KNUCKLES_HELL",
    "name": "Hellfire Hands",
    "builds": 6,
@@ -1709,48 +1816,48 @@
    ]
   },
   {
-   "id": "2H_AXE",
-   "name": "Greataxe",
+   "id": "2H_POLEHAMMER",
+   "name": "Polehammer ",
    "builds": 6,
    "skills": [
     {
      "slot": "E",
-     "id": "AXEWHIRLWIND2",
+     "id": "GROUNDBREAKER2",
      "count": 6
     },
     {
+     "slot": "P",
+     "id": "PASSIVE_ENERGYCHANCE_HAMMER",
+     "count": 5
+    },
+    {
+     "slot": "Q",
+     "id": "IRONBREAKER",
+     "count": 4
+    },
+    {
      "slot": "W",
-     "id": "BLADE_AURA",
-     "count": 4
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_BLEEDCHANCE",
-     "count": 4
-    },
-    {
-     "slot": "Q",
-     "id": "RENDINGCOMBO",
+     "id": "CHARGESLOWAE",
      "count": 3
     },
     {
-     "slot": "Q",
-     "id": "RENDINGSPIN",
-     "count": 3
+     "slot": "W",
+     "id": "GEYSER",
+     "count": 2
     },
     {
-     "slot": "P",
-     "id": "PASSIVE_HEALTHCHANCE_MACE",
+     "slot": "Q",
+     "id": "HAMMER_SHOVE",
      "count": 2
     },
     {
      "slot": "W",
-     "id": "AXE_CHARGE",
+     "id": "TAR_RING",
      "count": 1
     },
     {
-     "slot": "W",
-     "id": "ENFEEBLEBLADES",
+     "slot": "P",
+     "id": "PASSIVE_HEALTHCHANCE_HAMMER",
      "count": 1
     }
    ]
@@ -1974,73 +2081,6 @@
    ]
   },
   {
-   "id": "MAIN_NATURESTAFF",
-   "name": "Nature Staff",
-   "builds": 5,
-   "skills": [
-    {
-     "slot": "E",
-     "id": "CIRCLEOFLIFE",
-     "count": 5
-    },
-    {
-     "slot": "Q",
-     "id": "THORNSAREA",
-     "count": 2
-    },
-    {
-     "slot": "W",
-     "id": "BRAMBLESEED",
-     "count": 2
-    },
-    {
-     "slot": "Q",
-     "id": "REJUVMUSHROOM_GRENADE",
-     "count": 2
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_HEALPOWERCHANCE",
-     "count": 2
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_ENERGYCHANCE_NATURESTAFF",
-     "count": 1
-    },
-    {
-     "slot": "W",
-     "id": "CLEANSEHEAL",
-     "count": 1
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_ARMOR_CASTER_NATURESTAFF",
-     "count": 1
-    },
-    {
-     "slot": "Q",
-     "id": "REJUVENATION",
-     "count": 1
-    },
-    {
-     "slot": "W",
-     "id": "REJUVENATING_BREEZE",
-     "count": 1
-    },
-    {
-     "slot": "W",
-     "id": "NATURERESILIENCE",
-     "count": 1
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_ENERGYCHANCE_MACE",
-     "count": 1
-    }
-   ]
-  },
-  {
    "id": "2H_DAGGERPAIR",
    "name": "Dagger Pair",
    "builds": 5,
@@ -2172,6 +2212,53 @@
     {
      "slot": "P",
      "id": "PASSIVE_SILENCECHANCE",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "2H_AXE",
+   "name": "Greataxe",
+   "builds": 5,
+   "skills": [
+    {
+     "slot": "E",
+     "id": "AXEWHIRLWIND2",
+     "count": 5
+    },
+    {
+     "slot": "Q",
+     "id": "RENDINGCOMBO",
+     "count": 3
+    },
+    {
+     "slot": "W",
+     "id": "BLADE_AURA",
+     "count": 3
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_BLEEDCHANCE",
+     "count": 3
+    },
+    {
+     "slot": "Q",
+     "id": "RENDINGSPIN",
+     "count": 2
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_HEALTHCHANCE_MACE",
+     "count": 2
+    },
+    {
+     "slot": "W",
+     "id": "AXE_CHARGE",
+     "count": 1
+    },
+    {
+     "slot": "W",
+     "id": "ENFEEBLEBLADES",
      "count": 1
     }
    ]
@@ -2345,43 +2432,48 @@
    ]
   },
   {
-   "id": "2H_POLEHAMMER",
-   "name": "Polehammer ",
+   "id": "MAIN_FROSTSTAFF_AVALON",
+   "name": "Chillhowl",
    "builds": 5,
    "skills": [
     {
      "slot": "E",
-     "id": "GROUNDBREAKER2",
+     "id": "FROZEN_CRYSTAL",
      "count": 5
+    },
+    {
+     "slot": "Q",
+     "id": "ICESHARD",
+     "count": 3
     },
     {
      "slot": "P",
-     "id": "PASSIVE_ENERGYCHANCE_HAMMER",
-     "count": 5
+     "id": "PASSIVE_CASTINGSPEED_CHANCE_FROSTSTAFF",
+     "count": 3
     },
     {
      "slot": "Q",
-     "id": "IRONBREAKER",
-     "count": 4
-    },
-    {
-     "slot": "W",
-     "id": "CHARGESLOWAE",
+     "id": "FROST_BITE",
      "count": 2
     },
     {
      "slot": "W",
-     "id": "GEYSER",
+     "id": "FROSTNOVA",
+     "count": 2
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_FROST",
      "count": 2
     },
     {
      "slot": "W",
-     "id": "TAR_RING",
-     "count": 1
+     "id": "FROSTBOMB_CASTSLOW",
+     "count": 2
     },
     {
-     "slot": "Q",
-     "id": "HAMMER_SHOVE",
+     "slot": "W",
+     "id": "ICE_SCULPTURE",
      "count": 1
     }
    ]
@@ -2519,38 +2611,6 @@
      "slot": "W",
      "id": "HOLYORB",
      "count": 1
-    }
-   ]
-  },
-  {
-   "id": "MAIN_ROCKMACE_KEEPER",
-   "name": "Bedrock Mace",
-   "builds": 5,
-   "skills": [
-    {
-     "slot": "Q",
-     "id": "SACRED_GROUND",
-     "count": 5
-    },
-    {
-     "slot": "E",
-     "id": "PRIMALSLAM",
-     "count": 5
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_ENERGYCHANCE_MACE",
-     "count": 5
-    },
-    {
-     "slot": "W",
-     "id": "GUARDRUNE",
-     "count": 3
-    },
-    {
-     "slot": "W",
-     "id": "CHARGE_ROOT",
-     "count": 2
     }
    ]
   },
@@ -2753,100 +2813,6 @@
    ]
   },
   {
-   "id": "2H_LONGBOW_UNDEAD",
-   "name": "Whispering Bow",
-   "builds": 4,
-   "skills": [
-    {
-     "slot": "E",
-     "id": "UNDEADARROWS",
-     "count": 4
-    },
-    {
-     "slot": "Q",
-     "id": "POISONARROW",
-     "count": 3
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_ARMOR_PIERCE_STACK",
-     "count": 3
-    },
-    {
-     "slot": "W",
-     "id": "JUMPSHOT2",
-     "count": 2
-    },
-    {
-     "slot": "W",
-     "id": "BURNINGARROWS",
-     "count": 1
-    },
-    {
-     "slot": "Q",
-     "id": "MULTISHOT2",
-     "count": 1
-    },
-    {
-     "slot": "W",
-     "id": "GROUNDARROW",
-     "count": 1
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_AASPEEDCHANCE_BOW",
-     "count": 1
-    }
-   ]
-  },
-  {
-   "id": "MAIN_FROSTSTAFF_AVALON",
-   "name": "Chillhowl",
-   "builds": 4,
-   "skills": [
-    {
-     "slot": "E",
-     "id": "FROZEN_CRYSTAL",
-     "count": 4
-    },
-    {
-     "slot": "Q",
-     "id": "ICESHARD",
-     "count": 2
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_CASTINGSPEED_CHANCE_FROSTSTAFF",
-     "count": 2
-    },
-    {
-     "slot": "Q",
-     "id": "FROST_BITE",
-     "count": 2
-    },
-    {
-     "slot": "W",
-     "id": "FROSTNOVA",
-     "count": 2
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_FROST",
-     "count": 2
-    },
-    {
-     "slot": "W",
-     "id": "ICE_SCULPTURE",
-     "count": 1
-    },
-    {
-     "slot": "W",
-     "id": "FROSTBOMB_CASTSLOW",
-     "count": 1
-    }
-   ]
-  },
-  {
    "id": "2H_AXE_AVALON",
    "name": "Realmbreaker",
    "builds": 4,
@@ -2931,48 +2897,33 @@
    ]
   },
   {
-   "id": "MAIN_HOLYSTAFF_MORGANA",
-   "name": "Lifetouch Staff",
+   "id": "MAIN_ROCKMACE_KEEPER",
+   "name": "Bedrock Mace",
    "builds": 4,
    "skills": [
     {
-     "slot": "E",
-     "id": "HOLYTOUCH",
+     "slot": "Q",
+     "id": "SACRED_GROUND",
      "count": 4
     },
     {
-     "slot": "Q",
-     "id": "SMITE_AOE",
-     "count": 2
-    },
-    {
-     "slot": "W",
-     "id": "HOLYHOT",
-     "count": 2
+     "slot": "E",
+     "id": "PRIMALSLAM",
+     "count": 4
     },
     {
      "slot": "P",
-     "id": "PASSIVE_HOLY_ASCENDED",
-     "count": 2
-    },
-    {
-     "slot": "Q",
-     "id": "GENEROUSHEAL",
-     "count": 2
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_HEALPOWERCHANCE",
-     "count": 2
+     "id": "PASSIVE_ENERGYCHANCE_MACE",
+     "count": 4
     },
     {
      "slot": "W",
-     "id": "HEALINGBEAM",
-     "count": 1
+     "id": "GUARDRUNE",
+     "count": 3
     },
     {
      "slot": "W",
-     "id": "PULSINGHEAL",
+     "id": "CHARGE_ROOT",
      "count": 1
     }
    ]
@@ -3141,6 +3092,38 @@
     {
      "slot": "W",
      "id": "SHAPE_W_AREA_PULL",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "2H_LONGBOW_UNDEAD",
+   "name": "Whispering Bow",
+   "builds": 3,
+   "skills": [
+    {
+     "slot": "Q",
+     "id": "POISONARROW",
+     "count": 3
+    },
+    {
+     "slot": "E",
+     "id": "UNDEADARROWS",
+     "count": 3
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_ARMOR_PIERCE_STACK",
+     "count": 3
+    },
+    {
+     "slot": "W",
+     "id": "JUMPSHOT2",
+     "count": 2
+    },
+    {
+     "slot": "W",
+     "id": "BURNINGARROWS",
      "count": 1
     }
    ]
@@ -3902,43 +3885,6 @@
    ]
   },
   {
-   "id": "2H_CLAYMORE",
-   "name": "Claymore",
-   "builds": 3,
-   "skills": [
-    {
-     "slot": "Q",
-     "id": "HEROICSTRIKE2",
-     "count": 3
-    },
-    {
-     "slot": "E",
-     "id": "CLAYMORECHARGE",
-     "count": 3
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_HEROICSTACK",
-     "count": 2
-    },
-    {
-     "slot": "W",
-     "id": "INTERRUPT2",
-     "count": 2
-    },
-    {
-     "slot": "W",
-     "id": "PARRY",
-     "count": 1
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_BLEEDCHANCE",
-     "count": 1
-    }
-   ]
-  },
-  {
    "id": "MAIN_SPEAR_LANCE_AVALON",
    "name": "Daybreaker",
    "builds": 3,
@@ -4003,6 +3949,58 @@
     {
      "slot": "P",
      "id": "PASSIVE_KNUCKLE_COMBOBREAKER",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "2H_CROSSBOW_CANNON_AVALON",
+   "name": "Energy Shaper",
+   "builds": 3,
+   "skills": [
+    {
+     "slot": "E",
+     "id": "CROSSBOW_DIVINE_SHOT",
+     "count": 3
+    },
+    {
+     "slot": "Q",
+     "id": "BOLTSHOT",
+     "count": 2
+    },
+    {
+     "slot": "W",
+     "id": "ACID_BOMB",
+     "count": 1
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_SPELLPOWER_CASTER_CROSSBOW",
+     "count": 1
+    },
+    {
+     "slot": "W",
+     "id": "CALTROPS",
+     "count": 1
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_SPELLPOWER_CASTER_CURSEDSTAFF",
+     "count": 1
+    },
+    {
+     "slot": "Q",
+     "id": "EXPLODING_SHOT",
+     "count": 1
+    },
+    {
+     "slot": "W",
+     "id": "BEARTRAP",
+     "count": 1
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_CD_RESET_Q",
      "count": 1
     }
    ]
@@ -4087,43 +4085,90 @@
    ]
   },
   {
-   "id": "2H_DUALSCIMITAR_UNDEAD",
-   "name": "Galatine Pair",
+   "id": "MAIN_HOLYSTAFF_MORGANA",
+   "name": "Lifetouch Staff",
    "builds": 3,
    "skills": [
     {
-     "slot": "Q",
-     "id": "CLEAVE",
-     "count": 3
-    },
-    {
      "slot": "E",
-     "id": "BLADE_AREA",
+     "id": "HOLYTOUCH",
      "count": 3
     },
     {
-     "slot": "W",
-     "id": "DEFENSERUN",
+     "slot": "Q",
+     "id": "GENEROUSHEAL",
+     "count": 2
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_HEALPOWERCHANCE",
      "count": 2
     },
     {
      "slot": "W",
-     "id": "SPLITTINGSLASH",
+     "id": "HEALINGBEAM",
+     "count": 1
+    },
+    {
+     "slot": "W",
+     "id": "HOLYHOT",
      "count": 1
     },
     {
      "slot": "P",
-     "id": "PASSIVE_BLEEDCHANCE",
+     "id": "PASSIVE_HOLY_ASCENDED",
+     "count": 1
+    },
+    {
+     "slot": "Q",
+     "id": "SMITE_AOE",
+     "count": 1
+    },
+    {
+     "slot": "W",
+     "id": "PULSINGHEAL",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "2H_GLAIVE_CRYSTAL",
+   "name": "Rift Glaive",
+   "builds": 3,
+   "skills": [
+    {
+     "slot": "Q",
+     "id": "SPIRITSPEAR",
+     "count": 3
+    },
+    {
+     "slot": "E",
+     "id": "SPEAR_AOE_FINISHER",
+     "count": 3
+    },
+    {
+     "slot": "W",
+     "id": "DEFLECTINGSTANCE",
+     "count": 2
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_SPELLPOWER_CHANCE_SPEAR",
+     "count": 1
+    },
+    {
+     "slot": "W",
+     "id": "GROUNDSPEAR",
      "count": 1
     },
     {
      "slot": "P",
-     "id": "PASSIVE_HEROICSTACK",
+     "id": "PASSIVE_AASPEEDCHANCE_SPEAR",
      "count": 1
     },
     {
      "slot": "P",
-     "id": "PASSIVE_ARMORCHANCE_SWORD",
+     "id": "PASSIVE_SLOWPOISON",
      "count": 1
     }
    ]
@@ -4203,6 +4248,48 @@
     {
      "slot": "P",
      "id": "PASSIVE_SPELLPOWER_CASTER_FIRESTAFF",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "2H_DEMONICSTAFF",
+   "name": "Demonic Staff",
+   "builds": 2,
+   "skills": [
+    {
+     "slot": "E",
+     "id": "CURSED_WALL",
+     "count": 2
+    },
+    {
+     "slot": "Q",
+     "id": "CURSEDOT",
+     "count": 1
+    },
+    {
+     "slot": "W",
+     "id": "CURSEDHANDS_STACKUP",
+     "count": 1
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_ENERGYCHANCE_CURSEDSTAFF",
+     "count": 1
+    },
+    {
+     "slot": "Q",
+     "id": "CURSED_SPLAT",
+     "count": 1
+    },
+    {
+     "slot": "W",
+     "id": "ARMORPIERCER",
+     "count": 1
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_SPELLPOWER_CASTER_CURSEDSTAFF",
      "count": 1
     }
    ]
@@ -4526,6 +4613,38 @@
    ]
   },
   {
+   "id": "2H_CLAYMORE",
+   "name": "Claymore",
+   "builds": 2,
+   "skills": [
+    {
+     "slot": "Q",
+     "id": "HEROICSTRIKE2",
+     "count": 2
+    },
+    {
+     "slot": "E",
+     "id": "CLAYMORECHARGE",
+     "count": 2
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_HEROICSTACK",
+     "count": 2
+    },
+    {
+     "slot": "W",
+     "id": "PARRY",
+     "count": 1
+    },
+    {
+     "slot": "W",
+     "id": "INTERRUPT2",
+     "count": 1
+    }
+   ]
+  },
+  {
    "id": "2H_KNUCKLES_CRYSTAL",
    "name": "Forcepulse Bracers",
    "builds": 2,
@@ -4659,102 +4778,75 @@
    ]
   },
   {
-   "id": "2H_CROSSBOW_CANNON_AVALON",
-   "name": "Energy Shaper",
+   "id": "2H_FIRESTAFF_HELL",
+   "name": "Brimstone Staff",
    "builds": 2,
    "skills": [
     {
-     "slot": "E",
-     "id": "CROSSBOW_DIVINE_SHOT",
+     "slot": "Q",
+     "id": "FIRESTAFFBOLT_AOE",
      "count": 2
     },
     {
-     "slot": "Q",
-     "id": "BOLTSHOT",
-     "count": 1
+     "slot": "E",
+     "id": "METEOR",
+     "count": 2
     },
     {
      "slot": "W",
-     "id": "ACID_BOMB",
+     "id": "FIREWALL",
      "count": 1
     },
     {
      "slot": "P",
-     "id": "PASSIVE_SPELLPOWER_CASTER_CROSSBOW",
-     "count": 1
-    },
-    {
-     "slot": "Q",
-     "id": "EXPLODING_SHOT",
+     "id": "PASSIVE_SPELLPOWER_CASTER_FIRESTAFF",
      "count": 1
     },
     {
      "slot": "W",
-     "id": "BEARTRAP",
+     "id": "FIREARTILLERY",
      "count": 1
     },
     {
      "slot": "P",
-     "id": "PASSIVE_CD_RESET_Q",
+     "id": "PASSIVE_SPELLPOWER_CASTER_CURSEDSTAFF",
      "count": 1
     }
    ]
   },
   {
-   "id": "2H_GLAIVE_CRYSTAL",
-   "name": "Rift Glaive",
+   "id": "2H_DUALHAMMER_HELL",
+   "name": "Forge Hammers",
    "builds": 2,
    "skills": [
     {
-     "slot": "Q",
-     "id": "SPIRITSPEAR",
-     "count": 2
-    },
-    {
      "slot": "W",
-     "id": "DEFLECTINGSTANCE",
+     "id": "CHARGESLOWAE",
      "count": 2
     },
     {
      "slot": "E",
-     "id": "SPEAR_AOE_FINISHER",
+     "id": "GIANTSTEPS",
      "count": 2
     },
     {
-     "slot": "P",
-     "id": "PASSIVE_SPELLPOWER_CHANCE_SPEAR",
+     "slot": "Q",
+     "id": "HAMMER_SHOVE",
      "count": 1
     },
     {
      "slot": "P",
-     "id": "PASSIVE_SLOWPOISON",
+     "id": "PASSIVE_ENERGYCHANCE_HAMMER",
      "count": 1
-    }
-   ]
-  },
-  {
-   "id": "2H_DEMONICSTAFF",
-   "name": "Demonic Staff",
-   "builds": 1,
-   "skills": [
+    },
     {
      "slot": "Q",
-     "id": "CURSEDOT",
-     "count": 1
-    },
-    {
-     "slot": "W",
-     "id": "CURSEDHANDS_STACKUP",
-     "count": 1
-    },
-    {
-     "slot": "E",
-     "id": "CURSED_WALL",
+     "id": "HAMSTRINGHAMMER",
      "count": 1
     },
     {
      "slot": "P",
-     "id": "PASSIVE_ENERGYCHANCE_CURSEDSTAFF",
+     "id": "PASSIVE_STUNCHANCE_QUARTERSTAFF",
      "count": 1
     }
    ]
@@ -4976,6 +5068,33 @@
    ]
   },
   {
+   "id": "2H_DUALSCIMITAR_UNDEAD",
+   "name": "Galatine Pair",
+   "builds": 1,
+   "skills": [
+    {
+     "slot": "Q",
+     "id": "CLEAVE",
+     "count": 1
+    },
+    {
+     "slot": "W",
+     "id": "DEFENSERUN",
+     "count": 1
+    },
+    {
+     "slot": "E",
+     "id": "BLADE_AREA",
+     "count": 1
+    },
+    {
+     "slot": "P",
+     "id": "PASSIVE_HEROICSTACK",
+     "count": 1
+    }
+   ]
+  },
+  {
    "id": "2H_KNUCKLES_KEEPER",
    "name": "Ursine Maulers",
    "builds": 1,
@@ -5003,33 +5122,6 @@
    ]
   },
   {
-   "id": "2H_FIRESTAFF_HELL",
-   "name": "Brimstone Staff",
-   "builds": 1,
-   "skills": [
-    {
-     "slot": "Q",
-     "id": "FIRESTAFFBOLT_AOE",
-     "count": 1
-    },
-    {
-     "slot": "W",
-     "id": "FIREARTILLERY",
-     "count": 1
-    },
-    {
-     "slot": "E",
-     "id": "METEOR",
-     "count": 1
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_SPELLPOWER_CASTER_CURSEDSTAFF",
-     "count": 1
-    }
-   ]
-  },
-  {
    "id": "2H_HALBERD_MORGANA",
    "name": "Carrioncaller",
    "builds": 1,
@@ -5052,33 +5144,6 @@
     {
      "slot": "P",
      "id": "PASSIVE_BLEEDCHANCE",
-     "count": 1
-    }
-   ]
-  },
-  {
-   "id": "2H_DUALHAMMER_HELL",
-   "name": "Forge Hammers",
-   "builds": 1,
-   "skills": [
-    {
-     "slot": "Q",
-     "id": "HAMMER_SHOVE",
-     "count": 1
-    },
-    {
-     "slot": "W",
-     "id": "CHARGESLOWAE",
-     "count": 1
-    },
-    {
-     "slot": "E",
-     "id": "GIANTSTEPS",
-     "count": 1
-    },
-    {
-     "slot": "P",
-     "id": "PASSIVE_ENERGYCHANCE_HAMMER",
      "count": 1
     }
    ]
